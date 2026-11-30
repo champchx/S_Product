@@ -739,6 +739,10 @@ const bpCodeOf=(o,n)=>{const d=bpDefs(o).find(x=>x.name===n);return d?d.code:''}
 const LABEL={open:'รอเริ่มผลิต',running:'กำลังผลิต',paused:'หยุดชั่วคราว',off:'หยุดออกงาน',done:'ผลิตเสร็จ'};
 const st=o=>o.status==='done'?'done':o.status==='paused'?'paused':o.status==='off'?'off':'running';
 const mins=(a,b)=>Math.max(0,Math.round((new Date(b)-new Date(a))/60000));
+/* เวลาผลิตเบื้องต้นในแผน คิดจากกำลังผลิตมาตรฐาน CAP_TPH (10 ตัน/ชม.) */
+const planHr=kg=>(+kg||0)/(CAP_TPH*1000);
+const hrTxt=h=>{const m=Math.round(h*60),hh=Math.floor(m/60),mm=m%60;return (hh?hh+' ชม.':'')+(mm||!hh?(hh?' ':'')+mm+' นาที':'')};
+const hrDec=h=>(Math.round(h*100)/100).toLocaleString('th-TH',{maximumFractionDigits:2});
 const hm=m=>{const h=Math.floor(m/60);return (h?h+' ชม. ':'')+(m%60)+' นาที'};
 const lossStr=m=>m?`${hm(m)} (${fmt(Math.round(m/60*100)/100)} ชม.)`:'0 ชม.';
 const LOSS_CATS=['ล้างระบบ','PM(การจัดการ)','ไฟฟ้าดับ','เครื่องจักรเสีย','ตู้เต็ม','รอวัตถุดิบ','อื่นๆ'];
@@ -2599,7 +2603,7 @@ function planRow(p,qi,qn,orig){
     <span class="seq ${qi===1?'next':''}" ${open?`title="ลำดับการผลิต"`:''}>${open?qi:'–'}</span>
     <span class="pill ${s0}">${LABEL[s0]}</span>
     <span class="om"><b>${esc(p.typeName)} ${code?`<span class="code">${esc(code)}</span>`:''}</b><span class="no">${esc(p.no)}</span></span>
-    <span class="ot">${fmt(p.qty)} กก. · ผลิต ${p.plannedDate?dd(p.plannedDate):'ไม่ระบุวัน'}${ro&&orig&&orig!==qi?` · <span class="chg">เดิมลำดับ ${orig}</span>`:''}</span>
+    <span class="ot">${fmt(p.qty)} กก. · ⏱ ≈ ${hrDec(planHr(p.qty))} ชม. · ผลิต ${p.plannedDate?dd(p.plannedDate):'ไม่ระบุวัน'}${ro&&orig&&orig!==qi?` · <span class="chg">เดิมลำดับ ${orig}</span>`:''}</span>
     ${dl?`<span class="pnote">🗑 จะถูกลบเมื่อกด “อัปเดตแผน”</span>`:''}${erows.length?`<span class="pnote">✏️ แก้ไขแล้ว (ยังไม่ส่ง): ${esc(erows.join(' · '))}</span>`:''}${p.planNote?`<span class="pnote">📝 ${esc(p.planNote)}</span>`:''}${isAdmin()&&planStale(p)?`<span class="pnote">🔄 สูตรข้าวมีการแก้ไข · ยังไม่อัปเดตในแผน</span>`:''}
     <span class="pa">${ro?`<button class="btn sm" data-act="pe-edit" data-id="${p.id}" aria-label="แก้ไขแผน" title="แก้ไข" ${dl?'disabled':''}>✎</button>${dl?`<button class="btn sm" data-act="pe-undel" data-id="${p.id}" aria-label="ยกเลิกการลบ" title="ยกเลิกการลบ">↩</button>`:`<button class="btn sm danger" data-act="pe-del" data-id="${p.id}" aria-label="ลบแผน" title="ลบ">🗑</button>`}<button class="btn sm" data-act="plan-top" data-id="${p.id}" aria-label="ย้ายไปลำดับแรก" ${qi===1?'disabled':''}>⤒</button><button class="btn sm" data-act="plan-up" data-id="${p.id}" aria-label="เลื่อนขึ้น" ${qi===1?'disabled':''}>▲</button><button class="btn sm" data-act="plan-down" data-id="${p.id}" aria-label="เลื่อนลง" ${qi===qn?'disabled':''}>▼</button>`:'<span class="chev" aria-hidden="true">›</span>'}</span></div>`;
 }
@@ -2614,7 +2618,7 @@ function renderPlans(){
   const queue=draftQueue(),qn=queue.length,qidx={};queue.forEach((p,i)=>qidx[p.id]=i+1);
   $('#pwk-l').textContent=weekLabel(S.pwk);$('#reordbtn').hidden=!isAdmin()||!!S.reord;$('#planupd').hidden=!isAdmin()||!!S.reord;{const n=isAdmin()&&!S.reord?stalePlans().length:0;$('#plansync').hidden=!n;$('#plansync').textContent=`อัปเดตสูตรในแผน (${n})`}
   ['#pwk-p1','#pwk-p2','#pwk-x1','#pwk-x2'].forEach(k=>{$(k).disabled=!S.pwk;$(k).title=S.pwk?'':'เลือกสัปดาห์ก่อนพิมพ์'});
-  $('#psummary').innerHTML=`<div><b>${qn}</b><span>รอเริ่มผลิต (${fmt(queue.reduce((a,p)=>a+(+p.qty||0),0))} กก.)</span></div><div><b>${S.plans.length-qn}</b><span>เริ่มผลิตแล้ว</span></div><div><b>${S.plans.length}</b><span>แผนทั้งหมด</span></div>`;
+  $('#psummary').innerHTML=`<div><b>${qn}</b><span>รอเริ่มผลิต (${fmt(queue.reduce((a,p)=>a+(+p.qty||0),0))} กก.)</span></div><div><b>${hrDec(planHr(queue.reduce((a,p)=>a+(+p.qty||0),0)))} ชม.</b><span>เวลาผลิตรวมที่รอ (กำลังผลิต ${CAP_TPH} ตัน/ชม.)</span></div><div><b>${S.plans.length-qn}</b><span>เริ่มผลิตแล้ว</span></div><div><b>${S.plans.length}</b><span>แผนทั้งหมด</span></div>`;
   const q=S.pq.trim().toLowerCase();
   const match=p=>(S.pf==='all'||(S.pf==='open')===(qidx[p.id]>0))&&inWeek(p,S.pwk)&&(!S.ptype||p.typeId===S.ptype)&&(!q||(p.no+' '+p.typeName+' '+(p.code||'')).toLowerCase().includes(q));
   const started=S.plans.filter(p=>!qidx[p.id]).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
@@ -2635,7 +2639,7 @@ function planDetail(id){
   if(isAdmin())acts.push(`<button class="btn" data-act="edit-plan" data-id="${p.id}">แก้ไข</button>`,`<button class="btn danger" data-act="del-plan" data-id="${p.id}">ลบ</button>`);
   openModal(`<div class="row"><div><div class="no">${esc(p.no)} <span class="pill ${s0}">${LABEL[s0]}</span></div>
     <div class="name">${esc(p.typeName)} ${code?`<span class="code">${esc(code)}</span>`:''}</div></div><button class="btn sm" data-act="close">ปิด</button></div>
-  <div class="meta">${qi?`<span>ลำดับการผลิต <b>${qi}</b></span>`:''}<span>จำนวน <b>${fmt(p.qty)} กก.</b></span><span>วันที่ผลิต <b>${p.plannedDate?dd(p.plannedDate):'ไม่ระบุ'}</b></span></div>
+  <div class="meta">${qi?`<span>ลำดับการผลิต <b>${qi}</b></span>`:''}<span>จำนวน <b>${fmt(p.qty)} กก.</b></span><span>เวลาผลิตโดยประมาณ <b>${hrTxt(planHr(p.qty))}</b> <span class="hint">(${hrDec(planHr(p.qty))} ชม. ที่ ${CAP_TPH} ตัน/ชม.)</span></span><span>วันที่ผลิต <b>${p.plannedDate?dd(p.plannedDate):'ไม่ระบุ'}</b></span></div>
   ${p.docNo?`<div class="hint">เลขที่: <b>${esc(p.docNo)}</b></div>`:''}
   ${p.planNote?`<div class="notice" style="background:#fff6dd;color:#7a5200;white-space:pre-line">📝 หมายเหตุแผน: ${esc(p.planNote)}</div>`:''}
   ${p.note?`<div class="hint">หมายเหตุ: ${esc(p.note)}</div>`:''}
@@ -2656,7 +2660,7 @@ function planForm(id){
   </div>
   <div class="field"><label for="p-type">ชนิดข้าว</label><select id="p-type" ${locked?'disabled':''}>${S.types.map(t=>`<option value="${t.id}" ${p&&p.typeId===t.id?'selected':''}>${esc(t.name)}${t.code?' ('+esc(t.code)+')':''}</option>`).join('')}</select></div>
   <div class="grid2">
-    <div class="field"><label for="p-qty">จำนวนที่สั่งผลิต (กก.)</label><input id="p-qty" type="number" min="1" step="any" inputmode="decimal" value="${p?p.qty:''}" ${locked?'readonly':''} placeholder="เช่น 20000"></div>
+    <div class="field"><label for="p-qty">จำนวนที่สั่งผลิต (กก.)</label><input id="p-qty" type="number" min="1" step="any" inputmode="decimal" value="${p?p.qty:''}" ${locked?'readonly':''} placeholder="เช่น 20000"><div class="hint" id="p-hrs"></div></div>
     ${locked?'':`<div class="field"><label for="p-seq">ลำดับการผลิต (1–${maxPos})</label><input id="p-seq" type="number" min="1" max="${maxPos}" step="1" inputmode="numeric" value="${curPos||maxPos}"></div>`}
   </div>
   ${locked?'':'<div class="hint">ใส่เลขลำดับที่ต้องการแทรก เช่น 1 คือผลิตก่อนใบอื่นทั้งหมด ใบที่อยู่ลำดับเดิมจะเลื่อนลงให้อัตโนมัติ</div>'}
@@ -2669,7 +2673,7 @@ function planForm(id){
   ${p&&!locked&&planStale(p)?`<div class="field"><label class="ck"><input type="checkbox" id="p-sync" checked>อัปเดตสูตรเป็นสูตรข้าวล่าสุด (สูตรข้าวนี้ถูกแก้ไขหลังออกใบสั่ง)</label></div>`:''}
   <div class="field"><label for="p-pnote">หมายเหตุแผน</label><textarea id="p-pnote" maxlength="300" rows="2" placeholder="เช่น รอวัตถุดิบ / ผลิตต่อจากล็อตก่อน / เร่งด่วน">${esc(p?(p.planNote||''):'')}</textarea><div class="hint" style="margin-top:4px">แสดงเฉพาะในแผนการผลิต (รายการ รายละเอียด ตารางแผนรายสัปดาห์) ไม่ลงในใบสั่งงาน/ใบรายงาน และไม่ไปที่หมายเหตุของรายการผลิต</div></div>${p&&p.note?`<div class="hint">หมายเหตุเดิม: ${esc(p.note)}</div>`:''}
   <div class="foot"><button class="btn" data-act="close">ยกเลิก</button><button class="btn primary" id="p-save">${stage?'เก็บการแก้ไข':p?'บันทึก':'ออกใบสั่งผลิต'}</button></div>`,()=>{
-    const prev=()=>{const t=S.types.find(x=>x.id===$('#p-type').value),q=parseFloat($('#p-qty').value)||0;
+    const prev=()=>{const t=S.types.find(x=>x.id===$('#p-type').value),q=parseFloat($('#p-qty').value)||0;{const h=$('#p-hrs');if(h)h.textContent=q>0?`⏱ ใช้เวลาผลิตโดยประมาณ ${hrTxt(planHr(q))} (${hrDec(planHr(q))} ชม. ที่กำลังผลิต ${CAP_TPH} ตัน/ชม.)`:''}
       $('#p-prev').innerHTML=t?`<div class="lbl" style="margin-bottom:6px">สูตรผสม${q?' ที่ต้องใช้':''}</div>${bar(t.formula)}<div style="margin-top:6px">`+t.formula.map((x,i)=>`<div class="kv"><span><i class="sw" style="background:var(--c${i%6})"></i>${esc(x.name)} ${fmtP(x.pct)}%</span><b>${q?fmt(q*x.pct/100)+' กก.':''}</b></div>`).join('')+'</div>':''};
     const tsel=(id,cur,list)=>`<select id="${id}" style="width:150px;flex:none">${tkOpts(cur,list===IN_TANKS?'in':'out','ไม่ระบุ')}</select>`;
     const tanks=()=>{const t=S.types.find(x=>x.id===$('#p-type').value);if(!t){$('#p-tanks').innerHTML='';return}
