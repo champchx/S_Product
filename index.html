@@ -2330,7 +2330,11 @@ function reqDocHtml(p){
   return xlRender(XL.order,V,'ordx');
 }
 /* ---------- ชุดใบสั่งงาน: ใบสั่งงาน + ใบรายงาน(เฉพาะข้อมูลจากใบสั่ง) + ใบเคลื่อนย้ายวัตถุดิบ + ตรวจแม่เหล็ก + ตรวจสิ่งเจือปน ---------- */
-function setBpDefs(p){const t=S.types.find(x=>x.id===p.typeId)||{};return bpDefs({typeId:p.typeId}).filter(d=>d.code||(t.bp&&t.bp.length))}
+/* ลำดับผลพลอยได้ในชุดใบสั่งงาน: ข้าวดีดอยู่บนสุด → ปลายข้าว/อื่นๆ เรียงตามเบอร์ → รำอยู่ล่างสุดเสมอ */
+const bpRank=d=>/^รำ/.test(d.name||'')?2:/ข้าวดีด/.test(d.name||'')?0:1;
+const bpNo=d=>{const m=/เบอร์\s*(\d+)/.exec(d.name||'');return m?+m[1]:99};
+function bpSorted(a){return a.map((d,i)=>[d,i]).sort((x,y)=>bpRank(x[0])-bpRank(y[0])||(bpRank(x[0])===1?bpNo(x[0])-bpNo(y[0]):0)||x[1]-y[1]).map(x=>x[0])}
+function setBpDefs(p){const t=S.types.find(x=>x.id===p.typeId)||{};return bpSorted(bpDefs({typeId:p.typeId}).filter(d=>d.code||(t.bp&&t.bp.length)))}
 function setBpTank(p,ord,d){return e_((p.bpTanks&&p.bpTanks[d.name])||((ord&&(ord.byproducts||[]).find(z=>z.name===d.name))||{}).tank||'A1A1')}
 const e_=v=>esc(v==null?'':v);
 function setOrd(p){return S.orders.find(o=>o.id===p.orderId||o.planId===p.id)||null}
@@ -2341,12 +2345,12 @@ function reportSetHtml(p){
   (p.formula||[]).slice(0,6).forEach((x,i)=>{V['K'+(18+i)]=e_(x.code||codeFor(x.name));V['M'+(18+i)]=e_(x.name)});
   V.M24=e_(p.forName);
   V.K27=e_(p.code);V.M27=e_(p.typeName);
-  setBpDefs(p).slice(0,7).forEach((d,i)=>{const r0=30+i;V['K'+r0]=e_(d.code||'-');V['M'+r0]=e_(d.name);V['V'+r0]=setBpTank(p,ord,d)});
+  {const L=setBpDefs(p).slice(0,7),st0=Math.min(33,37-L.length);L.forEach((d,i)=>{const r0=st0+i;V['K'+r0]=e_(d.code||'-');V['M'+r0]=e_(d.name);V['V'+r0]=setBpTank(p,ord,d)})}
   return xlRender(XL.report,V,'rp');
 }
 function moveDocHtml(p){
   const V={};V.H5=e_(p.docNo);V.C5=e_(p.no);V.C6=e_(p.typeName);
-  const bl=setBpDefs(p).filter(d=>d.name&&d.code!=='-').slice(0,5);
+  const all=setBpDefs(p).filter(d=>d.name&&d.code!=='-'),top=all.filter(d=>bpRank(d)===0),mid=all.filter(d=>bpRank(d)===1),bot=all.filter(d=>bpRank(d)===2),head=top.concat(mid).slice(0,bot.length?4:5),bl=bot.length?[...head,...Array(4-head.length).fill(null),bot[0]]:head; /* ข้าวดีดช่องแรก · รำช่องที่ 5 เสมอ */
   ['8','16','24','32','40'].forEach((r0,i)=>{const d=bl[i];V['B'+r0]=d?e_(d.code||''):'';V['D'+r0]=d?e_(d.name):''});
   return xlRender(XL.move,V,'mv');
 }
