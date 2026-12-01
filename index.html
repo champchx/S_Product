@@ -2334,10 +2334,10 @@ function reqDocHtml(p){
 const bpRank=d=>/^รำ/.test(d.name||'')?2:/ข้าวดีด/.test(d.name||'')?0:1;
 const bpNo=d=>{const m=/เบอร์\s*(\d+)/.exec(d.name||'');return m?+m[1]:99};
 function bpSorted(a){return a.map((d,i)=>[d,i]).sort((x,y)=>bpRank(x[0])-bpRank(y[0])||(bpRank(x[0])===1?bpNo(x[0])-bpNo(y[0]):0)||x[1]-y[1]).map(x=>x[0])}
-/* ลำดับในใบรายงาน (ช่องผลผลิตที่ออก): ข้าวดีด → รำ → ปลายข้าวเบอร์ 4,3,2,1 */
-const bpRankR=d=>/ข้าวดีด/.test(d.name||'')?0:/^รำ/.test(d.name||'')?1:2;
-const bpNoR=d=>{const m=/เบอร์\s*(\d+)/.exec(d.name||'');return m?+m[1]:-1}; /* ปลายข้าวเรียงเบอร์มาก → น้อย (4,3,2,1) ส่วนไม่มีเบอร์ไว้ท้าย */
-function bpSortR(a){return a.map((d,i)=>[d,i]).sort((x,y)=>bpRankR(x[0])-bpRankR(y[0])||(bpRankR(x[0])===2?bpNoR(y[0])-bpNoR(x[0]):0)||x[1]-y[1]).map(x=>x[0])}
+/* ลำดับในใบรายงาน (ช่องผลผลิตที่ออก) อ่านจากล่างขึ้นบน: ข้าวดีด → รำ → ปลายเบอร์ 4,3,2,1
+   = เรียงจากบนลงล่าง: ปลายเบอร์ 1,2,3,4 → รำ → ข้าวดีด (แล้วเว้นหนึ่งแถวก่อน "อ้วนผอม") */
+const bpRankR=d=>/ข้าวดีด/.test(d.name||'')?2:/^รำ/.test(d.name||'')?1:0;
+function bpSortR(a){return a.map((d,i)=>[d,i]).sort((x,y)=>bpRankR(x[0])-bpRankR(y[0])||(bpRankR(x[0])===0?bpNo(x[0])-bpNo(y[0]):0)||x[1]-y[1]).map(x=>x[0])}
 function setBpDefs(p){const t=S.types.find(x=>x.id===p.typeId)||{};return bpSorted(bpDefs({typeId:p.typeId}).filter(d=>d.code||(t.bp&&t.bp.length)))}
 function setBpTank(p,ord,d){return e_((p.bpTanks&&p.bpTanks[d.name])||((ord&&(ord.byproducts||[]).find(z=>z.name===d.name))||{}).tank||'A1A1')}
 const e_=v=>esc(v==null?'':v);
