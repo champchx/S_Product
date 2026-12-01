@@ -822,6 +822,137 @@ html:not(.pm) .fab{display:block;position:fixed;right:22px;bottom:22px;z-index:1
 html:not(.pm) .fab[hidden]{display:none}
 @media print{.ctools,.upd,.feedsec,.fab,.gear,.pgw{display:none!important}}
 </style>
+<style id="r3">
+/* ===== รอบ 3: Customizer (ปุ่มเฟือง), บัญชีธุรการ, โหมดดูอย่างเดียว, คาดการณ์เวลา ===== */
+/* --- สีเพิ่ม (ใช้ :root[...] เพื่อชนะโหมดมืด) --- */
+:root[data-sb=ocean]{--sbg:#13405F}:root[data-sb=forest]{--sbg:#1E4D3A}:root[data-sb=wine]{--sbg:#5B2A3C}
+:root[data-sb=navy]{--sbg:#1F2D4D}:root[data-sb=dark]{--sbg:#2A2E37}:root[data-sb=teal]{--sbg:#0E5F63}:root[data-sb=plum]{--sbg:#4A3E6E}
+:root[data-tb=blue]{--tbbg:linear-gradient(90deg,#00959A,#01B7BB);--tbfg:#fff;--tbline:transparent}
+:root[data-tb=coral]{--tbbg:linear-gradient(90deg,#FE7A4B,#FEA07C);--tbfg:#fff;--tbline:transparent}
+:root[data-tb=slate]{--tbbg:linear-gradient(90deg,#404E67,#586884);--tbfg:#fff;--tbline:transparent}
+:root[data-tb=pink]{--tbbg:linear-gradient(90deg,#FF5370,#FF8A9B);--tbfg:#fff;--tbline:transparent}
+:root[data-tb=cyan]{--tbbg:linear-gradient(90deg,#17C0D8,#5ADAEA);--tbfg:#fff;--tbline:transparent}
+:root[data-tb=green]{--tbbg:linear-gradient(90deg,#0AC282,#3EE0A6);--tbfg:#fff;--tbline:transparent}
+:root[data-tb=azure]{--tbbg:linear-gradient(90deg,#4099FF,#73B4FF);--tbfg:#fff;--tbline:transparent}
+html[data-tbd]:not(.pm) .tbr .clock{background:rgba(255,255,255,.2);color:rgba(255,255,255,.92)}
+html[data-tbd]:not(.pm) .tbr .clock .ct{color:#fff}
+html:not(.pm) .hot::before,html:not(.pm) header>.tabs::before{color:var(--cap,#8C99B2)}
+html[data-brand]:not(.pm) header .brand{background:var(--brandbg)}
+html[data-brand]:not(.pm) header .brand h1,html[data-brand]:not(.pm) .sbtoggle{color:#fff}
+html[data-brand]:not(.pm) header .brand small{color:rgba(255,255,255,.82)}
+/* เมนูซ้ายแบบสว่าง */
+html[data-sbl=light]:not(.pm) header{background:var(--surface);box-shadow:2px 0 18px rgba(20,30,60,.08);border-right:1px solid var(--line)}
+html[data-sbl=light]:not(.pm) header .brand{background:var(--surface2)}
+html[data-sbl=light]:not(.pm) header .brand h1,html[data-sbl=light]:not(.pm) .sbtoggle{color:var(--fg)}
+html[data-sbl=light]:not(.pm) header .brand small{color:var(--muted)}
+html[data-sbl=light]:not(.pm) .sbtoggle:hover{background:rgba(0,0,0,.07)}
+html[data-sbl=light]:not(.pm) .hotb,html[data-sbl=light]:not(.pm) header>.tabs .tab{color:var(--fg)}
+html[data-sbl=light]:not(.pm) .hotb:hover,html[data-sbl=light]:not(.pm) header>.tabs .tab:hover{background:var(--surface2);color:var(--fg)}
+html[data-sbl=light]:not(.pm) .hotb[aria-current=page],html[data-sbl=light]:not(.pm) header>.tabs .tab[aria-selected="true"]{background:var(--surface2);color:var(--coral)}
+html[data-brand][data-sbl=light]:not(.pm) .sbtoggle:hover{background:rgba(255,255,255,.2)}
+/* ตำแหน่งเมนู/แถบบน: ไม่ตรึง */
+html[data-fxs="0"]:not(.pm) header{position:absolute;bottom:auto;height:var(--dh,100vh);min-height:100vh}
+html[data-fxh="0"]:not(.pm) body::after,html[data-fxh="0"]:not(.pm) .tbleft,html[data-fxh="0"]:not(.pm) .tbr,html[data-fxh="0"]:not(.pm) .sbtoggle{transform:translateY(var(--tbo,0px))}
+html[data-anim=off] *,html[data-anim=off] *::before,html[data-anim=off] *::after{animation:none!important;transition:none!important}
+
+/* --- ปุ่มเฟือง --- */
+html:not(.pm) .gear{transition:right .32s cubic-bezier(.4,0,.2,1),width .2s,background .2s,box-shadow .2s;animation:gearIn .7s cubic-bezier(.2,1.3,.4,1) .4s backwards}
+html:not(.pm) .gear::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;animation:gearPulse 2.8s ease-out infinite}
+html:not(.pm) .gear:hover{width:54px;background:#009093;box-shadow:0 6px 22px rgba(1,169,172,.55)}
+html:not(.pm) .gear:hover svg{animation-duration:1.3s}
+html:not(.pm) .gear:active{transform:scale(.93)}
+html:not(.pm) .gear.open{right:340px;border-radius:23px 0 0 23px;background:#009093}
+html:not(.pm) .gear.open::before{animation:none}
+html:not(.pm) .gear.open svg{animation-duration:2.4s}
+html[data-spin=off]:not(.pm) .gear svg{animation:none}
+@keyframes gearIn{from{transform:translateX(110%);opacity:0}}
+@keyframes gearPulse{0%{box-shadow:0 0 0 0 rgba(1,169,172,.55)}70%,100%{box-shadow:0 0 0 15px rgba(1,169,172,0)}}
+html:not(.pm) .gear.burst svg{animation:gearBurst .8s cubic-bezier(.3,.1,.2,1)}
+@keyframes gearBurst{to{transform:rotate(720deg)}}
+/* --- แผง Customizer --- */
+html:not(.pm) .gpanel{width:340px;padding:0 0 28px;background:var(--surface)}
+.gpanel .gph{padding:16px 20px;flex-direction:row;background:linear-gradient(90deg,#01A9AC,#01C4C8)}
+.gpanel .gph b{display:block}.gpanel .gph small{display:block;font-size:12px;opacity:.85;font-weight:400;margin-top:2px}
+.gpanel .gtt{font-size:13px;font-weight:600;color:var(--fg);margin:16px 20px 0;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.gpanel .glay{display:flex;gap:12px;margin:12px 20px 4px}
+.gpanel .glay button{width:56px;height:46px;border-radius:7px;border:2px solid transparent;cursor:pointer;padding:0;box-shadow:0 1px 6px rgba(20,30,60,.18);transition:transform .15s,border-color .15s}
+.gpanel .glay button:hover{transform:translateY(-2px)}
+.gpanel .glay button[aria-pressed=true]{border-color:#01A9AC}
+.gpanel .glay .l1{background:linear-gradient(90deg,#fff 0 30%,#EEF1F6 30%)}
+.gpanel .glay .l2{background:linear-gradient(90deg,#404E67 0 30%,#EEF1F6 30%)}
+.gpanel .gpre{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 20px 0}
+.gpanel .gpre button{display:flex;flex-direction:column;align-items:center;gap:5px;padding:7px 4px 6px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;cursor:pointer;font-size:12px;transition:transform .15s,box-shadow .15s,border-color .15s}
+.gpanel .gpre button:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(20,30,60,.14);border-color:#01A9AC}
+.gpanel .gpre i{display:block;width:100%;height:34px;border-radius:5px;position:relative;overflow:hidden;background:#EEF1F6}
+.gpanel .gpre i::before{content:"";position:absolute;left:0;top:0;bottom:0;width:30%;background:var(--ps)}
+.gpanel .gpre i::after{content:"";position:absolute;left:30%;right:0;top:0;height:28%;background:var(--pt)}
+.gpanel .gpre i b{position:absolute;left:38%;bottom:7px;width:10px;height:10px;border-radius:3px;background:var(--pa)}
+.gpanel .grow{display:flex;gap:8px;margin:12px 20px 0}
+.gpanel .grow button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 8px;border:1px dashed #01A9AC;background:transparent;color:#009093;border-radius:7px;cursor:pointer;font-size:13.5px;font-weight:600;transition:background .15s,transform .15s}
+.gpanel .grow button:hover{background:rgba(1,169,172,.1)}.gpanel .grow button:active{transform:scale(.97)}
+.gpanel .gtabs{display:flex;margin:16px 16px 0;border-bottom:2px solid #01A9AC}
+.gpanel .gtabs button{flex:1;padding:11px 6px;border:0;background:transparent;color:var(--fg);font-weight:600;font-size:13.5px;cursor:pointer;border-radius:5px 5px 0 0;transition:background .2s,color .2s}
+.gpanel .gtabs button[aria-selected=true]{background:#01A9AC;color:#fff}
+.gpanel .gbody{margin:0 16px;padding:6px 14px 18px;background:var(--bg);border-radius:0 0 7px 7px}
+.gpanel .gbody[hidden]{display:none}
+.gpanel .gbody section{padding:14px 0 0}
+.gpanel .gbody h5{margin:0 0 9px;padding-bottom:7px;border-bottom:1px solid var(--line);font-size:13px;letter-spacing:0;color:var(--fg);font-weight:600}
+.gpanel .gbody .gsw{gap:9px}
+.gpanel .gsw button{position:relative;width:34px;height:34px;transition:transform .15s}
+.gpanel .gsw button:hover{transform:scale(1.12)}
+.gpanel .gsw button[aria-pressed=true]::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:15px;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.gpanel .gsw button[data-v="#FFFFFF"][aria-pressed=true]::after,.gpanel .gsw button[data-v="#DDDDDD"][aria-pressed=true]::after{color:#4A5568;text-shadow:none}
+.gpanel .gsw.sq button{width:26px;height:26px;border-radius:6px;border-width:0;box-shadow:0 1px 5px rgba(20,30,60,.22)}
+.gpanel .gsw.sq button[aria-pressed=true]{box-shadow:0 0 0 2px var(--surface),0 0 0 4px #01A9AC}
+.gpanel .gsw.win button{width:44px;height:38px;border-radius:6px;border:0;box-shadow:0 2px 7px rgba(20,30,60,.2);background:linear-gradient(var(--sc,#404E67) 0 30%,transparent 30%),#fff}
+.gpanel .gsw.win button[aria-pressed=true]{box-shadow:0 0 0 2px var(--surface),0 0 0 4px #01A9AC}
+.gpanel .gsw.win button[aria-pressed=true]::after{content:none}
+.gpanel .gsw.win.br button{background:linear-gradient(90deg,var(--sc) 0 38%,transparent 38%) 0 0/100% 30% no-repeat,#fff}
+.gpanel .gchk{display:flex;align-items:center;gap:10px;margin:4px 0 0;padding:5px 0;border:0;background:transparent;color:var(--fg);font-size:14px;cursor:pointer;text-align:left;width:100%}
+.gpanel .gchk i{width:20px;height:20px;border:2px solid #01A9AC;border-radius:4px;display:grid;place-items:center;flex:none;transition:background .15s}
+.gpanel .gchk i::after{content:"";width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) scale(0);margin-top:-2px;transition:transform .15s}
+.gpanel .gchk[aria-checked=true] i{background:#01A9AC}.gpanel .gchk[aria-checked=true] i::after{transform:rotate(45deg) scale(1)}
+.gpanel .gbody .seg button{background:var(--surface)}
+.gpanel .gfoot{margin:16px 20px 0;display:flex;gap:8px}
+.gpanel .gfoot button{flex:1;padding:10px;border:0;border-radius:6px;background:#01A9AC;color:#fff;font-weight:600;cursor:pointer}
+@media (prefers-reduced-motion:no-preference){
+.gpanel.open .gsw button,.gpanel.open .gpre button,.gpanel.open .glay button{animation:swIn .38s cubic-bezier(.2,1.3,.4,1) backwards;animation-delay:calc(var(--i,0)*26ms + 120ms)}
+.gpanel.open .gbody:not([hidden]){animation:gFade .3s ease backwards}
+@keyframes swIn{from{opacity:0;transform:scale(.4)}}@keyframes gFade{from{opacity:0;transform:translateY(8px)}}}
+/* --- เมนูผู้ใช้ (หัวโปรไฟล์) --- */
+.whohd{display:none}
+html:not(.pm) .whohd{display:flex;align-items:center;gap:12px;padding:16px 18px 12px;border-bottom:1px solid var(--line);margin-bottom:4px;background:linear-gradient(135deg,var(--accent-soft),transparent)}
+html:not(.pm) .whohd .av,html:not(.pm) .whohd .wav{width:46px;height:46px;flex:none;border-radius:50%;object-fit:cover}
+html:not(.pm) .whohd b{display:block;font-size:15px;color:var(--fg)}html:not(.pm) .whohd small{display:block;color:var(--muted);font-size:12px;margin-top:1px}
+html:not(.pm) .whomenu{min-width:250px}
+html:not(.pm) .whomenu .btn{background:transparent}
+html:not(.pm) .rav .wav.vw{background:#8795A0}
+.wav.vw{display:grid;place-items:center;background:#8795A0;color:#fff}.wav.vw .ic{width:60%;height:60%;stroke:currentColor;fill:none;stroke-width:2}
+.rav .av,.rav .wav{border-radius:50%;object-fit:cover}
+/* --- โหมดดูอย่างเดียว --- */
+.vsep{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px;margin:2px 0}
+.vsep::before,.vsep::after{content:"";flex:1;height:1px;background:var(--line)}
+.vbtn{display:flex;align-items:center;justify-content:center;gap:8px}.vbtn .ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9}
+.vbadge{display:none}
+html.view .vbadge{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:16px;background:var(--warn-soft);color:var(--warn);font-size:12.5px;font-weight:600;white-space:nowrap}
+.vbadge .ic{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2}
+html.pm .vbadge{padding:0;width:38px;height:38px;justify-content:center;border-radius:50%}html.pm .vbadge span{display:none}html.pm .vbadge .ic{width:19px;height:19px}
+html.view:not(.pm) .tbr .who .vbadge{order:-1;margin-right:4px}
+html.view .gear-hide{display:none}
+html.view #modal .foot.acts:empty{display:none}
+/* --- คาดการณ์เวลา --- */
+.fcbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:11px 16px;margin:0 0 14px;border-radius:8px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--c4);box-shadow:var(--shadow);font-size:14px;color:var(--fg)}
+.fcbar[hidden]{display:none}
+.fcbar .fci{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#4099FF,#73B4FF);color:#fff;flex:none}
+.fcbar .fci .ic{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2}
+.fcbar .fcl{display:flex;flex-wrap:wrap;gap:4px 18px;flex:1 1 300px}
+.fcbar b{color:var(--c4)}.fcbar b.all{color:var(--c1)}
+.fcbar .fcn{flex:1 0 100%;margin:0;font-size:12px}
+.fcw b{color:var(--c4)}
+.fcbox{display:flex;flex-direction:column;gap:2px}
+.fcbox .kv b.big{font-size:17px;color:var(--c4)}
+.fcbox .pgw{margin:8px 0 6px}
+</style>
 </head>
 <body>
 <div class="wrap" id="app" hidden>
@@ -894,6 +1025,7 @@ html:not(.pm) .fab[hidden]{display:none}
       <input id="q" class="grow" type="search" placeholder="ค้นหาเลขที่ หรือรหัสสูตร">
       <button class="btn primary" data-act="pick-plan">+ เริ่มการผลิตจากแผน</button>
     </div>
+    <div id="fcbar" class="fcbar" hidden></div>
     <div id="list" class="list"></div>
   </section>
 
@@ -1039,8 +1171,30 @@ function liveSec(o){
   const op=(o.pauses||[]).find(p=>!p.to);if(op&&o.status!=='done'&&o.status!=='off')open=Math.max(0,now-+new Date(op.from));
   const f=x=>Math.floor(x/1000);return{tot:f(tot),loss:f(loss),net:Math.max(0,f(tot-loss)),open:f(open)};
 }
+/* ---- คาดการณ์เวลาของรายการผลิต: เวลาที่ต้องใช้ = จำนวน ÷ กำลังผลิต (ค่ามาตรฐาน CAP_TPH หรืออัตราเฉลี่ยของชนิดข้าวนั้นจากงานที่เสร็จแล้ว) ---- */
+const estSec=(o,tph)=>(+o.qty||0)>0?(+o.qty)/(((+tph)||CAP_TPH)*1000)*3600:0;
+const _hr={};
+function histRate(o){
+  const k=o.typeId||'',c=_hr[k];if(c&&Date.now()-c.t<20000&&c.v!==undefined)return c.v;
+  const L=S.orders.filter(x=>x.typeId&&x.typeId===o.typeId&&st(x)==='done').sort((a,b)=>String(b.endAt||'').localeCompare(String(a.endAt||''))).map(x=>mx(x).rate).filter(r=>r>0&&isFinite(r)).slice(0,5);
+  const v=L.length?{tph:L.reduce((a,b)=>a+b,0)/L.length,n:L.length}:null;_hr[k]={t:Date.now(),v};return v}
+function forecast(o){
+  if(!o||!o.startAt||o.status==='done'||!(+o.qty>0))return null;
+  const s=st(o),est=estSec(o),L=liveSec(o),rem=Math.max(0,est-L.net),over=Math.max(0,L.net-est),now=Date.now();
+  const h=histRate(o),hEst=h?estSec(o,h.tph):0,hRem=Math.max(0,hEst-L.net);
+  return{s,est,net:L.net,rem,over,pct:est?L.net/est*100:0,eta:s==='off'?null:now+rem*1000,h,hEst,hEta:h&&s!=='off'?now+hRem*1000:null}
+}
+const etaTxt=ms=>{if(!ms)return '—';const d=new Date(ms),n=new Date(),same=d.toDateString()===n.toDateString(),t=p2(d.getHours())+':'+p2(d.getMinutes());return same?t+' น.':d.getDate()+' '+MON[d.getMonth()]+' '+t+' น.'};
+function fcVal(f,k){
+  if(!f)return '';
+  if(k==='eta')return f.eta?etaTxt(f.eta):'รอเข้างาน';
+  if(k==='heta')return f.hEta?etaTxt(f.hEta):'รอเข้างาน';
+  if(k==='rem')return f.over?'เกินประมาณการ '+hrTxt(f.over/3600):'เหลือ '+hrTxt(f.rem/3600);
+  return '';
+}
 function tickLive(){
   if(document.hidden)return;
+  document.querySelectorAll('[data-fc]').forEach(n=>{const o=S.orders.find(x=>x.id===n.dataset.fc),f=o&&forecast(o);if(f)n.textContent=fcVal(f,n.dataset.k)});
   const c=$('#clock');
   if(c&&S.role){const d=new Date();c.querySelector('.cd').textContent=`${DOW[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()+543}`;c.querySelector('.ct').textContent=`${p2(d.getHours())}:${p2(d.getMinutes())}:${p2(d.getSeconds())}`}
   document.querySelectorAll('[data-prog]').forEach(n=>{const o=S.orders.find(x=>x.id===n.dataset.prog);if(!o||!o.startAt||o.status==='done')return;const exp=(+o.qty||0)/(CAP_TPH*1000)*3600;if(!exp)return;const p=liveSec(o).net/exp*100,w=n.parentNode.parentNode;n.style.width=Math.min(100,p)+'%';w.classList.toggle('over',p>100);const e=w.querySelector('em');if(e)e.textContent=Math.round(p)+'% ของเวลาประมาณการ'+(p>100?' (เกิน)':'')});
@@ -1048,14 +1202,14 @@ function tickLive(){
   const cache={};ns.forEach(n=>{const id=n.dataset.live;let l=cache[id];if(l===undefined){const o=S.orders.find(x=>x.id===id);l=cache[id]=o&&o.startAt&&o.status!=='done'?liveSec(o):null}if(l)n.textContent=hms(l[n.dataset.k]||0)});
 }
 const isPhone=()=>document.documentElement.classList.contains('pm');
-const ICO={key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/>',monitor:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',phone:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',out:'<path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10"/>',download:'<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14"/>',dots:'<circle cx="5" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="19" cy="12" r="1.4" fill="currentColor"/>'};
+const ICO={clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/>',monitor:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',phone:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',out:'<path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10"/>',download:'<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14"/>',dots:'<circle cx="5" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="19" cy="12" r="1.4" fill="currentColor"/>'};
 const icon=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>`;
 function moreForm(){
   const ph=isPhone();
-  openModal(`<div class="row"><div><div class="name">เมนู</div><div class="hint">${isAdmin()?'ธุรการ':(S.nick?esc(S.nick):'พนักงาน')}</div></div><button class="btn sm" data-act="close">ปิด</button></div>
+  openModal(`<div class="row"><div><div class="name">เมนู</div><div class="hint">${isAdmin()?'ธุรการ':isViewer()?'ผู้เยี่ยมชม (ดูอย่างเดียว)':(S.nick?esc(S.nick):'พนักงาน')}</div></div><button class="btn sm" data-act="close">ปิด</button></div>
     <div class="menu">${isStandalone()?'':`<button class="mi" data-act="install-app">${icon('download')}<span>ติดตั้งเป็นแอป<small>เปิดจากหน้าจอหลักได้เหมือนแอปทั่วไป</small></span></button>`}${isAdmin()?`<button class="mi" data-act="pw">${icon('key')}<span>เปลี่ยนรหัสผ่าน</span></button>`:(S.uid?`<button class="mi" data-act="my-account">${icon('user')}<span>บัญชีของฉัน</span></button>`:'')}
       <button class="mi" data-act="ui-mode">${icon(ph?'monitor':'phone')}<span>${ph?'สลับเป็นโหมดคอมพิวเตอร์':'สลับเป็นโหมดโทรศัพท์'}</span></button>
-      <button class="mi danger" data-act="logout">${icon('out')}<span>ออกจากระบบ</span></button></div>`);
+      <button class="mi ${isViewer()?'':'danger'}" data-act="logout">${icon(isViewer()?'user':'out')}<span>${isViewer()?'เข้าสู่ระบบ':'ออกจากระบบ'}</span></button></div>`);
 }
 let uiMem='';
 const uiPref=()=>{let m='';try{m=localStorage.getItem('bscm-ui')||''}catch(e){}return m||uiMem};
@@ -1100,9 +1254,13 @@ function segView(o,i){
 const segCount=o=>hasOff(o)?segsOf(o).length:1;
 function upd(o,patch,drop,quiet){const d={...o,...patch};delete d.id;(drop||[]).forEach(k=>delete d[k]);return put('orders',o.id,d,quiet)}
 const isAdmin=()=>S.role==='admin';
+const isViewer=()=>S.role==='viewer';
+/* โหมดดูอย่างเดียว: ปุ่ม/คำสั่งที่อนุญาต (ดูข้อมูล เปลี่ยนหน้า กรอง เปิดรายละเอียด) นอกนั้นซ่อนและกดไม่ได้ */
+const VIEW_OK=['tab','open','plan-open','close','logout','ui-mode','more','install-app','sb-toggle','dkind','dprev','dnext','dtoday','dclear','dtv','pwk-prev','pwk-next','pwk-this','pwk-all','ev-open'];
+(function(){const st=document.createElement('style');st.id='viewcss';st.textContent='html.view [data-act]'+VIEW_OK.map(a=>':not([data-act="'+a+'"])').join('')+'{display:none!important}';document.head.appendChild(st)})();
 const admNameKey=()=>LS+'-admin-fullname';
-const myFullName=()=>{if(isAdmin()){try{return localStorage.getItem(admNameKey())||''}catch(e){return ''}}const u=S.users.find(x=>x.id===S.uid);return u&&u.name?String(u.name).trim():''};
-const byName=()=>S.role==='admin'?'ธุรการ':(S.role?(S.nick?S.nick+' (พนักงาน)':'พนักงาน'):'');
+const myFullName=()=>{if(isAdmin()){if(S.adminName)return S.adminName;try{return localStorage.getItem(admNameKey())||''}catch(e){return ''}}const u=S.users.find(x=>x.id===S.uid);return u&&u.name?String(u.name).trim():''};
+const byName=()=>S.role==='admin'?'ธุรการ':S.role==='viewer'?'ผู้เยี่ยมชม':(S.role?(S.nick?S.nick+' (พนักงาน)':'พนักงาน'):'');
 const JUMBO_FULL_CODE={'W6MBP701-NB':703},JUMBO_FULL={'รำ':703},JUMBO_DEFAULT=1203,JUMBO_TARE=3; /* ล็อคน้ำหนักเต็มตามรหัส: W6MBP701-NB (รำขัดมัน-ข้าวหอมมะลิ) = 703 */ // น้ำหนักเต็ม 1 จัมโบ้ (กก.) แยกตามผลพลอยได้ และน้ำหนักหักต่อใบ เศษนับเป็น 1 ใบ
 const codeKey=c=>String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
 const jumboKg=(name,code)=>{const k=codeKey(code);for(const c in JUMBO_FULL_CODE)if(codeKey(c)===k&&k)return JUMBO_FULL_CODE[c];return JUMBO_FULL[name]||(/รำ/.test(name||'')?JUMBO_FULL['รำ']:0)||JUMBO_DEFAULT};
@@ -1143,7 +1301,7 @@ function mx(o){
 const dts=s=>s?new Date(s).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'-';
 async function sha(t){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('rice:'+t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=5381;for(const c of 'rice:'+t)h=((h<<5)+h+c.charCodeAt(0))|0;return 'f'+h}}
 const codeOf=o=>o.code||((S.types.find(t=>t.id===o.typeId)||{}).code)||'';
-const S={dash:{kind:'day',ref:Date.now(),type:'',status:'all',q:''},role:null,nick:'',uid:'',loginUser:null,users:[],avatars:{},typeFilter:'',adminHash:null,plans:[],pf:'open',pwk:'',reord:null,ptype:'',pq:'',types:[],catalog:[],places:[],catSub:'codes',events:[],evInit:false,orders:[],filter:'running',q:'',tab:'plans'};
+const S={adminName:'',viewerOff:false,dash:{kind:'day',ref:Date.now(),type:'',status:'all',q:''},role:null,nick:'',uid:'',loginUser:null,users:[],avatars:{},typeFilter:'',adminHash:null,plans:[],pf:'open',pwk:'',reord:null,ptype:'',pq:'',types:[],catalog:[],places:[],catSub:'codes',events:[],evInit:false,orders:[],filter:'running',q:'',tab:'plans'};
 const API_URL='https://script.google.com/macros/s/AKfycbxyyP1SutUjAhqpTx1DXflB5XXoNuDecPbFq7wk_68YneJz_of-Mjt_rpUEBSqdHlq8/exec';
 const SHEET=/^https:\/\/script\.google\.com\//.test(API_URL);
 let pending=0,wv=0;
@@ -1159,7 +1317,7 @@ function safeRender(){try{render()}catch(e){console.error(e)}}
 function fail(msg,e){console.error(e);toast(msg+(e&&e.message?': '+String(e.message).slice(0,140):''),7000)}
 let chain=Promise.resolve(),netN=0,saveN=0;
 function netTick(d,save){netN+=d;if(save)saveN+=d;const a=$('#netbar'),b=$('#savepill');if(a)a.hidden=netN<=0;if(b)b.hidden=saveN<=0}
-function api(body){const r=chain.then(()=>apiRaw(body));chain=r.catch(()=>{});return r} // ส่งทีละคำสั่งตามลำดับ ไม่ชนกัน
+function api(body){if(isViewer())return Promise.reject(new Error('โหมดดูอย่างเดียว'));const r=chain.then(()=>apiRaw(body));chain=r.catch(()=>{});return r} // ส่งทีละคำสั่งตามลำดับ ไม่ชนกัน
 async function apiRaw(body){
   netTick(1,true);try{return await apiRaw0(body)}finally{netTick(-1,true)}
 }
@@ -1188,7 +1346,8 @@ async function pull0(){
   const j=await r.json();if(!j.ok)throw new Error(j.error||'api error');
   if(pending>0||wv!==v0)return; // มีการบันทึกระหว่างโหลด ข้อมูลที่ได้มาอาจเก่ากว่า จึงไม่นำมาทับ
   S.types=j.riceTypes||[];S.orders=j.orders||[];S.plans=j.plans||[];
-  const a=(j.settings||[]).find(x=>x.id==='admin');S.adminHash=a?a.hash:null;
+  const a=(j.settings||[]).find(x=>x.id==='admin');S.adminHash=a?a.hash:null;S.adminName=a&&a.name?String(a.name):'';S.viewerOff=!!(a&&a.viewerOff);
+  if(S.viewerOff&&S.role==='viewer'){S.role=null;try{sessionStorage.removeItem('rice-role')}catch(e){}}
   const uu=(j.settings||[]).find(x=>x.id==='users'),nl=uu&&Array.isArray(uu.list)?uu.list:[],avm={};
   (j.settings||[]).forEach(x=>{if(/^avatar-/.test(x.id)&&x.img)avm[x.id.slice(7)]=x.img});
   {const old=new Set(S.events.map(x=>x.id));S.events=(j.settings||[]).filter(x=>/^ev-/.test(x.id)&&x.t).map(x=>({...x})).sort((a,b)=>b.t-a.t);const fresh=S.events.filter(x=>!old.has(x.id));if(S.evInit)notifyNew(fresh);S.evInit=true}
@@ -1200,6 +1359,7 @@ async function pull0(){
   if(!S.role&&chg&&!S.loginUser&&typeof showLogin==='function'&&!$('#login').hidden)showLogin();
 }
 async function putMany(ops,quiet){
+  if(isViewer()){toast('โหมดดูอย่างเดียว · แก้ไขข้อมูลไม่ได้');return false}
   try{
     const q=quiet?{quiet:true}:{};
     const evs=ops.flatMap(([c,i,d])=>evFor(c,(S[KEY[c]]||[]).find(x=>x.id===i),{...d,id:i}));
@@ -1220,6 +1380,7 @@ async function putMany(ops,quiet){
 }
 const put=(coll,id,data,quiet)=>putMany([[coll,id,data]],quiet);
 async function del(coll,id){
+  if(isViewer()){toast('โหมดดูอย่างเดียว · แก้ไขข้อมูลไม่ได้');return false}
   try{
     const gone=(S[KEY[coll]]||[]).find(x=>x.id===id);
     S[KEY[coll]]=S[KEY[coll]].filter(x=>x.id!==id);wv++;safeRender();
@@ -1238,11 +1399,20 @@ async function saveUsers(list){
   if(SHEET){pending++;try{await api({action:'set',coll:'settings',id:'users',data:{list}})}catch(e){S.users=old;S._usig=JSON.stringify(old);throw e}finally{pending--;wv++}}
   else{try{localStorage.setItem(LS+'-users',JSON.stringify(list))}catch(e){}}
 }
-async function saveAdminHash(h){
-  S.adminHash=h;
-  if(SHEET){await api({action:'set',coll:'settings',id:'admin',data:{hash:h}})}
-  else{try{localStorage.setItem(LS+'-admin',h)}catch(e){}}
+async function saveAdminDoc(p){
+  const old={h:S.adminHash,n:S.adminName,v:S.viewerOff};
+  if(p.hash!==undefined)S.adminHash=p.hash;if(p.name!==undefined)S.adminName=p.name;if(p.viewerOff!==undefined)S.viewerOff=!!p.viewerOff;
+  wv++;
+  if(SHEET){
+    pending++;
+    try{await api({action:'set',coll:'settings',id:'admin',data:{hash:S.adminHash||null,name:S.adminName||'',viewerOff:!!S.viewerOff}})}
+    catch(e){S.adminHash=old.h;S.adminName=old.n;S.viewerOff=old.v;throw e}
+    finally{pending--;wv++}
+  }else{
+    try{if(S.adminHash)localStorage.setItem(LS+'-admin',S.adminHash);else localStorage.removeItem(LS+'-admin');localStorage.setItem(LS+'-adminx',JSON.stringify({name:S.adminName||'',viewerOff:!!S.viewerOff}))}catch(e){}
+  }
 }
+const saveAdminHash=h=>saveAdminDoc({hash:h});
 async function init(){
   try{S.role=sessionStorage.getItem('rice-role')||null;S.nick=sessionStorage.getItem('rice-nick')||'';S.uid=sessionStorage.getItem('rice-uid')||''}catch(e){}
   if(SHEET){
@@ -1255,7 +1425,7 @@ async function init(){
     document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('#modal').hidden)pull().catch(()=>{})});
     return;
   }
-  try{S.adminHash=localStorage.getItem(LS+'-admin')||null;S.users=JSON.parse(localStorage.getItem(LS+'-users')||'[]');S.catalog=JSON.parse(localStorage.getItem(LS+'-catalog')||'[]');S.places=JSON.parse(localStorage.getItem(LS+'-places')||'[]');S.events=JSON.parse(localStorage.getItem(LS+'-events')||'[]');S.avatars=JSON.parse(localStorage.getItem(LS+'-avatars')||'{}')}catch(e){}
+  try{S.adminHash=localStorage.getItem(LS+'-admin')||null;{const x=JSON.parse(localStorage.getItem(LS+'-adminx')||'{}');S.adminName=x.name||'';S.viewerOff=!!x.viewerOff}S.users=JSON.parse(localStorage.getItem(LS+'-users')||'[]');S.catalog=JSON.parse(localStorage.getItem(LS+'-catalog')||'[]');S.places=JSON.parse(localStorage.getItem(LS+'-places')||'[]');S.events=JSON.parse(localStorage.getItem(LS+'-events')||'[]');S.avatars=JSON.parse(localStorage.getItem(LS+'-avatars')||'{}')}catch(e){}
   lsLoad();render();
   notice('ยังไม่ได้ตั้งค่า API_URL ข้อมูลจะเก็บไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น');
 }
@@ -1279,7 +1449,7 @@ function ingDatalist(){const s=new Map();S.catalog.forEach(c=>s.set(c.name,c.cod
   $('#dl-ing').innerHTML=[...s].map(([n,c])=>`<option value="${esc(n)}"${c?` label="${esc(c)}"`:''}>`).join('');
   $('#dl-code').innerHTML=S.catalog.map(c=>`<option value="${esc(c.code)}" label="${esc(c.name)}">`).join('')}
 /* ---------- in-app notifications (กล่องแจ้งเตือนในแอป) ---------- */
-const meKey=()=>isAdmin()?'admin':(S.uid||'staff');
+const meKey=()=>isAdmin()?'admin':isViewer()?'viewer':(S.uid||'staff');
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const ntOn=()=>lsGet(LS+'-nt-on-'+meKey())!=='0';
@@ -1327,7 +1497,7 @@ async function sysShow(ev){
   try{const n=new Notification('BSCM · '+ev.text,o);n.onclick=()=>{try{window.focus();n.close()}catch(e){}}}catch(e){}
 }
 function notifyNew(fresh){
-  if(!S.role||!ntOn())return;
+  if(!S.role||isViewer()||!ntOn())return;
   const mine=fresh.filter(evVisible).filter(x=>x.t>ntSeen());
   if(!mine.length)return;
   if(document.hidden&&sysOn()){mine.slice(0,3).forEach(sysShow);if(mine.length>3)sysShow({id:'ev-more'+Date.now(),t:Date.now(),text:`มีการแจ้งเตือนใหม่อีก ${mine.length-3} รายการ`});return}
@@ -1511,7 +1681,8 @@ function showLogin(){
   ${staffPick}
   <label class="ck" style="margin:2px 0"><input type="checkbox" id="l-rem" checked> จำรหัสไว้ในเครื่องนี้ (ครั้งต่อไปเข้าได้เลย)</label>
   <div class="field"><label for="l-pw">ธุรการ ใส่รหัสผ่าน</label><input id="l-pw" type="password" autocomplete="off"></div>
-  <button class="btn" data-act="login-admin" style="padding:12px">เข้าใช้งานในฐานะธุรการ</button></div>`;
+  <button class="btn" data-act="login-admin" style="padding:12px">เข้าใช้งานในฐานะธุรการ</button>
+  ${S.viewerOff?'':`<div class="vsep"><span>หรือ</span></div><button class="btn vbtn" data-act="login-view" style="padding:12px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg> เข้าดูอย่างเดียว (ไม่ต้องมีบัญชี)</button><div class="hint" style="text-align:center;margin-top:-4px">ดูแดชบอร์ด แผนการผลิต และรายการผลิตได้ · กดแก้ไขอะไรไม่ได้</div>`}</div>`;
   L.hidden=false;
   $('#l-pw').addEventListener('keydown',e=>{if(e.key==='Enter')loginAdmin()});
   const up=$('#l-upin');if(up){up.focus();const go=e=>{if(e.key==='Enter')loginUser(S.loginUser)};up.addEventListener('keydown',go);const u2=$('#l-upin2');if(u2)u2.addEventListener('keydown',go)}
@@ -1575,7 +1746,7 @@ function autoLogin(){
   return false;
 }
 const remOn=()=>{const e=$('#l-rem');return !e||e.checked};
-function setRole(r,nick,uid){S.role=r;S.nick=r==='staff'?(nick||''):'';S.uid=r==='staff'?(uid||''):'';S.loginUser=null;try{r?sessionStorage.setItem('rice-role',r):sessionStorage.removeItem('rice-role');S.nick?sessionStorage.setItem('rice-nick',S.nick):sessionStorage.removeItem('rice-nick');S.uid?sessionStorage.setItem('rice-uid',S.uid):sessionStorage.removeItem('rice-uid')}catch(e){}
+function setRole(r,nick,uid){S.role=r;document.documentElement.classList.toggle('view',r==='viewer');S.nick=r==='staff'?(nick||''):'';S.uid=r==='staff'?(uid||''):'';S.loginUser=null;try{r?sessionStorage.setItem('rice-role',r):sessionStorage.removeItem('rice-role');S.nick?sessionStorage.setItem('rice-nick',S.nick):sessionStorage.removeItem('rice-nick');S.uid?sessionStorage.setItem('rice-uid',S.uid):sessionStorage.removeItem('rice-uid')}catch(e){}
   if(r){$('#login').hidden=true;$('#login').innerHTML=''}render();
   if(r==='staff'){const u=S.users.find(x=>x.id===S.uid);if(u&&!(u.name||'').trim())setTimeout(()=>{if(S.role==='staff'&&!myFullName())accountForm(true)},400)}}
 async function loginAdmin(){
@@ -1585,6 +1756,37 @@ async function loginAdmin(){
   if(h!==want){toast('รหัสผ่านไม่ถูกต้อง');$('#l-pw').value='';return}
   setRemember(remOn()?{role:'admin',h:S.adminHash||'default'}:null);
   setRole('admin');
+}
+function adminForm(){
+  openModal(`<h2>ตั้งค่าบัญชีธุรการ</h2>
+  ${avatarPicker('admin','ธุรการ')}<input id="ad-nick" type="hidden" value="ธุรการ">
+  <div class="field"><label for="ad-name">ชื่อ-นามสกุล (ใช้เป็นผู้รายงานในใบรายงานการผลิต)</label><input id="ad-name" maxlength="60" value="${esc(myFullName())}" placeholder="เช่น สมหญิง ใจดี"><div class="hint">เก็บไว้ในระบบ ใช้ร่วมกันทุกเครื่องที่ธุรการเข้าสู่ระบบ</div></div>
+  <div class="field"><span class="lbl">เปลี่ยนรหัสผ่าน (เว้นว่างถ้าไม่เปลี่ยน)</span>
+    <input id="ad-old" type="password" autocomplete="off" placeholder="รหัสผ่านปัจจุบัน">
+    <input id="ad-new" type="password" autocomplete="off" placeholder="รหัสผ่านใหม่ (อย่างน้อย 4 ตัวอักษร)">
+    <input id="ad-new2" type="password" autocomplete="off" placeholder="ยืนยันรหัสผ่านใหม่"></div>
+  <div class="field"><span class="lbl">โหมดดูอย่างเดียว</span><label class="ck"><input type="checkbox" id="ad-view" ${S.viewerOff?'':'checked'}> อนุญาตให้คนที่ไม่มีบัญชีเข้าดูแดชบอร์ด แผน และรายการผลิตได้ (กดทำอะไรไม่ได้)</label></div>
+  <div class="foot"><button class="btn" data-act="close">ยกเลิก</button><button class="btn primary" id="ad-save">บันทึก</button></div>`,()=>{
+    bindAvatar('admin','#ad-nick');
+    $('#ad-save').onclick=async()=>{
+      const name=$('#ad-name').value.trim(),old=$('#ad-old').value,nw=$('#ad-new').value,n2=$('#ad-new2').value;
+      let hash=S.adminHash;
+      if(old||nw||n2){
+        const want=S.adminHash||await sha('1234');
+        if(await sha(old)!==want)return toast('รหัสผ่านปัจจุบันไม่ถูกต้อง');
+        if(nw.length<4)return toast('รหัสผ่านใหม่ต้องมีอย่างน้อย 4 ตัวอักษร');
+        if(nw!==n2)return toast('รหัสผ่านใหม่ทั้งสองช่องไม่ตรงกัน');
+        hash=await sha(nw);
+      }
+      try{
+        await saveAdminDoc({hash,name,viewerOff:!$('#ad-view').checked});
+        try{localStorage.setItem(admNameKey(),name)}catch(e){}
+        await applyAvatar('admin');
+        {const r=getRemember();if(r&&r.role==='admin')setRemember({role:'admin',h:S.adminHash||'default'})}
+        closeModal();toast('บันทึกบัญชีธุรการแล้ว');render();
+      }catch(e){fail('บันทึกไม่สำเร็จ',e)}
+    };
+  });
 }
 function pwForm(){
   openModal(`<h2>เปลี่ยนรหัสผ่านธุรการ</h2>
@@ -1599,13 +1801,20 @@ function pwForm(){
     };
   });
 }
+function meAv(sz){
+  if(isAdmin())return S.avatars.admin?avatarHtml('admin','ธุรการ',sz):`<span class="wav">ธ</span>`;
+  if(isViewer())return `<span class="wav vw" style="${sz<30?'':''}">${icon('eye')}</span>`;
+  return S.uid?avatarHtml(S.uid,S.nick,sz):`<span class="wav">${esc((S.nick||'พ').slice(0,1))}</span>`;
+}
 function renderWho(){
-  const ph=isPhone(),I=icon;
-  {const nm=isAdmin()?'ธุรการ':(S.nick?esc(S.nick):'พนักงาน'),av=!isAdmin()&&S.uid?avatarHtml(S.uid,S.nick,30):`<span class="wav">${isAdmin()?'ธ':esc((S.nick||'พ').slice(0,1))}</span>`;
-  const bell=`<button class="btn sm bell" data-act="inbox" aria-label="การแจ้งเตือน"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0112 0c0 7 3 8 3 8H3s3-1 3-8M10.3 20a2 2 0 003.4 0"/>${ntOn()?'':'<path d="M3 3l18 18"/>'}</svg>${ntOn()&&ntUnread()?`<span class="bdg">${ntUnread()}</span>`:''}</button>`;
-  const acct=isAdmin()?`<button class="btn sm" data-act="pw" aria-label="เปลี่ยนรหัสผ่าน">${I('key')}<span class="bl">เปลี่ยนรหัสผ่าน</span></button>`:(S.uid?`<button class="btn sm" data-act="my-account" aria-label="บัญชีของฉัน">${I('user')}<span class="bl">บัญชีของฉัน</span></button>`:'');
-  $('#who').innerHTML=S.role?`<span class="role" data-fx="who-toggle" role="button" tabindex="0" aria-haspopup="true"><span class="rav">${av}</span><span class="rn">${nm}</span><i class="chev" aria-hidden="true"></i></span>${bell}${(()=>{const n=isAdmin()?S.orders.filter(o=>o.status==='done'&&!o.summarized).length:0;return isAdmin()?`<button class="btn sm sumb" data-act="tab" data-tab="sum" aria-label="งานที่ต้องสรุป" title="งานที่ต้องสรุป"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 9l2 2 3.5-4M8 16h8"/></svg>${n?`<span class="bdg g">${n}</span>`:''}</button>`:''})()}<div class="whomenu">${acct}<button class="btn sm" data-fx="theme-cycle" aria-label="เปลี่ยนโหมดสี"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A8.5 8.5 0 1110.5 3a6.7 6.7 0 0010.5 10.5z"/></svg><span class="bl" id="theme-lbl">โหมดสี</span></button><button class="btn sm" data-act="ui-mode" aria-label="${ph?'สลับเป็นโหมดคอมพิวเตอร์':'สลับเป็นโหมดโทรศัพท์'}" title="${ph?'โหมดคอมพิวเตอร์':'โหมดโทรศัพท์'}">${I(ph?'monitor':'phone')}<span class="bm">${ph?'โหมดคอม':'โหมดมือถือ'}</span></button><button class="btn sm" data-act="logout" aria-label="ออกจากระบบ">${I('out')}<span class="bl">ออกจากระบบ</span></button></div><button class="btn sm more" data-act="more" aria-label="เมนูเพิ่มเติม">${I('dots')}</button>`:'';}
-  {const rl=$('#clock .rl');if(rl)rl.innerHTML=S.role?`${!isAdmin()&&S.uid?avatarHtml(S.uid,S.nick,20)+' ':''}${isAdmin()?'ธุรการ':(S.nick?esc(S.nick):'พนักงาน')}`:''}
+  const ph=isPhone(),I=icon,vw=isViewer();
+  {const nm=isAdmin()?'ธุรการ':vw?'ผู้เยี่ยมชม':(S.nick?esc(S.nick):'พนักงาน'),av=meAv(30);
+  const bell=vw?'':`<button class="btn sm bell" data-act="inbox" aria-label="การแจ้งเตือน"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0112 0c0 7 3 8 3 8H3s3-1 3-8M10.3 20a2 2 0 003.4 0"/>${ntOn()?'':'<path d="M3 3l18 18"/>'}</svg>${ntOn()&&ntUnread()?`<span class="bdg">${ntUnread()}</span>`:''}</button>`;
+  const acct=isAdmin()?`<button class="btn sm" data-act="my-account" aria-label="ตั้งค่าบัญชีธุรการ">${I('user')}<span class="bl">ตั้งค่าบัญชีธุรการ</span></button>`:(S.uid?`<button class="btn sm" data-act="my-account" aria-label="บัญชีของฉัน">${I('user')}<span class="bl">บัญชีของฉัน</span></button>`:'');
+  const hd=`<div class="whohd">${meAv(46)}<div><b>${isAdmin()?esc(S.adminName||'ธุรการ'):vw?'ผู้เยี่ยมชม':esc(myFullName()||S.nick||'พนักงาน')}</b><small>${isAdmin()?'ธุรการ · ผู้ดูแลระบบ':vw?'โหมดดูอย่างเดียว':'พนักงาน'+(S.nick&&myFullName()?' · '+esc(S.nick):'')}</small></div></div>`;
+  const sumb=isAdmin()?(()=>{const n=S.orders.filter(o=>o.status==='done'&&!o.summarized).length;return `<button class="btn sm sumb" data-act="tab" data-tab="sum" aria-label="งานที่ต้องสรุป" title="งานที่ต้องสรุป"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 9l2 2 3.5-4M8 16h8"/></svg>${n?`<span class="bdg g">${n}</span>`:''}</button>`})():'';
+  $('#who').innerHTML=S.role?`${vw?`<span class="vbadge" title="โหมดดูอย่างเดียว">${I('eye')}<span>ดูอย่างเดียว</span></span>`:''}<span class="role" data-fx="who-toggle" role="button" tabindex="0" aria-haspopup="true"><span class="rav">${av}</span><span class="rn">${nm}</span><i class="chev" aria-hidden="true"></i></span>${bell}${sumb}<div class="whomenu">${hd}${acct}<button class="btn sm" data-fx="theme-cycle" aria-label="เปลี่ยนโหมดสี"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A8.5 8.5 0 1110.5 3a6.7 6.7 0 0010.5 10.5z"/></svg><span class="bl" id="theme-lbl">โหมดสี</span></button><button class="btn sm" data-act="ui-mode" aria-label="${ph?'สลับเป็นโหมดคอมพิวเตอร์':'สลับเป็นโหมดโทรศัพท์'}" title="${ph?'โหมดคอมพิวเตอร์':'โหมดโทรศัพท์'}">${I(ph?'monitor':'phone')}<span class="bm">${ph?'โหมดคอม':'โหมดมือถือ'}</span></button><button class="btn sm" data-act="logout" aria-label="${vw?'เข้าสู่ระบบ':'ออกจากระบบ'}">${I(vw?'user':'out')}<span class="bl">${vw?'เข้าสู่ระบบ':'ออกจากระบบ'}</span></button></div><button class="btn sm more" data-act="more" aria-label="เมนูเพิ่มเติม">${I('dots')}</button>`:'';}
+  {const rl=$('#clock .rl');if(rl)rl.innerHTML=S.role?`${S.role==='staff'&&S.uid?avatarHtml(S.uid,S.nick,20)+' ':''}${isAdmin()?'ธุรการ':isViewer()?'ดูอย่างเดียว':(S.nick?esc(S.nick):'พนักงาน')}`:''}
   tickLive();
 }
 
@@ -1613,6 +1822,7 @@ function renderWho(){
 
 function render(){
   if(!S.role&&autoLogin())return;
+  document.documentElement.classList.toggle('view',isViewer());
   renderWho();
   if(!S.role){$('#app').hidden=true;if($('#login').hidden)showLogin();return}
   $('#app').hidden=false;
@@ -1636,7 +1846,7 @@ function orderRow(o){
   return `<button class="orow" data-s="${s}" data-act="open" data-id="${o.id}">
     <span class="pill ${s}">${LABEL[s]}</span>
     <span class="om"><b>${esc(o.typeName)} ${code?`<span class="code">${esc(code)}</span>`:''}</b><span class="no">${esc(o.no)}</span></span>
-    <span class="ot"><span>${fmt(o.qty)} กก.</span><span>เริ่ม ${dts(o.startAt)}</span>${loss?`<span>สูญเสีย ${fmt(Math.round(loss/60*100)/100)} ชม.</span>`:''}${s!=='done'&&o.startAt?(()=>{const L=liveSec(o);return `<span class="lvw">ผลิตจริง <b class="lv" data-live="${o.id}" data-k="net">${hms(L.net)}</b></span>${s==='paused'&&L.open?`<span class="lvw lvp">หยุดมา <b class="lv" data-live="${o.id}" data-k="open">${hms(L.open)}</b></span>`:''}`})():''}</span>
+    <span class="ot"><span>${fmt(o.qty)} กก.</span><span>เริ่ม ${dts(o.startAt)}</span>${loss?`<span>สูญเสีย ${fmt(Math.round(loss/60*100)/100)} ชม.</span>`:''}${s!=='done'&&o.startAt?(()=>{const L=liveSec(o);return `<span class="lvw">ผลิตจริง <b class="lv" data-live="${o.id}" data-k="net">${hms(L.net)}</b></span>${s==='paused'&&L.open?`<span class="lvw lvp">หยุดมา <b class="lv" data-live="${o.id}" data-k="open">${hms(L.open)}</b></span>`:''}`})():''}${s!=='done'&&o.startAt&&+o.qty>0?`<span class="lvw fcw">คาดเสร็จ <b class="lv" data-fc="${o.id}" data-k="eta">${fcVal(forecast(o),'eta')}</b></span>`:''}</span>
     <span class="chev" aria-hidden="true">›</span>${s!=='done'&&o.startAt&&+o.qty>0?`<span class="pgw"><span class="bar"><i data-prog="${o.id}"></i></span><em>…</em></span>`:''}</button>`;
 }
 function oeeBlock(m){
@@ -1707,7 +1917,14 @@ function orderDetail(id){
     ${o.startAt?`<div><h3 class="lbl" style="margin-bottom:6px">เวลา</h3>
       <div class="kv"><span>${hasOff(o)?(done?'เวลาทำงานรวมทุกช่วง (ไม่รวมช่วงหยุดออกงาน)':'ทำงานมาแล้วรวม (ไม่รวมช่วงหยุดออกงาน)'):(done?'ใช้เวลาทั้งหมด':'ผ่านมาแล้ว')}</span>${done?`<b>${hm(total)}</b>`:`<b class="lv" data-live="${o.id}" data-k="tot">${hms(LS_.tot)}</b>`}</div>
       <div class="kv"><span>เวลาสูญเสียจากการหยุด</span>${done?`<b style="color:${loss?'var(--warn)':'inherit'}">${lossStr(loss)}</b>`:`<b class="lv" data-live="${o.id}" data-k="loss" style="color:${LS_.loss?'var(--warn)':'inherit'}">${hms(LS_.loss)}</b>`}</div>
-      <div class="kv"><span>เวลาผลิตจริง</span>${done?`<b>${hm(Math.max(0,total-loss))}</b>`:`<b class="lv big" data-live="${o.id}" data-k="net">${hms(LS_.net)}</b>`}</div></div>`:''}
+      <div class="kv"><span>เวลาผลิตจริง</span>${done?`<b>${hm(Math.max(0,total-loss))}</b>`:`<b class="lv big" data-live="${o.id}" data-k="net">${hms(LS_.net)}</b>`}</div>${done&&+o.qty>0?(()=>{const est=estSec(o)/60,d=Math.max(0,total-loss)-est;return `<div class="kv"><span>เทียบกับประมาณการ <span class="hint">(${hrTxt(est/60)})</span></span><b style="color:${d>0?'var(--warn)':'var(--accent)'}">${Math.abs(Math.round(d))<1?'ตรงตามประมาณการ':(d>0?'ช้ากว่า ':'เร็วกว่า ')+hm(Math.abs(Math.round(d)))}</b></div>`})():''}</div>`:''}
+    ${(()=>{const f=forecast(o);if(!f)return '';return `<div class="fcbox"><h3 class="lbl" style="margin-bottom:6px">คาดการณ์เวลา</h3>
+      <div class="kv"><span>เวลาผลิตตามประมาณการ <span class="hint">${fmt(o.qty)} กก. ÷ ${CAP_TPH} ตัน/ชม.</span></span><b>${hrTxt(f.est/3600)}</b></div>
+      <div class="kv"><span>เวลาที่เหลือ</span><b data-fc="${o.id}" data-k="rem">${fcVal(f,'rem')}</b></div>
+      <div class="kv"><span>คาดว่าจะเสร็จ ${f.s==='paused'?'<span class="hint">(ถ้าเริ่มผลิตต่อตอนนี้)</span>':f.s==='off'?'<span class="hint">(เริ่มนับต่อเมื่อเข้างาน)</span>':''}</span><b class="big" data-fc="${o.id}" data-k="eta">${fcVal(f,'eta')}</b></div>
+      <span class="pgw"><span class="bar"><i data-prog="${o.id}"></i></span><em>…</em></span>
+      ${f.h?`<div class="kv"><span>ตามสถิติของชนิดข้าวนี้ <span class="hint">เฉลี่ย ${fmt(Math.round(f.h.tph*100)/100)} ตัน/ชม. จาก ${f.h.n} งานล่าสุด</span></span><b data-fc="${o.id}" data-k="heta">${fcVal(f,'heta')}</b></div>`:''}
+      <div class="hint">นับเฉพาะเวลาผลิตจริง (ไม่รวมช่วงหยุด) · ถ้ามีหยุดเพิ่ม เวลาเสร็จจะเลื่อนออกไป</div></div>`})()}
     ${segBlock(o)}
     ${calcBlock}
     <div class="detail">
@@ -1718,7 +1935,19 @@ function orderDetail(id){
     </div>
     ${acts.length?`<div class="foot acts" style="justify-content:flex-start">${acts.join('')}</div>`:''}`);
 }
+function renderFcBar(){
+  const el=$('#fcbar');if(!el)return;
+  const act=S.orders.filter(o=>['running','paused','off'].includes(st(o))).map(forecast).filter(Boolean),q=typeof planQueue==='function'?planQueue():[];
+  if(!act.length&&!q.length){el.hidden=true;el.innerHTML='';return}
+  const remSec=act.reduce((a,f)=>a+f.rem,0),qKg=q.reduce((a,p)=>a+(+p.qty||0),0),qSec=planHr(qKg)*3600,noEta=act.some(f=>f.s==='off'),now=Date.now();
+  const parts=[];
+  if(act.length)parts.push(`<span>งานที่ผลิตอยู่ <b>${act.length}</b> งาน · เหลืออีกประมาณ <b>${remSec?hrTxt(remSec/3600):'0 นาที'}</b>${noEta?'':` → เสร็จ <b>${etaTxt(now+remSec*1000)}</b>`}</span>`);
+  if(q.length)parts.push(`<span>แผนที่รอผลิต <b>${q.length}</b> งาน (${fmt(qKg)} กก.) ใช้อีก <b>${hrTxt(qSec/3600)}</b></span>`);
+  if(act.length&&q.length&&!noEta)parts.push(`<span>คิวทั้งหมดคาดว่าเสร็จ <b class="all">${etaTxt(now+(remSec+qSec)*1000)}</b></span>`);
+  el.innerHTML=`<span class="fci">${icon('clock')}</span><div class="fcl">${parts.join('')}</div><span class="hint fcn">คิดว่าเดินเครื่องทีละงาน ที่ ${CAP_TPH} ตัน/ชม. ไม่รวมเวลาหยุด</span>`;el.hidden=false;
+}
 function renderOrders(){
+  renderFcBar();
   const sel=$('#ftype'),opts='<option value="">ทุกชนิดข้าว</option>'+[...S.types].sort((a,b)=>a.name.localeCompare(b.name,'th')).map(t=>`<option value="${t.id}">${esc(t.name)}${t.code?' ('+esc(t.code)+')':''}</option>`).join('');
   if(sel.dataset.h!==opts){sel.innerHTML=opts;sel.dataset.h=opts}
   if(S.typeFilter&&!S.types.some(t=>t.id===S.typeFilter))S.typeFilter='';
@@ -1947,7 +2176,7 @@ function resultForm(id){
       {const lg=mk>=0?segsOf({...o,startAt:a,status:'running'})[mk]:null;if(lg&&new Date(b)<new Date(lg.from))return toast('เวลาเสร็จต้องไม่ก่อนเวลาเริ่มช่วงสุดท้าย')}
       const by=$('#r-by').value.trim();
       if(!by){if(isAdmin())return toast('กรอกชื่อ-นามสกุลผู้รายงาน');toast('บัญชีของคุณยังไม่มีชื่อ-นามสกุล กรุณากรอกก่อน');closeModal();accountForm(true);return}
-      if(isAdmin()){try{localStorage.setItem(admNameKey(),by)}catch(e){}}
+      if(isAdmin()){try{localStorage.setItem(admNameKey(),by)}catch(e){}if(by&&by!==S.adminName)saveAdminDoc({name:by}).catch(()=>{})}
       syncJumbo();
       const byproducts=readBps(cur);
       const pauses=(o.pauses||[]).map(p=>p.to?p:{...p,to:b});
@@ -3044,6 +3273,7 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b)return;
   const id=b.dataset.id;
   const act=b.dataset.act;
+  if(isViewer()&&!VIEW_OK.includes(act)){toast('โหมดดูอย่างเดียว · เข้าสู่ระบบเพื่อใช้งานส่วนนี้');return}
   if(['edit-order','del-order','sum-edit','sum-line','edit-type','del-type','reopen','del-pause','pw','weight','new-type','new-user','edit-user','del-user','seed','new-plan','edit-plan','del-plan','plan-up','plan-down','plan-top','reord-start','reord-save','reord-cancel','plan-update','plan-sync','plan-sync-all','new-place','edit-place','del-place','places-import'].includes(act)&&!isAdmin()){toast('เฉพาะธุรการเท่านั้น');return}
   if(act==='record'){const o=S.orders.find(x=>x.id===id);if(o&&o.status==='done'&&!isAdmin()){toast('เฉพาะธุรการแก้ไขผลที่บันทึกแล้วได้');return}}
   switch(act){
@@ -3086,6 +3316,7 @@ document.addEventListener('click',e=>{
       i.value='';break}
     case 'add-w':$(b.dataset.t||'#w-rows').insertAdjacentHTML('beforeend',wRow());break;
     case 'login-staff':setRole('staff');break;
+    case 'login-view':if(S.viewerOff){toast('ธุรการปิดโหมดดูอย่างเดียวไว้');break}setRemember(null);S.tab=S.tab==='recipes'||S.tab==='users'||S.tab==='sum'||S.tab==='catalog'?'dash':S.tab;setRole('viewer');break;
     case 'print-dash':printDash();break;
     case 'xl-dash':exportDashXlsx();break;
     case 'xl-order':exportReportXlsx(id);break;
@@ -3100,7 +3331,7 @@ document.addEventListener('click',e=>{
     case 'pick-user':S.loginUser=id;showLogin();break;
     case 'login-back':S.loginUser=null;showLogin();break;
     case 'login-user':loginUser(id);break;
-    case 'my-account':accountForm();break;
+    case 'my-account':isAdmin()?adminForm():accountForm();break;
     case 'new-user':userForm();break;
     case 'edit-user':userForm(id);break;
     case 'del-user':confirmUserDel(id);break;
@@ -3226,14 +3457,44 @@ const $=s=>document.querySelector(s),H=document.documentElement;
 const TT={dash:['แดชบอร์ด','ภาพรวมการผลิต ผลผลิต และเวลาสูญเสีย'],sum:['งานที่ต้องสรุป','สรุปผลงานที่ผลิตเสร็จ แล้วส่งรายงาน'],plans:['แผนการผลิต','วางแผน จัดลำดับ และดูเวลาผลิตเบื้องต้น'],orders:['รายการผลิต','ติดตามงานที่กำลังผลิตและผลิตเสร็จ'],recipes:['ชนิดข้าว / สูตร','กำหนดสูตรผสมของข้าวแต่ละชนิด'],catalog:['รหัสข้าว','ฐานข้อมูลรหัส–ชื่อข้าว และสถานที่มา'],users:['ผู้ใช้งาน','จัดการรายชื่อพนักงาน']};
 const TP={get(){try{return JSON.parse(localStorage.getItem('bscm-theme')||'{}')}catch(e){return{}}},set(o){try{localStorage.setItem('bscm-theme',JSON.stringify(o))}catch(e){}}};
 const MODES=['auto','light','dark'],MLBL={auto:'โหมดสี: อัตโนมัติ',light:'โหมดสี: สว่าง',dark:'โหมดสี: มืด'};
+/* ชุดสีให้เลือกในแผง Customizer: [คีย์/ค่า, สีตัวอย่าง, ชื่อ] */
+const SB=[['slate','#404E67','เทาน้ำเงิน'],['navy','#1F2D4D','กรมท่า'],['dark','#2A2E37','ดำ'],['teal','#0E5F63','เขียวอมฟ้าเข้ม'],['plum','#4A3E6E','ม่วง'],['ocean','#13405F','น้ำทะเล'],['forest','#1E4D3A','เขียวป่า'],['wine','#5B2A3C','ไวน์']];
+const TB=[['white','#FFFFFF','ขาว'],['slate','#404E67','เทาน้ำเงิน'],['pink','#FF5370','ชมพู'],['blue','#00959A','เขียวอมฟ้า'],['cyan','#17C0D8','ฟ้า'],['green','#0AC282','เขียว'],['azure','#4099FF','น้ำเงิน'],['coral','#FE7A4B','ส้ม']];
+const BR=[['','#404E67','ค่าเริ่มต้น'],['#FF5370','#FF5370','ชมพู'],['#17C0D8','#17C0D8','ฟ้า'],['#0AC282','#0AC282','เขียว'],['#4099FF','#4099FF','น้ำเงิน']];
+const ACT=[['','#FF7A59','ส้มแดง (เริ่มต้น)'],['#FF8A7A','#FF8A7A','ส้มอ่อน'],['#FF5370','#FF5370','ชมพู'],['#0AC282','#0AC282','เขียว'],['#4099FF','#4099FF','น้ำเงิน'],['#FFB64D','#FFB64D','เหลืองส้ม'],['#E8384F','#E8384F','แดง'],['#3F51B5','#3F51B5','คราม'],['#17C0D8','#17C0D8','ฟ้า'],['#8E6BE8','#8E6BE8','ม่วง'],['#00959A','#00959A','เขียวอมฟ้า'],['#FF9800','#FF9800','ส้ม']];
+const CAPC=[['','#8C99B2','เทา (เริ่มต้น)'],['#DDDDDD','#DDDDDD','เทาอ่อน'],['#9B7BC9','#9B7BC9','ม่วง'],['#7C8CFF','#7C8CFF','คราม'],['#9AA7B2','#9AA7B2','เทาฟ้า'],['#FFFFFF','#FFFFFF','ขาว']];
+const PRE=[
+ {n:'ต้นฉบับ',t:{mode:'auto'}},
+ {n:'มหาสมุทร',t:{mode:'light',sb:'ocean',tb:'azure',act:'#4099FF',brand:'#4099FF'}},
+ {n:'พระอาทิตย์ตก',t:{mode:'light',sb:'plum',tb:'coral',act:'#FFB64D',brand:'#FF5370'}},
+ {n:'มินต์สด',t:{mode:'light',sbl:'light',tb:'green',act:'#0AC282',brand:'#0AC282'}},
+ {n:'ป่าฝน',t:{mode:'light',sb:'forest',tb:'blue',act:'#FFB64D',brand:'#0AC282'}},
+ {n:'ราตรี',t:{mode:'dark',sb:'dark',tb:'slate',act:'#8E6BE8',cap:'#9B7BC9'}}];
+const DEF={sb:'slate',tb:'white',mode:'auto',dens:'normal',sbl:'dark',act:'',cap:'',brand:'',anim:'on',spin:'on'};
+const tOf=(arr,k)=>(arr.find(x=>x[0]===k)||arr[0])[1];
 function applyTheme(){const t=TP.get();
-  t.sb&&t.sb!=='slate'?H.dataset.sb=t.sb:delete H.dataset.sb;
-  t.tb&&t.tb!=='white'?H.dataset.tb=t.tb:delete H.dataset.tb;
+  const set=(k,on,v)=>on?H.dataset[k]=v:delete H.dataset[k];
+  set('sb',t.sb&&t.sb!=='slate',t.sb);
+  set('tb',t.tb&&t.tb!=='white',t.tb);set('tbd',t.tb&&t.tb!=='white','1');
+  set('sbl',t.sbl==='light','light');set('fxs',t.fxs==='0','0');set('fxh',t.fxh==='0','0');set('anim',t.anim==='off','off');set('spin',t.spin==='off','off');
   t.mode==='light'||t.mode==='dark'?H.dataset.theme=t.mode:H.removeAttribute('data-theme');
   H.classList.toggle('dens',t.dens==='tight');
+  t.act?H.style.setProperty('--coral',t.act):H.style.removeProperty('--coral');
+  t.cap?H.style.setProperty('--cap',t.cap):H.style.removeProperty('--cap');
+  if(t.brand){H.style.setProperty('--brandbg',t.brand);H.dataset.brand='1'}else{H.style.removeProperty('--brandbg');delete H.dataset.brand}
   const l=$('#theme-lbl');if(l)l.textContent=MLBL[t.mode||'auto'];
-  document.querySelectorAll('#gpanel [data-k]').forEach(b=>{const k=b.dataset.k,v=b.dataset.v,cur=k==='sbc'?(H.classList.contains('sbc')?'1':'0'):(t[k]||(k==='sb'?'slate':k==='tb'?'white':k==='mode'?'auto':'normal'));b.setAttribute('aria-pressed',String(cur===v))});
+  document.querySelectorAll('#gpanel [data-k]').forEach(b=>{const k=b.dataset.k,v=b.dataset.v,cur=k==='sbc'?(H.classList.contains('sbc')?'1':'0'):(t[k]||DEF[k]||'normal');b.setAttribute('aria-pressed',String(cur===v))});
+  document.querySelectorAll('#gpanel [data-chk]').forEach(b=>b.setAttribute('aria-checked',String(TP.get()[b.dataset.chk]!=='0')));
+  scrollSync();
 }
+function scrollSync(){
+  const hh=parseFloat(getComputedStyle(H).getPropertyValue('--tbh'))||62;
+  H.style.setProperty('--tbo',(H.dataset.fxh==='0'?-Math.min(window.scrollY,hh):0)+'px');
+  H.style.setProperty('--dh',Math.max(innerHeight,document.body.scrollHeight)+'px');
+}
+addEventListener('scroll',()=>{if(H.dataset.fxh==='0')scrollSync()},{passive:true});
+addEventListener('resize',()=>scrollSync());
+setInterval(()=>{if(H.dataset.fxs==='0')scrollSync()},500);
 /* ---- สร้างองค์ประกอบ ---- */
 const SV=(d,x)=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" ${x||''}>${d}</svg>`;
 const hd=$('#app>header');
@@ -3249,17 +3510,36 @@ if(!$('#gear')){
   g.innerHTML=SV('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/>');
   document.body.appendChild(g);
   const pn=document.createElement('aside');pn.id='gpanel';pn.className='gpanel';pn.setAttribute('aria-label','ตั้งค่าธีม');
-  const sw=[['slate','#404E67','เทาน้ำเงิน'],['navy','#1F2D4D','กรมท่า'],['dark','#2A2E37','ดำ'],['teal','#0E5F63','เขียวอมฟ้า'],['plum','#4A3E6E','ม่วง']];
-  pn.innerHTML=`<div class="gph"><b>ตั้งค่าหน้าตา</b><button type="button" data-fx="gear-close" aria-label="ปิด">×</button></div>
-  <section><h5>สีเมนูด้านซ้าย</h5><div class="gsw">${sw.map(x=>`<button type="button" data-fx="pref" data-k="sb" data-v="${x[0]}" style="background:${x[1]}" title="${x[2]}" aria-label="${x[2]}"></button>`).join('')}</div></section>
-  <section><h5>สีแถบบน</h5><div class="seg"><button type="button" data-fx="pref" data-k="tb" data-v="white">ขาว</button><button type="button" data-fx="pref" data-k="tb" data-v="blue">เขียวอมฟ้า</button><button type="button" data-fx="pref" data-k="tb" data-v="coral">ส้ม</button></div></section>
-  <section><h5>โหมดสี</h5><div class="seg"><button type="button" data-fx="pref" data-k="mode" data-v="auto">อัตโนมัติ</button><button type="button" data-fx="pref" data-k="mode" data-v="light">สว่าง</button><button type="button" data-fx="pref" data-k="mode" data-v="dark">มืด</button></div></section>
-  <section><h5>เมนูด้านซ้าย</h5><div class="seg"><button type="button" data-fx="pref" data-k="sbc" data-v="0">ขยาย</button><button type="button" data-fx="pref" data-k="sbc" data-v="1">พับ (ไอคอน)</button></div></section>
-  <section><h5>ความหนาแน่นของรายการ</h5><div class="seg"><button type="button" data-fx="pref" data-k="dens" data-v="normal">ปกติ</button><button type="button" data-fx="pref" data-k="dens" data-v="tight">กระชับ</button></div></section>
-  <p class="gnote">เก็บไว้ในเครื่องนี้เท่านั้น ไม่กระทบคนอื่น</p>
-  <section><div class="seg"><button type="button" data-fx="pref-reset">คืนค่าเริ่มต้น</button></div></section>`;
+  const sw=(arr,k,cls,fn)=>`<div class="gsw ${cls||''}">${arr.map((x,i)=>`<button type="button" data-fx="pref" data-k="${k}" data-v="${x[0]}" style="${fn?fn(x):`background:${x[1]}`};--i:${i}" title="${x[2]}" aria-label="${x[2]}"></button>`).join('')}</div>`;
+  const win=x=>`--sc:${x[1]}`;
+  const pre=PRE.map((p,i)=>{const t=p.t,sbc=t.sbl==='light'?'#fff':tOf(SB,t.sb||'slate'),tbc=tOf(TB,t.tb||'white'),ac=t.act||'#FF7A59';return `<button type="button" data-fx="preset" data-i="${i}" style="--i:${i}"><i style="--ps:${sbc};--pt:${tbc};--pa:${ac}"><b></b></i>${p.n}</button>`}).join('');
+  pn.innerHTML=`<div class="gph"><div><b>ตั้งค่าหน้าตา · Customizer</b><small>ปรับแต่งสดๆ เห็นผลทันที มีตัวเลือกเพียบ</small></div><button type="button" data-fx="gear-close" aria-label="ปิด">×</button></div>
+  <div class="gtt">รูปแบบเมนู</div>
+  <div class="glay"><button type="button" class="l1" data-fx="pref" data-k="sbl" data-v="light" title="เมนูสว่าง" aria-label="เมนูสว่าง" style="--i:0"></button><button type="button" class="l2" data-fx="pref" data-k="sbl" data-v="dark" title="เมนูเข้ม" aria-label="เมนูเข้ม" style="--i:1"></button></div>
+  <div class="gtt">ธีมสำเร็จรูป</div>
+  <div class="gpre">${pre}</div>
+  <div class="grow"><button type="button" data-fx="rand">🎲 สุ่มสี</button><button type="button" data-fx="pref-reset">↺ คืนค่าเริ่มต้น</button></div>
+  <div class="gtabs" role="tablist"><button type="button" role="tab" data-fx="gtab" data-v="a" aria-selected="true">เลย์เอาต์</button><button type="button" role="tab" data-fx="gtab" data-v="b" aria-selected="false">เมนูด้านซ้าย</button></div>
+  <div class="gbody" data-pane="a">
+    <section><button type="button" class="gchk" role="checkbox" data-fx="chk" data-chk="fxs" aria-checked="true"><i></i>ตรึงตำแหน่งเมนูด้านซ้าย</button><button type="button" class="gchk" role="checkbox" data-fx="chk" data-chk="fxh" aria-checked="true"><i></i>ตรึงตำแหน่งแถบด้านบน</button></section>
+    <section><h5>สีหัวเมนู (โลโก้)</h5>${sw(BR,'brand','win br',win)}</section>
+    <section><h5>สีแถบด้านบน</h5>${sw(TB,'tb','win',win)}</section>
+    <section><h5>สีเมนูที่เลือกอยู่</h5>${sw(ACT,'act','sq')}</section>
+    <section><h5>สีหัวข้อกลุ่มเมนู</h5>${sw(CAPC,'cap','sq')}</section>
+  </div>
+  <div class="gbody" data-pane="b" hidden>
+    <section><h5>สีพื้นเมนูด้านซ้าย</h5>${sw(SB,'sb')}</section>
+    <section><h5>เมนูด้านซ้าย</h5><div class="seg"><button type="button" data-fx="pref" data-k="sbc" data-v="0">ขยาย</button><button type="button" data-fx="pref" data-k="sbc" data-v="1">พับ (ไอคอน)</button></div></section>
+    <section><h5>โหมดสี</h5><div class="seg"><button type="button" data-fx="pref" data-k="mode" data-v="auto">อัตโนมัติ</button><button type="button" data-fx="pref" data-k="mode" data-v="light">สว่าง</button><button type="button" data-fx="pref" data-k="mode" data-v="dark">มืด</button></div></section>
+    <section><h5>ความหนาแน่นของรายการ</h5><div class="seg"><button type="button" data-fx="pref" data-k="dens" data-v="normal">ปกติ</button><button type="button" data-fx="pref" data-k="dens" data-v="tight">กระชับ</button></div></section>
+    <section><h5>เอฟเฟกต์การเคลื่อนไหว</h5><div class="seg"><button type="button" data-fx="pref" data-k="anim" data-v="on">เปิด</button><button type="button" data-fx="pref" data-k="anim" data-v="off">ปิด</button></div></section>
+    <section><h5>ไอคอนเฟืองหมุน</h5><div class="seg"><button type="button" data-fx="pref" data-k="spin" data-v="on">หมุน</button><button type="button" data-fx="pref" data-k="spin" data-v="off">นิ่ง</button></div></section>
+  </div>
+  <p class="gnote">เก็บไว้ในเครื่องนี้เท่านั้น ไม่กระทบคนอื่น</p>`;
   document.body.appendChild(pn);
+  new MutationObserver(()=>g.classList.toggle('open',pn.classList.contains('open'))).observe(pn,{attributes:true,attributeFilter:['class']});
 }
+function burst(){const g=$('#gear');if(!g)return;g.classList.remove('burst');void g.offsetWidth;g.classList.add('burst');setTimeout(()=>g.classList.remove('burst'),900)}
 /* ---- ป้ายตัวเลขบนเมนู ---- */
 [['#tab-plans','nb-plans',''],['#tab-orders','nb-orders','g']].forEach(([sel,id,c])=>{const t=$(sel);if(t&&!$('#'+id)){const s=document.createElement('span');s.id=id;s.className='bdg nb '+c;s.hidden=true;t.appendChild(s)}});
 /* ---- ค้นหาทั้งระบบ ---- */
@@ -3313,7 +3593,11 @@ document.addEventListener('click',e=>{
   else if(a==='sres')pick(+f.dataset.i);
   else if(a==='theme-cycle'){const t=TP.get(),i=MODES.indexOf(t.mode||'auto');t.mode=MODES[(i+1)%3];TP.set(t);applyTheme();toast(MLBL[t.mode])}
   else if(a==='pref'){const k=f.dataset.k,v=f.dataset.v;if(k==='sbc'){H.classList.toggle('sbc',v==='1');try{localStorage.setItem('bscm-sb',v)}catch(x){}}else{const t=TP.get();t[k]=v;TP.set(t)}applyTheme()}
-  else if(a==='pref-reset'){TP.set({});H.classList.remove('sbc');try{localStorage.setItem('bscm-sb','0')}catch(x){}applyTheme()}
+  else if(a==='pref-reset'){TP.set({});H.classList.remove('sbc');try{localStorage.setItem('bscm-sb','0')}catch(x){}applyTheme();burst();toast('คืนค่าเริ่มต้นแล้ว')}
+  else if(a==='gtab'){document.querySelectorAll('#gpanel .gtabs button').forEach(b=>b.setAttribute('aria-selected',String(b===f)));document.querySelectorAll('#gpanel .gbody').forEach(p=>p.hidden=p.dataset.pane!==f.dataset.v)}
+  else if(a==='chk'){const t=TP.get(),k=f.dataset.chk;if(t[k]==='0')delete t[k];else t[k]='0';TP.set(t);applyTheme()}
+  else if(a==='preset'){const p=PRE[+f.dataset.i];if(!p)return;const o=TP.get(),keep={};['dens','fxs','fxh','anim','spin'].forEach(k=>{if(o[k])keep[k]=o[k]});TP.set(Object.assign(keep,p.t));applyTheme();burst();toast('ใช้ธีม “'+p.n+'” แล้ว')}
+  else if(a==='rand'){const r=x=>x[Math.floor(Math.random()*x.length)][0],o=TP.get(),t={};['dens','fxs','fxh','anim','spin','mode'].forEach(k=>{if(o[k])t[k]=o[k]});t.sb=r(SB);t.tb=r(TB);t.act=r(ACT);t.cap=r(CAPC);t.brand=r(BR);if(Math.random()<.25)t.sbl='light';TP.set(t);applyTheme();burst()}
 });
 document.addEventListener('mousedown',e=>{const b=e.target.closest('.sres button');if(b)e.preventDefault()});
 document.addEventListener('fullscreenchange',()=>{const b=$('#fsbtn');if(b){b.title=document.fullscreenElement?'ออกจากเต็มจอ':'เต็มหน้าจอ'}});
