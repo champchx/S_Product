@@ -953,6 +953,60 @@ html.view #modal .foot.acts:empty{display:none}
 .fcbox .kv b.big{font-size:17px;color:var(--c4)}
 .fcbox .pgw{margin:8px 0 6px}
 </style>
+<style id="r4">
+/* ===== เอกสารพิมพ์/PDF แดชบอร์ด (A4) ===== */
+.dd{page:dd;font-family:'Noto Sans Thai',system-ui,sans-serif;color:#1f2937;font-size:9.5pt;line-height:1.45;background:#fff}
+.dd *{box-sizing:border-box}
+.dd-head{display:flex;align-items:center;gap:10px;padding-bottom:8px;border-bottom:2.5px solid #0b6e99}
+.dd-co b{display:block;font-size:11pt;color:#111}.dd-co span{font-size:8.5pt;color:#6b7280}
+.dd-pr{margin-left:auto;text-align:right;font-size:8.5pt;color:#6b7280}
+.dd-title{display:flex;align-items:center;gap:10px;margin:12px 0 7px}
+.dd-title h1{font-size:19pt;margin:0;color:#0f2a3d;font-family:'Prompt','Noto Sans Thai',sans-serif;font-weight:600}
+.dd-kind{font-size:8.5pt;color:#0b6e99;border:1px solid #0b6e99;border-radius:10px;padding:0 10px}
+.dd-meta{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1px solid #d1d5db;border-radius:6px;margin-bottom:10px;background:#f8fafc}
+.dd-meta>div{padding:6px 10px;border-right:1px solid #e5e7eb;min-width:0}.dd-meta>div:last-child{border:0}
+.dd-meta span{display:block;font-size:7.5pt;color:#6b7280}.dd-meta b{display:block;font-size:9.5pt;font-weight:600;overflow-wrap:anywhere}
+.dd-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.dd-k{border:1px solid #d9dee5;border-top:3px solid #94a3b8;border-radius:6px;padding:6px 10px 5px;break-inside:avoid;background:#fff}
+.dd-k.a{border-top-color:#0b6e99}.dd-k.w{border-top-color:#d97706}
+.dd-k .l{display:block;font-size:8pt;color:#4b5563}
+.dd-k b{display:block;font-size:17pt;line-height:1.2;font-family:'Prompt','Noto Sans Thai',sans-serif;font-weight:600;color:#0f2a3d}
+.dd-k b small{font-size:8pt;font-weight:400;color:#6b7280;margin-left:4px;font-family:'Noto Sans Thai',sans-serif}
+.dd-k .s{display:block;font-size:7.5pt;color:#6b7280;min-height:1.3em}
+.dd-brief{margin:9px 0 10px;padding:7px 12px;background:#f1f6fa;border-left:3px solid #0b6e99;border-radius:0 6px 6px 0;font-size:9.3pt}
+.dd-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;align-items:start}
+.dd-2 .dd-box:only-child{grid-column:1/-1}
+.dd-box{border:1px solid #d9dee5;border-radius:6px;padding:8px 12px;break-inside:avoid}
+.dd-box h3{margin:0 0 7px;font-size:10pt;color:#0f2a3d;font-family:'Prompt','Noto Sans Thai',sans-serif;font-weight:600}
+.dd-note{margin-top:6px;font-size:7.5pt;color:#6b7280}
+.dd-stack{display:flex;height:14px;border-radius:7px;overflow:hidden;background:#e5e7eb;margin-bottom:7px}.dd-stack i{display:block;height:100%}
+.dd-lg{width:100%;border-collapse:collapse;font-size:8.6pt}.dd-lg td{padding:2px 4px;white-space:nowrap}.dd-lg td:first-child{white-space:normal}
+.dd-lg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.dd-lg .n{text-align:right;font-variant-numeric:tabular-nums}
+.dd-bar{display:grid;grid-template-columns:1fr 78px 52px;align-items:center;gap:8px;margin:4px 0;font-size:8.6pt}
+.dd-bar .trk{height:8px;background:#e5e7eb;border-radius:4px;overflow:hidden}.dd-bar .trk i{display:block;height:100%;background:#94a3b8;border-radius:4px}
+.dd-bar b{text-align:right;font-variant-numeric:tabular-nums}
+.dd-bar.em{margin-top:7px;padding-top:6px;border-top:1px dashed #cbd5e1;font-weight:600}.dd-bar.em .trk i{background:#0b6e99}
+.dd-sec{margin-bottom:12px;break-inside:avoid}.dd-sec.dd-list{break-inside:auto}
+.dd-sec h2{font-size:11pt;margin:0 0 6px;padding-left:8px;border-left:4px solid #0b6e99;color:#0f2a3d;font-family:'Prompt','Noto Sans Thai',sans-serif;font-weight:600;line-height:1.3}
+.dd-sec h2 .cnt{font-size:8.5pt;font-weight:400;color:#6b7280;margin-left:6px;font-family:'Noto Sans Thai',sans-serif}
+.dd-2 .dd-sec{margin-bottom:2px}
+.dd-leg{display:flex;gap:14px;font-size:8.5pt;margin:0 0 4px;color:#4b5563}.dd-leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.dd-chart{display:block;width:100%;height:auto}
+.dd-t{width:100%;border-collapse:collapse;font-size:8.8pt}
+.dd-t th{background:#0f2a3d;color:#fff;font-weight:500;text-align:left;padding:4px 7px;font-size:8.3pt;vertical-align:bottom}
+.dd-t td{padding:4px 7px;border-bottom:1px solid #e5e7eb;vertical-align:top}
+.dd-t tbody tr:nth-child(even) td{background:#f8fafc}
+.dd-t .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.dd-t .nw{white-space:nowrap}
+.dd-t tfoot td{font-weight:600;background:#eef2f6;border-top:1.5px solid #0f2a3d;border-bottom:0}
+.dd-t thead{display:table-header-group}.dd-t tfoot{display:table-row-group}.dd-t tr{break-inside:avoid}
+.dd .cd{font-size:7.5pt;color:#6b7280;border:1px solid #d1d5db;border-radius:3px;padding:0 4px;white-space:nowrap;font-weight:400}
+.dd .mu{color:#6b7280;font-size:8pt}
+.dd .st{display:inline-block;font-size:7.5pt;line-height:1.5;padding:0 7px;border-radius:9px;white-space:nowrap;border:1px solid}
+.dd .s-done{color:#047857;background:#ecfdf5;border-color:#a7f3d0}.dd .s-running{color:#0b6e99;background:#eff6ff;border-color:#bfdbfe}.dd .s-paused{color:#b45309;background:#fffbeb;border-color:#fde68a}.dd .s-off,.dd .s-open{color:#4b5563;background:#f3f4f6;border-color:#d1d5db}
+.dd-foot{margin-top:10px;padding-top:6px;border-top:1px solid #d1d5db;font-size:7.5pt;color:#6b7280}
+@media print{.dd *{-webkit-text-stroke:0!important}}
+</style>
 </head>
 <body>
 <div class="wrap" id="app" hidden>
@@ -2246,12 +2300,93 @@ function runPrint(cls,title){
   window.addEventListener('afterprint',end);try{mq.addEventListener('change',onq)}catch(e){}
   setTimeout(()=>{try{window.print()}catch(e){end();toast('พิมพ์ไม่ได้ในเบราว์เซอร์นี้')}},cls==='print-doc'?300:80);
 }
+/* ---------- พิมพ์ / PDF แดชบอร์ด: สร้างเอกสารรายงาน A4 แยกต่างหาก (ไม่ใช่การพิมพ์หน้าจอ) ---------- */
+let DASHDATA=null;
+function ddChart(bk){
+  const Wd=720,Hd=205,pl=46,pr=8,pt=16,pb=24,cw=Wd-pl-pr,ch=Hd-pt-pb;
+  const raw=Math.max(...bk.map(x=>Math.max(x.i,x.o)),1)/1000,pw=Math.pow(10,Math.floor(Math.log10(raw))),nn=raw/pw,mxv=(nn<=1?1:nn<=2?2:nn<=5?5:10)*pw;
+  const y=v=>pt+ch-(v/mxv)*ch,g=cw/bk.length,bw=Math.max(2,Math.min(16,g*.34)),few=bk.length<=12;
+  let t=`<svg class="dd-chart" viewBox="0 0 ${Wd} ${Hd}" role="img" aria-label="กราฟน้ำหนัก input และข้าวที่ผลิตได้">`;
+  for(let k=0;k<=4;k++){const v=mxv*k/4,yy=y(v).toFixed(1);t+=`<line x1="${pl}" x2="${Wd-pr}" y1="${yy}" y2="${yy}" stroke="${k?'#e5e7eb':'#9ca3af'}" stroke-width="${k?.6:.9}"/><text x="${pl-6}" y="${(+yy+3).toFixed(1)}" text-anchor="end" font-size="8.5" fill="#6b7280">${fmt(Math.round(v*100)/100)}</text>`}
+  bk.forEach((x,i)=>{const cx=pl+g*i+g/2;
+    if(x.i>0)t+=`<rect x="${(cx-bw-.5).toFixed(1)}" y="${y(x.i/1000).toFixed(1)}" width="${bw.toFixed(1)}" height="${(pt+ch-y(x.i/1000)).toFixed(1)}" fill="#94a3b8"/>`;
+    if(x.o>0)t+=`<rect x="${(cx+.5).toFixed(1)}" y="${y(x.o/1000).toFixed(1)}" width="${bw.toFixed(1)}" height="${(pt+ch-y(x.o/1000)).toFixed(1)}" fill="#0b6e99"/>`;
+    if(few&&x.o>0)t+=`<text x="${(cx+.5+bw/2).toFixed(1)}" y="${(y(x.o/1000)-3).toFixed(1)}" text-anchor="middle" font-size="7.5" fill="#0b6e99" font-weight="600">${fmt(Math.round(x.o/100)/10)}</text>`;
+    if(x.lb)t+=`<text x="${cx.toFixed(1)}" y="${Hd-8}" text-anchor="middle" font-size="8.5" fill="#4b5563">${esc(x.lb)}</text>`});
+  return t+`<text x="${pl-6}" y="9" text-anchor="end" font-size="8" fill="#6b7280">ตัน</text></svg>`;
+}
+function dashDocHtml(){
+  const Z=DASHDATA;if(!Z)return '';
+  const D0=S.dash,lab=labelOf(Z.kind,Z.a,Z.b),e=esc;
+  const tp=D0.type?((S.types.find(t=>t.id===D0.type)||{}).name||''):'ทุกชนิดข้าว';
+  const sl={all:'ทุกสถานะ',running:'กำลังผลิต',paused:'หยุดชั่วคราว',off:'หยุดออกงาน',done:'ผลิตเสร็จ'}[D0.status]||'';
+  const who=isAdmin()?'ธุรการ':(S.nick||'พนักงาน'),now=new Date().toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'});
+  const kindTh={day:'รายวัน',week:'รายสัปดาห์',month:'รายเดือน',year:'รายปี'}[Z.kind];
+  const {O,M,W,D,cnt,inKg,outKg,byAll,byW,netAll,lossAll,pauseN,rate,oG,oA,oU,oE,bk,gr,bpRows,bpAll,bpW,rr,OTL,OT,ITL,IT}=Z;
+  const pc=(v,d)=>d>0?fmtP(v/d*100)+'%':'-';
+  const kp=(n,u,l,sub,cl)=>`<div class="dd-k ${cl||''}"><span class="l">${l}</span><b>${n}<small>${u||''}</small></b><span class="s">${sub||'&nbsp;'}</span></div>`;
+  const kpis=`<div class="dd-kpis">
+    ${kp(O.length,'รายการ','รายการผลิตทั้งหมด',`เสร็จ ${cnt.done} · กำลังผลิต ${cnt.running} · หยุด ${cnt.paused}${cnt.off?` · หยุดออกงาน ${cnt.off}`:''}`)}
+    ${kp(tn(inKg),'ตัน','น้ำหนัก input',`${W.length} จาก ${D.length} รายการที่เสร็จ`)}
+    ${kp(tn(outKg),'ตัน','ข้าวที่ผลิตได้',inKg?'ยีวส์ '+pc(outKg,inKg)+' ของ input':'ยังไม่มีน้ำหนัก input','a')}
+    ${kp(tn(byAll),'ตัน','ผลพลอยได้',inKg?pc(byW,inKg)+' ของ input':'&nbsp;')}
+    ${kp(rate!=null?fmt(rate):'-','ตัน/ชม.','กำลังผลิตจริง',rate!=null?'มาตรฐาน '+CAP_TPH+' ตัน/ชม. ('+pc(rate,CAP_TPH)+')':'input ÷ เวลาผลิตจริง')}
+    ${kp(fmt(netAll/60),'ชม.','เวลาผลิตจริง','เฉพาะรายการที่เสร็จ')}
+    ${kp(fmt(lossAll/60),'ชม.','เวลาสูญเสีย',`หยุด ${pauseN} ครั้ง`,lossAll>0?'w':'')}
+    ${kp(oE==null?'-':fmtP(oE*100),oE==null?'':'%','OEE','ของดี × ความพร้อม × Utilize','a')}</div>`;
+  /* สรุปภาพรวม (ข้อความ) */
+  const top=rr[0];
+  const brief=`ช่วง ${e(lab)} มีรายการผลิต <b>${O.length}</b> รายการ (เสร็จ ${cnt.done})${inKg?` ผลิตข้าวได้ <b>${tn(outKg)}</b> ตัน จาก input ${tn(inKg)} ตัน คิดเป็นยีวส์ <b>${pc(outKg,inKg)}</b>`:''}${rate!=null?` กำลังผลิตเฉลี่ย <b>${fmt(rate)}</b> ตัน/ชม.`:''}${lossAll>0?` เวลาสูญเสียรวม <b>${fmt(lossAll/60)}</b> ชม. จากการหยุด ${pauseN} ครั้ง${top?` สาเหตุหลัก: ${e(top[0])} (${fmt(Math.round(top[1].min/60*100)/100)} ชม.)`:''}`:' ไม่มีการหยุดผลิต'}`;
+  /* ยีวส์ */
+  let yld='';
+  if(inKg>0){const tot=Math.max(inKg,outKg+byW),rest=Math.max(0,inKg-outKg-byW),w=v=>(v/tot*100).toFixed(2)+'%';
+    yld=`<div class="dd-box"><h3>สัดส่วนผลผลิตเทียบ input</h3>
+      <div class="dd-stack"><i style="width:${w(outKg)};background:#0b6e99"></i><i style="width:${w(byW)};background:#0f9d8a"></i><i style="width:${w(rest)};background:#cbd5e1"></i></div>
+      <table class="dd-lg"><tr><td><i style="background:#0b6e99"></i>ข้าวที่ผลิตได้</td><td class="n">${tn(outKg)} ตัน</td><td class="n"><b>${pc(outKg,inKg)}</b></td></tr>
+      <tr><td><i style="background:#0f9d8a"></i>ผลพลอยได้</td><td class="n">${tn(byW)} ตัน</td><td class="n"><b>${pc(byW,inKg)}</b></td></tr>
+      <tr><td><i style="background:#cbd5e1"></i>ส่วนต่าง (สูญเสียน้ำหนัก/อื่นๆ)</td><td class="n">${tn(rest)} ตัน</td><td class="n"><b>${pc(rest,inKg)}</b></td></tr></table>
+      <div class="dd-note">คิดเฉพาะ ${W.length} รายการที่เสร็จและมีน้ำหนัก input</div></div>`}
+  let oee='';
+  if(oE!=null){const br=(l,v,cl)=>`<div class="dd-bar ${cl||''}"><span>${l}</span><div class="trk"><i style="width:${Math.max(0,Math.min(100,v*100)).toFixed(1)}%"></i></div><b>${pcs(v)}</b></div>`;
+    oee=`<div class="dd-box"><h3>ประสิทธิภาพโดยรวม (OEE)</h3>${br('ค่าของดี',oG)}${br('ค่าความพร้อม',oA)}${br('ค่า Utilize (÷ '+CAP_TPH+' ตัน/ชม.)',oU)}${br('OEE',oE,'em')}<div class="dd-note">OEE = ค่าของดี × ความพร้อม × Utilize</div></div>`}
+  const two=(yld||oee)?`<div class="dd-2">${yld}${oee}</div>`:'';
+  const trend=(bk.length&&W.length)?`<div class="dd-sec"><h2>แนวโน้ม${Z.kind==='year'?'รายเดือน':'รายวัน'}</h2><div class="dd-leg"><span><i style="background:#94a3b8"></i>น้ำหนัก input</span><span><i style="background:#0b6e99"></i>ข้าวที่ผลิตได้</span></div>${ddChart(bk)}</div>`:'';
+  const tb=(head,rows,foot,cls)=>`<table class="dd-t ${cls||''}"><thead><tr>${head.map(h=>`<th${h[1]?' class="n"':''}>${h[0]}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody>${foot?`<tfoot>${foot}</tfoot>`:''}</table>`;
+  const sumG=(f)=>gr.reduce((t,g)=>t+f(g),0);
+  const typeT=`<div class="dd-sec"><h2>แยกตามชนิดข้าว</h2>${tb([['ชนิดข้าว'],['รายการ (เสร็จ)',1],['input (ตัน)',1],['ผลพลอยได้ (ตัน)',1],['ข้าวที่ได้ (ตัน)',1],['ตัน/ชม.',1]],
+    gr.map(g=>`<tr><td>${e(g.name)}${g.code?` <span class="cd">${e(g.code)}</span>`:''}</td><td class="n">${g.n} (${g.d})</td><td class="n">${g.inK?tn(g.inK):'-'}</td><td class="n">${g.inK?tn(g.byK):'-'}</td><td class="n">${g.inK?tn(g.outK):'-'}</td><td class="n">${g.net>0?fmt((g.inK/1000)/(g.net/60)):'-'}</td></tr>`),
+    `<tr><td>รวม</td><td class="n">${O.length} (${cnt.done})</td><td class="n">${tn(inKg)}</td><td class="n">${tn(byW)}</td><td class="n">${tn(outKg)}</td><td class="n">${rate!=null?fmt(rate):'-'}</td></tr>`)}</div>`;
+  const bpT=`<div class="dd-sec"><h2>ผลพลอยได้</h2>${tb([['รายการ (ตามรหัสข้าว)'],['น้ำหนัก (กก.)',1],['% ของ input',1]],
+    bpRows.length?bpRows.map(r=>`<tr><td>${e(r.c.name)} <span class="cd">${e(r.c.code)}</span></td><td class="n">${r.all?fmt(r.all):'-'}</td><td class="n">${inKg&&r.w?fmtP(r.w/inKg*100)+'%':'-'}</td></tr>`):['<tr><td colspan="3" class="mu">ยังไม่มีรหัสผลพลอยได้ในรหัสข้าว</td></tr>'],
+    `<tr><td>รวม</td><td class="n">${fmt(bpAll)}</td><td class="n">${inKg?fmtP(bpW/inKg*100)+'%':'-'}</td></tr>`)}</div>`;
+  const lossT=`<div class="dd-sec"><h2>เวลาสูญเสียตามเหตุผล</h2>${rr.length?tb([['เหตุผล'],['ครั้ง',1],['เวลา (ชม.)',1],['สัดส่วน',1]],
+    rr.map(([k,v])=>`<tr><td>${e(k)}</td><td class="n">${v.n}</td><td class="n">${fmt(Math.round(v.min/60*100)/100)}</td><td class="n">${lossAll?fmtP(v.min/lossAll*100)+'%':'-'}</td></tr>`),
+    `<tr><td>รวม</td><td class="n">${pauseN}</td><td class="n">${fmt(lossAll/60)}</td><td class="n"></td></tr>`):'<div class="mu">ไม่มีการหยุดผลิตในช่วงนี้</div>'}</div>`;
+  const tkT=(ttl,L0,T)=>{const L=L0.filter(k=>T[k].n);return `<div class="dd-sec"><h2>${ttl}</h2>${L.length?tb([['ถัง'],['ครั้ง',1],['ตัน',1]],L.map(k=>`<tr><td>${e(k)}</td><td class="n">${T[k].n||'-'}</td><td class="n">${T[k].kg?tn(T[k].kg):'-'}</td></tr>`)):'<div class="mu">ไม่มีการใช้ถังในช่วงนี้</div>'}</div>`};
+  const list=`<div class="dd-sec dd-list"><h2>รายการผลิตในช่วงนี้ <span class="cnt">${O.length} รายการ</span></h2>${tb([['#'],['เลขที่ / ชนิดข้าว'],['สถานะ'],['เริ่ม'],['เสร็จ'],['เวลาผลิตจริง',1],['input (ตัน)',1],['ข้าวที่ได้ (ตัน)',1],['ตัน/ชม.',1]],
+    M.map(({o,m},i)=>`<tr><td class="mu">${i+1}</td><td><b>${e(o.no)}</b><br><span class="mu">${e(o.typeName)}${codeOf(o)?' · '+e(codeOf(o)):''}</span></td><td><span class="st s-${st(o)}">${LABEL[st(o)]}</span></td><td class="nw">${dts(o.startAt)}</td><td class="nw">${m.done?dts(o.endAt):'-'}</td><td class="n">${m.done?hm(m.net):'-'}</td><td class="n">${m.hasIn?tn(m.inKg):'-'}</td><td class="n">${m.outKg!=null?tn(m.outKg):'-'}</td><td class="n">${m.rate!=null?fmt(m.rate):'-'}</td></tr>`))}</div>`;
+  const ttl='รายงานสรุปการผลิต · '+lab;
+  const q=v=>String(v).replace(/[\\"]/g,'').replace(/[\r\n]+/g,' ');
+  return `<style>@page dd{size:A4;margin:12mm 12mm 17mm;@bottom-left{content:"${q(ttl)}";font:8pt 'Noto Sans Thai',sans-serif;color:#6b7280}@bottom-right{content:"หน้า " counter(page) " / " counter(pages);font:8pt 'Noto Sans Thai',sans-serif;color:#6b7280}}</style>
+  <div class="dd">
+  <div class="dd-head"><img class="ph-logo" src="logo-white.png" alt=""><div class="dd-co"><b>ระบบจัดการผลิตข้าว</b><span>BSCM DEMO By Champ</span></div><div class="dd-pr">พิมพ์เมื่อ ${e(now)}<br>โดย ${e(who)}</div></div>
+  <div class="dd-title"><h1>รายงานสรุปการผลิต</h1><span class="dd-kind">${kindTh}</span></div>
+  <div class="dd-meta"><div><span>ช่วงเวลา</span><b>${e(lab)}</b></div><div><span>ชนิดข้าว</span><b>${e(tp)}</b></div><div><span>สถานะ</span><b>${e(sl)}</b></div>${D0.q?`<div><span>ค้นหา</span><b>${e(D0.q)}</b></div>`:''}</div>
+  ${kpis}
+  <p class="dd-brief">${brief}</p>
+  ${two}${trend}${typeT}
+  <div class="dd-2 dd-2s">${bpT}${lossT}</div>
+  <div class="dd-2 dd-2s">${tkT('ถังเก็บข้าวที่ผลิตได้',OTL,OT)}${tkT('ถัง input',ITL,IT)}</div>
+  ${list}
+  <div class="dd-foot">หมายเหตุ: น้ำหนัก input ข้าวที่ผลิตได้ และตัน/ชม. คิดเฉพาะรายการที่เสร็จและมีน้ำหนัก input · เวลาผลิตจริงไม่รวมช่วงหยุด · กรณีใช้ถังหลายถังในรายการเดียว ระบบแบ่งน้ำหนักเท่ากันทุกถัง</div>
+  </div>`;
+}
 function printDash(){
-  const D=S.dash,[a,b]=rangeOf(D.kind,D.ref),lab=labelOf(D.kind,a,b);
-  const tp=D.type?((S.types.find(t=>t.id===D.type)||{}).name||''):'ทุกชนิดข้าว';
-  const sl={all:'ทุกสถานะ',running:'กำลังผลิต',paused:'หยุดชั่วคราว',off:'หยุดออกงาน',done:'ผลิตเสร็จ'}[D.status]||'';
-  $('#print-head').innerHTML=printHeadHtml('สรุปการผลิต',`${esc(lab)}<br>ชนิดข้าว: ${esc(tp)} · สถานะ: ${sl}${D.q?' · ค้นหา: '+esc(D.q):''}`);
-  runPrint('print-dash','สรุปการผลิต '+lab);
+  renderDash();
+  if(!DASHDATA){toast('ไม่มีรายการผลิตในช่วงนี้ให้พิมพ์');return}
+  const lab=labelOf(DASHDATA.kind,DASHDATA.a,DASHDATA.b);
+  $('#print-doc').innerHTML=dashDocHtml();
+  runPrint('print-doc','รายงานสรุปการผลิต '+lab);
 }
 const fmDT=v=>v?new Date(v).toLocaleString('th-TH',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'';
 const fmD=v=>v?new Date(v).toLocaleDateString('th-TH',{day:'2-digit',month:'2-digit',year:'numeric'}):'';
@@ -2893,7 +3028,7 @@ function renderDash(){
   const cnt={running:0,paused:0,off:0,done:0};O.forEach(o=>cnt[st(o)]++);
   const pauseN=sum(O,o=>(o.pauses||[]).length);
   const rate=netW>0?(inKg/1000)/(netW/60):null;
-  if(!O.length){$('#dash-body').innerHTML='<div class="empty">ไม่มีรายการผลิตที่ตรงกับช่วงเวลาและตัวกรองนี้</div>';return}
+  if(!O.length){DASHDATA=null;$('#dash-body').innerHTML='<div class="empty">ไม่มีรายการผลิตที่ตรงกับช่วงเวลาและตัวกรองนี้</div>';return}
   const ncrAll=sum(W,x=>x.m.ncr),totAll=sum(D,x=>x.m.total);
   const oG=outKg>0?Math.max(0,(outKg-ncrAll)/outKg):null,oA=totAll>0?netAll/totAll:null,oU=rate!=null?rate/CAP_TPH:null,oE=oG!=null&&oA!=null&&oU!=null?oG*oA*oU:null;
   const oeeDash=oE==null?'':`<div class="dsec"><h2>ประสิทธิภาพโดยรวม (OEE)</h2><div class="card"><div class="kv"><span>ค่าของดี</span><b>${pcs(oG)}</b></div><div class="kv"><span>ค่าความพร้อม</span><b>${pcs(oA)}</b></div><div class="kv"><span>ค่า Utilize (ตัน/ชม. ÷ ${CAP_TPH})</span><b>${pcs(oU)}</b></div><div class="kv"><span><b>ค่า OEE</b></span><b>${pcs(oE)}</b></div></div></div>`;
@@ -2964,6 +3099,7 @@ function renderDash(){
   const list=`<div class="dsec"><h2>รายการผลิตในช่วงนี้</h2><div class="card tw"><table class="tbl"><thead><tr><th>เลขที่ / ชนิดข้าว</th><th>สถานะ</th><th>เริ่ม</th><th>เสร็จ</th><th>เวลาผลิตจริง</th><th>input (ตัน)</th><th>ข้าวที่ได้ (ตัน)</th><th>ตัน/ชม.</th></tr></thead><tbody>
     ${M.map(({o,m})=>`<tr data-act="open" data-id="${o.id}"><td>${esc(o.no)} · ${esc(o.typeName)}</td><td><span class="pill ${st(o)}">${LABEL[st(o)]}</span></td><td>${dts(o.startAt)}</td><td>${m.done?dts(o.endAt):'-'}</td><td>${m.done?hm(m.net):'-'}</td><td>${m.hasIn?tn(m.inKg):'-'}</td><td>${m.outKg!=null?tn(m.outKg):'-'}</td><td>${m.rate!=null?fmt(m.rate):'-'}</td></tr>`).join('')}
     </tbody></table></div></div>`;
+  DASHDATA={a,b,kind,O,M,W,D,cnt,inKg,outKg,byAll,byW:sum(W,x=>x.m.byKg),netAll,lossAll,pauseN,rate,oG,oA,oU,oE,bk,gr,bpRows,bpAll,bpW,rr,OTL,OT,ITL,IT};
   $('#dash-body').innerHTML=kpi+chart+typeTbl+`<div class="dgrid">${bpTbl}${lossTbl}</div>`+tankTbl+list+feedHtml();
 }
 
