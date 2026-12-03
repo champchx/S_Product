@@ -1028,6 +1028,26 @@ html.pm .xclose+*{padding-right:46px}
 .gpanel .gph button[data-fx=gear-close]:hover{background:#e81123}
 @media print{.xclose{display:none!important}.xclose+*{padding-right:0!important}}
 </style>
+<style id="r6">
+/* ---- ช่องเลือกที่ค้นหาได้ ---- */
+.ss{position:relative;scroll-margin-top:60px}
+.ss .ss-in{padding-right:36px;text-overflow:ellipsis;cursor:text}
+.ss .ss-ch{position:absolute;right:11px;top:0;height:100%;width:18px;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;cursor:pointer;transition:transform .15s}
+.ss.open .ss-ch{transform:rotate(180deg)}
+.ss .ss-list{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:30;overflow-y:auto;overscroll-behavior:contain;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.22);padding:4px}
+.ss.up .ss-list{top:auto;bottom:calc(100% + 4px)}
+.ss .ss-op{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:8px;cursor:pointer;line-height:1.35}
+.ss .ss-op .ss-n{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.ss .ss-op .code,.ss .ss-op.sel::after{flex:none}
+.ss .ss-op.on{background:var(--accent-soft)}
+.ss .ss-op.sel .ss-n{font-weight:600}
+.ss .ss-op.sel::after{content:"✓";margin-left:auto;color:var(--accent,#2e6b4f);font-weight:700}
+.ss mark{background:#ffe38a;color:#111;border-radius:3px;padding:0 1px}
+.ss .ss-cnt{position:sticky;top:-4px;margin:-4px -4px 2px;padding:6px 12px;font-size:12px;color:var(--muted);background:var(--surface2);border-radius:11px 11px 0 0;z-index:1}
+.ss .ss-empty{padding:14px 12px;color:var(--muted);font-size:14px;text-align:center}
+.ss .ss-in:disabled{cursor:not-allowed}
+html.pm .ss .ss-op{padding:12px 12px}
+</style>
 </head>
 <body>
 <div class="wrap" id="app" hidden>
@@ -1521,6 +1541,51 @@ function orderNo(){const p='SP-B0PD26-0';let max=0;S.orders.concat(S.plans).forE
 const XCLOSE='<button type="button" class="xclose" data-act="close" aria-label="ปิดหน้าต่าง" title="ปิด"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>';
 function openModal(html,mount){$('#sheet').innerHTML=XCLOSE+html;$('#modal').scrollTop=0;$('#sheet').scrollTop=0;$('#modal').hidden=false;document.body.style.overflow='hidden';if(mount)mount();const f=$('#sheet input:not([readonly]),#sheet select');if(f&&!f.value)f.focus()}
 function closeModal(){$('#modal').hidden=true;$('#sheet').innerHTML='';document.body.style.overflow=''}
+/* ---------- ช่องเลือกที่พิมพ์ค้นหาได้ (ครอบ <select> เดิม ค่าและ event ยังใช้ตัวเดิม) ---------- */
+function ssel(sel,ph){
+  if(!sel||sel.dataset.ss)return;sel.dataset.ss='1';
+  const items=[...sel.options].map(o=>{const t=o.textContent.trim(),m=t.match(/^(.*?)(?:\s*\(([^()]*)\))?$/);return{v:o.value,t,name:(m&&m[1])||t,code:(m&&m[2])||''}});
+  const lc=s=>String(s).toLowerCase(),sp=s=>lc(s).replace(/\s+/g,'');
+  const mark=(t,qs)=>{if(!qs.length)return esc(t);const lo=lc(t),m=new Array(t.length).fill(0);qs.forEach(w=>{let i=lo.indexOf(w);while(w&&i>=0){for(let k=i;k<i+w.length;k++)m[k]=1;i=lo.indexOf(w,i+w.length)}});let out='',run=false,buf='';for(let k=0;k<t.length;k++){if(m[k]!==(run?1:0)){out+=run?'<mark>'+esc(buf)+'</mark>':esc(buf);buf='';run=!!m[k]}buf+=t[k]}return out+(run?'<mark>'+esc(buf)+'</mark>':esc(buf))};
+  const lid='ss'+Math.random().toString(36).slice(2,8);
+  const wrap=document.createElement('div');wrap.className='ss';
+  wrap.innerHTML=`<input type="text" class="ss-in" id="${sel.id}-q" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="${lid}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(ph||'พิมพ์เพื่อค้นหา…')}"><svg class="ss-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><div class="ss-list" id="${lid}" role="listbox" hidden></div>`;
+  sel.after(wrap);sel.style.display='none';sel.tabIndex=-1;
+  const lab=document.querySelector(`label[for="${sel.id}"]`);if(lab)lab.htmlFor=sel.id+'-q';
+  const inp=wrap.querySelector('input'),list=wrap.querySelector('.ss-list');
+  let act=-1,shown=[],isOpen=false;
+  const curLabel=()=>{const c=items.find(i=>i.v===sel.value);return c?c.t:''};
+  inp.value=curLabel();inp.disabled=sel.disabled;
+  const place=()=>{ /* เปิดลงล่าง ถ้าที่ไม่พอและด้านบนกว้างกว่า ให้เปิดขึ้นบน */
+    const r=inp.getBoundingClientRect(),vh=window.visualViewport?visualViewport.height:innerHeight,below=vh-r.bottom-12,above=r.top-12,up=below<200&&above>below;
+    wrap.classList.toggle('up',up);list.style.maxHeight=Math.max(150,Math.min(300,up?above:below))+'px'};
+  const render=q=>{
+    const qs=lc(q).split(/\s+/).filter(Boolean);
+    shown=items.filter(i=>{const a=lc(i.t),b=sp(i.t);return qs.every(w=>a.includes(w)||b.includes(sp(w)))});
+    const cv=sel.value;
+    list.innerHTML=(qs.length?`<div class="ss-cnt">พบ ${shown.length} จาก ${items.length} รายการ</div>`:'')+
+      (shown.length?shown.map((i,k)=>`<div class="ss-op${i.v===cv?' sel':''}" role="option" id="${lid}-${k}" data-k="${k}" aria-selected="${i.v===cv}"><span class="ss-n">${mark(i.name,qs)}</span>${i.code?`<span class="code">${mark(i.code,qs)}</span>`:''}</div>`).join(''):`<div class="ss-empty">ไม่พบชนิดข้าวที่ตรงกับ “${esc(q.trim())}”</div>`);
+    const si=shown.findIndex(i=>i.v===cv);act=qs.length?(shown.length?0:-1):si;
+    setAct(act,!qs.length)};
+  const setAct=(k,center)=>{act=k;list.querySelectorAll('.ss-op').forEach((e,i)=>e.classList.toggle('on',i===k));const e=list.querySelector('.ss-op.on');
+    if(e){inp.setAttribute('aria-activedescendant',e.id);const t=e.offsetTop,h=e.offsetHeight;if(center)list.scrollTop=Math.max(0,t-list.clientHeight/2+h/2);else if(t<list.scrollTop)list.scrollTop=t-30;else if(t+h>list.scrollTop+list.clientHeight)list.scrollTop=t+h-list.clientHeight+4}else inp.removeAttribute('aria-activedescendant')};
+  const openL=q=>{if(inp.disabled)return;const first=!isOpen;isOpen=true;list.hidden=false;inp.setAttribute('aria-expanded','true');wrap.classList.add('open');place();render(q==null?'':q);
+    if(first&&document.documentElement.classList.contains('pm'))setTimeout(()=>{try{wrap.scrollIntoView({block:'start',behavior:'smooth'})}catch(e){}},60)};
+  const closeL=()=>{isOpen=false;list.hidden=true;inp.setAttribute('aria-expanded','false');wrap.classList.remove('open','up');inp.value=curLabel()};
+  const pick=k=>{const i=shown[k];if(!i)return;const ch=sel.value!==i.v;sel.value=i.v;closeL();if(ch){sel.dispatchEvent(new Event('input',{bubbles:true}));sel.dispatchEvent(new Event('change',{bubbles:true}))}};
+  inp.addEventListener('focus',()=>{openL('');setTimeout(()=>{try{inp.select()}catch(e){}},0)});
+  inp.addEventListener('click',()=>{if(!isOpen)openL('')});
+  inp.addEventListener('input',()=>{if(!isOpen){isOpen=true;list.hidden=false;inp.setAttribute('aria-expanded','true');wrap.classList.add('open');place()}render(inp.value)});
+  inp.addEventListener('blur',closeL);
+  inp.addEventListener('keydown',e=>{
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!isOpen){openL('');return}if(!shown.length)return;setAct((act+(e.key==='ArrowDown'?1:-1)+shown.length)%shown.length)}
+    else if(e.key==='Enter'){if(isOpen){e.preventDefault();if(act>=0)pick(act)}}
+    else if(e.key==='Escape'){if(isOpen){e.preventDefault();e.stopPropagation();closeL();inp.select()}}
+    else if(e.key==='Tab'){if(isOpen&&act>=0&&inp.value.trim()&&inp.value!==curLabel())pick(act);else closeL()}});
+  list.addEventListener('mousedown',e=>{e.preventDefault();const o=e.target.closest('.ss-op');if(o){pick(+o.dataset.k);inp.blur()}});
+  wrap.querySelector('.ss-ch').addEventListener('mousedown',e=>{e.preventDefault();if(inp.disabled)return;isOpen?closeL():inp.focus()});
+  return wrap;
+}
 function ingDatalist(){const s=new Map();S.catalog.forEach(c=>s.set(c.name,c.code));S.types.forEach(t=>(t.formula||[]).forEach(x=>{if(!s.has(x.name))s.set(x.name,x.code||'')}));
   $('#dl-ing').innerHTML=[...s].map(([n,c])=>`<option value="${esc(n)}"${c?` label="${esc(c)}"`:''}>`).join('');
   $('#dl-code').innerHTML=S.catalog.map(c=>`<option value="${esc(c.code)}" label="${esc(c.name)}">`).join('')}
@@ -2070,7 +2135,7 @@ function orderForm(id,planId){
     <div class="field"><label for="f-no">เลขที่ใบสั่ง</label><input id="f-no" value="${esc(src?src.no:orderNo())}" ${pl?'readonly':''}></div>
     <div class="field"><label for="f-start">เวลาเริ่มผลิต</label><input id="f-start" type="datetime-local" value="${esc(o&&o.startAt?o.startAt:nowLocal())}"></div>
   </div>
-  <div class="field"><label for="f-type">ชนิดข้าว</label><select id="f-type" ${pl?'disabled':''}>${S.types.map(t=>`<option value="${t.id}" ${src&&src.typeId===t.id?'selected':''}>${esc(t.name)}</option>`).join('')}</select></div>
+  <div class="field"><label for="f-type">ชนิดข้าว</label><select id="f-type" ${pl?'disabled':''}>${S.types.map(t=>`<option value="${t.id}" ${src&&src.typeId===t.id?'selected':''}>${esc(t.name)}${t.code?' ('+esc(t.code)+')':''}</option>`).join('')}</select></div>
   <div class="grid2">
     <div class="field"><label for="f-qty">จำนวนที่ผลิต (กก.)</label><input id="f-qty" type="number" min="1" step="any" inputmode="decimal" value="${src?src.qty:''}" ${pl?'readonly':''} placeholder="เช่น 1000"></div>
     <div class="field"><label for="f-due">กำหนดเสร็จ (ถ้ามี)</label><input id="f-due" type="date" value="${esc(o?o.due:(pl?pl.plannedDate:''))}"></div>
@@ -2085,6 +2150,7 @@ function orderForm(id,planId){
       const t=S.types.find(x=>x.id===$('#f-type').value),q=parseFloat($('#f-qty').value)||0;
       $('#f-prev').innerHTML=t?`<div class="lbl" style="margin-bottom:6px">สูตรผสม${q?' ที่ต้องใช้':''}</div>${bar(t.formula)}<div style="margin-top:6px">`+t.formula.map((x,i)=>`<div class="kv"><span><i class="sw" style="background:var(--c${i%6})"></i>${esc(x.name)} ${fmtP(x.pct)}%</span><b>${q?fmt(q*x.pct/100)+' กก.':''}</b></div>`).join('')+'</div>':'';
     };
+    ssel($('#f-type'),'พิมพ์ค้นหาชนิดข้าว หรือรหัส…');
     $('#f-type').oninput=prev;$('#f-qty').oninput=prev;prev();
     $('#f-save').onclick=async()=>{
       const t=S.types.find(x=>x.id===$('#f-type').value),qty=parseFloat($('#f-qty').value),no=$('#f-no').value.trim(),startAt=$('#f-start').value;
@@ -3349,6 +3415,7 @@ function planForm(id){
       $('#p-tanks').innerHTML=`<div class="lbl" style="margin:6px 0">ตู้/ถัง วัตถุดิบ</div>`+f.map((x,i)=>`<div class="kv"><span>${esc(x.name)}</span>${tsel('pt-i'+i,g('pt-i'+i,p&&p.inTanks&&p.inTanks[x.name]||''),IN_TANKS)}</div>`).join('')
         +`<div class="lbl" style="margin:10px 0 6px">ตู้/ถัง ผลพลอยได้</div>`+bd.map((d,i)=>`<div class="kv"><span>${esc(d.name)}</span>${tsel('pt-b'+i,g('pt-b'+i,p&&p.bpTanks&&d.name in p.bpTanks?p.bpTanks[d.name]:'A1A1'),OUT_TANKS)}</div>`).join('')
         +`<div class="lbl" style="margin:10px 0 6px">ตู้/ถัง ข้าวที่ผลิตได้ (ลงตู้/ถัง)</div><div class="kv"><span>${esc(t.name)}</span>${tsel('pt-o',g('pt-o',p&&p.outTank||''),OUT_TANKS)}</div>`};
+    ssel($('#p-type'),'พิมพ์ค้นหาชนิดข้าว หรือรหัส…');
     $('#p-type').oninput=()=>{prev();tanks()};$('#p-qty').oninput=prev;prev();tanks();
     $('#p-save').onclick=async()=>{
       const t=S.types.find(x=>x.id===$('#p-type').value),qty=parseFloat($('#p-qty').value),no=$('#p-no').value.trim();
