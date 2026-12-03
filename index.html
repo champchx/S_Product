@@ -523,7 +523,7 @@ html.pm .foot:has(.btn:nth-child(2):last-child) .btn.primary{grid-column:auto;or
 html.pm .foot:has(.btn:only-child) .btn{grid-column:1/-1}
 html.pm .foot:has(.btn:nth-child(3)){position:static;margin:4px 0 0;padding:0;border:0;background:none}
 html.pm .sheet:has(>.foot.acts)>*{order:5}
-html.pm .sheet:has(>.foot.acts)>.row:first-child,html.pm .sheet:has(>.foot.acts)>.meta,html.pm .sheet:has(>.foot.acts)>.notice,html.pm .sheet:has(>.foot.acts)>.hint{order:1}
+html.pm .sheet:has(>.foot.acts)>.xclose+.row,html.pm .sheet:has(>.foot.acts)>.meta,html.pm .sheet:has(>.foot.acts)>.notice,html.pm .sheet:has(>.foot.acts)>.hint{order:1}
 html.pm .sheet:has(>.foot.acts)>.foot.acts{order:2}
 html.pm .kv{padding:8px 0;font-size:15px}
 html.pm .meta{font-size:14px}
@@ -1007,6 +1007,27 @@ html.view #modal .foot.acts:empty{display:none}
 .dd-foot{margin-top:10px;padding-top:6px;border-top:1px solid #d1d5db;font-size:7.5pt;color:#6b7280}
 @media print{.dd *{-webkit-text-stroke:0!important}}
 </style>
+<style id="r5">
+/* ---- ปุ่มกากบาท (X) ปิดหน้าต่าง มุมขวาบน — สไตล์ปุ่มปิดของ Windows ---- */
+.xbtn,.xclose{display:grid;place-items:center;flex:none;padding:0;border:0;border-radius:8px;background:transparent;color:var(--muted);cursor:pointer;transition:background .15s,color .15s,transform .1s}
+.xbtn svg,.xclose svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;pointer-events:none}
+.xbtn:hover,.xclose:hover,.xbtn:focus-visible,.xclose:focus-visible{background:#e81123;color:#fff}
+.xbtn:active,.xclose:active{background:#c50f1f;color:#fff;transform:scale(.94)}
+.xbtn:focus-visible,.xclose:focus-visible{outline:2px solid #e81123;outline-offset:2px}
+.xclose{position:sticky;top:10px;align-self:flex-end;order:-1!important;z-index:7;width:38px;height:38px;margin:-12px -12px -40px 0}
+.xclose{background:var(--surface)}
+.xclose+*{padding-right:42px}
+@media (hover:none){.xclose,.xbtn{background:var(--surface2);color:var(--fg)}}
+html.pm .xclose{top:8px;width:40px;height:40px;border-radius:50%;margin:-4px -6px -50px 0;background:var(--surface2);color:var(--fg)}
+html.pm .xclose:hover,html.pm .xclose:active,html.pm .xclose:focus-visible{background:#e81123;color:#fff}
+html.pm .xclose+*{padding-right:46px}
+#installbar .xbtn{width:36px;height:36px;background:var(--surface2);color:var(--fg)}
+#installbar .xbtn:hover{background:#e81123;color:#fff}
+.gpanel .gph button[data-fx=gear-close]{display:grid;place-items:center;width:32px;height:32px;border-radius:6px;transition:background .15s}
+.gpanel .gph button[data-fx=gear-close] svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;pointer-events:none}
+.gpanel .gph button[data-fx=gear-close]:hover{background:#e81123}
+@media print{.xclose{display:none!important}.xclose+*{padding-right:0!important}}
+</style>
 </head>
 <body>
 <div class="wrap" id="app" hidden>
@@ -1260,7 +1281,7 @@ const ICO={clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',eye:'<
 const icon=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>`;
 function moreForm(){
   const ph=isPhone();
-  openModal(`<div class="row"><div><div class="name">เมนู</div><div class="hint">${isAdmin()?'ธุรการ':isViewer()?'ผู้เยี่ยมชม (ดูอย่างเดียว)':(S.nick?esc(S.nick):'พนักงาน')}</div></div><button class="btn sm" data-act="close">ปิด</button></div>
+  openModal(`<div class="row"><div><div class="name">เมนู</div><div class="hint">${isAdmin()?'ธุรการ':isViewer()?'ผู้เยี่ยมชม (ดูอย่างเดียว)':(S.nick?esc(S.nick):'พนักงาน')}</div></div></div>
     <div class="menu">${isStandalone()?'':`<button class="mi" data-act="install-app">${icon('download')}<span>ติดตั้งเป็นแอป<small>เปิดจากหน้าจอหลักได้เหมือนแอปทั่วไป</small></span></button>`}${isAdmin()?`<button class="mi" data-act="pw">${icon('key')}<span>เปลี่ยนรหัสผ่าน</span></button>`:(S.uid?`<button class="mi" data-act="my-account">${icon('user')}<span>บัญชีของฉัน</span></button>`:'')}
       <button class="mi" data-act="ui-mode">${icon(ph?'monitor':'phone')}<span>${ph?'สลับเป็นโหมดคอมพิวเตอร์':'สลับเป็นโหมดโทรศัพท์'}</span></button>
       <button class="mi ${isViewer()?'':'danger'}" data-act="logout">${icon(isViewer()?'user':'out')}<span>${isViewer()?'เข้าสู่ระบบ':'ออกจากระบบ'}</span></button></div>`);
@@ -1497,7 +1518,8 @@ function nextDocNo(){
   return last.pre+String(mx+1).padStart(w,'0');
 }
 function orderNo(){const p='SP-B0PD26-0';let max=0;S.orders.concat(S.plans).forEach(o=>{if((o.no||'').startsWith(p))max=Math.max(max,parseInt(o.no.slice(p.length))||0)});return p+String(max+1).padStart(3,'0')}
-function openModal(html,mount){$('#sheet').innerHTML=html;$('#modal').hidden=false;document.body.style.overflow='hidden';if(mount)mount();const f=$('#sheet input:not([readonly]),#sheet select');if(f&&!f.value)f.focus()}
+const XCLOSE='<button type="button" class="xclose" data-act="close" aria-label="ปิดหน้าต่าง" title="ปิด"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>';
+function openModal(html,mount){$('#sheet').innerHTML=XCLOSE+html;$('#modal').scrollTop=0;$('#sheet').scrollTop=0;$('#modal').hidden=false;document.body.style.overflow='hidden';if(mount)mount();const f=$('#sheet input:not([readonly]),#sheet select');if(f&&!f.value)f.focus()}
 function closeModal(){$('#modal').hidden=true;$('#sheet').innerHTML='';document.body.style.overflow=''}
 function ingDatalist(){const s=new Map();S.catalog.forEach(c=>s.set(c.name,c.code));S.types.forEach(t=>(t.formula||[]).forEach(x=>{if(!s.has(x.name))s.set(x.name,x.code||'')}));
   $('#dl-ing').innerHTML=[...s].map(([n,c])=>`<option value="${esc(n)}"${c?` label="${esc(c)}"`:''}>`).join('');
@@ -1560,7 +1582,7 @@ function notifyNew(fresh){
 function inboxForm(){
   const seen=ntSeen(),L=evMine().slice(0,40),on=ntOn();
   const tm=t=>new Date(t).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
-  openModal(`<div class="row"><h2 style="margin:0">การแจ้งเตือน</h2><button class="btn sm" data-act="close">ปิด</button></div>
+  openModal(`<div class="row"><h2 style="margin:0">การแจ้งเตือน</h2></div>
   <label class="ck"><input type="checkbox" id="nt-on" ${on?'checked':''}> เปิดการแจ้งเตือนในแอป (แสดงจุดแดงและข้อความเด้ง)</label>
   ${sysCan()?`<label class="ck"><input type="checkbox" id="nt-sys" ${sysOn()?'checked':''}> แจ้งเตือนผ่านระบบของเครื่อง (เด้งแม้สลับไปแอปอื่น/พับหน้าจอแอป ขณะที่ยังเปิดแอปค้างไว้)</label>`:'<div class="hint">เบราว์เซอร์นี้ไม่รองรับการแจ้งเตือนของระบบ</div>'}
   <div class="hint">แอปตรวจข้อมูลใหม่ทุก 30 วินาที การเปิด/ปิดมีผลเฉพาะบัญชีและอุปกรณ์เครื่องนี้ · ไม่แจ้งการกระทำของตัวเอง</div>
@@ -1962,7 +1984,7 @@ function orderDetail(id){
     acts.push(`<button class="btn" data-act="edit-order" data-id="${o.id}">แก้ไข</button>`,`<button class="btn danger" data-act="del-order" data-id="${o.id}">ลบ</button>`)}
   openModal(`<div class="row"><div><div class="no">${esc(o.no)} <span class="pill ${s}">${LABEL[s]}</span></div>
       <div class="name">${esc(o.typeName)} ${code?`<span class="code">${esc(code)}</span>`:''}</div></div>
-      <div class="actions" style="margin:0">${isAdmin()?`<button class="btn sm" data-act="print-order" data-id="${o.id}">พิมพ์ใบรายงาน</button><button class="btn sm" data-act="xl-order" data-id="${o.id}">ดาวน์โหลด Excel</button>`:''}<button class="btn sm" data-act="close">ปิด</button></div></div>
+      <div class="actions" style="margin:0">${isAdmin()?`<button class="btn sm" data-act="print-order" data-id="${o.id}">พิมพ์ใบรายงาน</button><button class="btn sm" data-act="xl-order" data-id="${o.id}">ดาวน์โหลด Excel</button>`:''}</div></div>
     <div class="meta"><span>จำนวน <b>${fmt(o.qty)} กก.</b></span><span>เริ่มผลิต <b>${dt(o.startAt)}</b></span>${done?`<span>เสร็จ <b>${dt(o.endAt)}</b></span>`:''}${o.due?`<span>กำหนดเสร็จ <b>${dd(o.due)}</b></span>`:''}</div>
     ${o.docNo?`<div class="hint">เลขที่: <b>${esc(o.docNo)}</b></div>`:''}
     ${o.note?`<div class="hint">หมายเหตุ: ${esc(o.note)}</div>`:''}
@@ -3187,7 +3209,7 @@ async function planUpdateForm(){
   try{await pull()}catch(e){}
   const run=S.orders.filter(o=>o.status!=='done').sort((a,b)=>(a.startAt||'').localeCompare(b.startAt||'')),q=planQueue();
   const li=(t,sub)=>`<div class="kv"><span>${t}</span><b style="white-space:nowrap;margin-left:10px">${sub}</b></div>`;
-  openModal(`<div class="row"><h2 style="margin:0">อัปเดตแผนปัจจุบัน</h2><button class="btn sm" data-act="close">ปิด</button></div>
+  openModal(`<div class="row"><h2 style="margin:0">อัปเดตแผนปัจจุบัน</h2></div>
   <div class="hint">ส่งแผนการผลิต ณ ตอนนี้เข้า LINE <b>1 ครั้ง</b> (กำลังผลิต + ลำดับคิวที่รอเริ่มผลิต) และแจ้งในแอปให้ทุกคน ไม่แก้ไขข้อมูลแผนใดๆ</div>
   <h3 style="margin:4px 0 0">กำลังผลิต <span class="hint">(${run.length})</span></h3>
   <div class="list">${run.length?run.map(o=>li(`<b>${esc(o.no)}</b> ${esc(o.typeName)} · ${fmt(o.qty)} กก.`,STL[st(o)]||'')).join(''):'<div class="hint">ไม่มีงานที่กำลังผลิต</div>'}</div>
@@ -3282,7 +3304,7 @@ function planDetail(id){
   if(o)acts.push(`<button class="btn" data-act="open" data-id="${o.id}">ดูรายการผลิต</button>`);
   if(isAdmin())acts.push(`<button class="btn" data-act="edit-plan" data-id="${p.id}">แก้ไข</button>`,`<button class="btn danger" data-act="del-plan" data-id="${p.id}">ลบ</button>`);
   openModal(`<div class="row"><div><div class="no">${esc(p.no)} <span class="pill ${s0}">${LABEL[s0]}</span></div>
-    <div class="name">${esc(p.typeName)} ${code?`<span class="code">${esc(code)}</span>`:''}</div></div><button class="btn sm" data-act="close">ปิด</button></div>
+    <div class="name">${esc(p.typeName)} ${code?`<span class="code">${esc(code)}</span>`:''}</div></div></div>
   <div class="meta">${qi?`<span>ลำดับการผลิต <b>${qi}</b></span>`:''}<span>จำนวน <b>${fmt(p.qty)} กก.</b></span><span>เวลาผลิตโดยประมาณ <b>${hrTxt(planHr(p.qty))}</b> <span class="hint">(${hrDec(planHr(p.qty))} ชม. ที่ ${CAP_TPH} ตัน/ชม.)</span></span><span>วันที่ผลิต <b>${p.plannedDate?dd(p.plannedDate):'ไม่ระบุ'}</b></span></div>
   ${p.docNo?`<div class="hint">เลขที่: <b>${esc(p.docNo)}</b></div>`:''}
   ${p.planNote?`<div class="notice" style="background:#fff6dd;color:#7a5200;white-space:pre-line">📝 หมายเหตุแผน: ${esc(p.planNote)}</div>`:''}
@@ -3357,7 +3379,7 @@ function planForm(id){
 function startPlan(id){const p=S.plans.find(x=>x.id===id);if(!p||planState(p)!=='open'){toast('แผนนี้เริ่มผลิตแล้ว');return}orderForm(null,id)}
 function planPicker(){
   const open=planQueue();
-  openModal(`<div class="row"><h2>เลือกแผนที่จะเริ่มผลิต</h2><button class="btn sm" data-act="close">ปิด</button></div>
+  openModal(`<div class="row"><h2>เลือกแผนที่จะเริ่มผลิต</h2></div>
   ${open.length?`<div class="list">${open.map((p,i)=>`<button class="orow" style="grid-template-columns:auto 1fr auto" data-act="start-plan" data-id="${p.id}"><span class="seq ${i===0?'next':''}">${i+1}</span><span class="om"><b>${esc(p.typeName)} ${p.code?`<span class="code">${esc(p.code)}</span>`:''}</b><span class="no">${esc(p.no)} · ${fmt(p.qty)} กก. · ${p.plannedDate?dd(p.plannedDate):'ไม่ระบุวัน'}</span></span><span class="chev" aria-hidden="true">›</span></button>`).join('')}</div>`:'<div class="empty">ยังไม่มีแผนที่รอเริ่มผลิต<br>ให้ธุรการออกใบสั่งผลิตที่หน้าแผนการผลิตก่อน</div>'}`);
 }
 
@@ -3562,7 +3584,7 @@ const isStandalone=()=>{try{return matchMedia('(display-mode:standalone)').match
   function bar(text,btn){
     if(document.getElementById('installbar'))return;
     const d=document.createElement('div');d.id='installbar';
-    d.innerHTML='<span></span>'+(btn?'<button class="btn primary" type="button">'+btn+'</button>':'')+'<button class="btn" type="button" aria-label="ปิด">ปิด</button>';
+    d.innerHTML='<span></span>'+(btn?'<button class="btn primary" type="button">'+btn+'</button>':'')+'<button class="xbtn" type="button" aria-label="ปิด" title="ปิด"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>';
     d.querySelector('span').textContent=text;
     const bs=d.querySelectorAll('button');
     if(btn)bs[0].onclick=async()=>{const ev=INST.ev;INST.ev=null;if(ev){ev.prompt();try{await ev.userChoice}catch(e){}}d.remove()};
@@ -3588,7 +3610,7 @@ async function installApp(){
     :ios?[(safari?'':'ต้องเปิดลิงก์นี้ด้วย <b>Safari</b> ก่อน แล้วทำตามขั้นตอนถัดไป'),'แตะปุ่ม <b>แชร์</b> (สี่เหลี่ยมมีลูกศรชี้ขึ้น) ที่แถบของ Safari','เลื่อนลงแล้วเลือก <b>เพิ่มไปยังหน้าจอโฮม</b>','กด <b>เพิ่ม</b> ที่มุมขวาบน จะมีไอคอนแอปบนหน้าจอโฮม'].filter(Boolean)
     :android?['เปิดเมนู <b>⋮</b> มุมขวาบนของ Chrome','เลือก <b>ติดตั้งแอป</b> (หรือ <b>เพิ่มไปยังหน้าจอหลัก</b>)','กด <b>ติดตั้ง</b> เพื่อยืนยัน']
     :['ใช้ Chrome หรือ Edge แล้วคลิกไอคอน <b>ติดตั้ง</b> (รูปจอมีลูกศร) ที่ปลายช่องที่อยู่เว็บ','หรือเปิดเมนู <b>⋮</b> → <b>ติดตั้ง BSCM…</b> / <b>แคสต์ บันทึก และแชร์ → ติดตั้งเป็นแอป</b>','กด <b>ติดตั้ง</b> เพื่อยืนยัน'];
-  openModal(`<div class="row"><h2 style="margin:0">ติดตั้งเป็นแอป</h2><button class="btn sm" data-act="close">ปิด</button></div>
+  openModal(`<div class="row"><h2 style="margin:0">ติดตั้งเป็นแอป</h2></div>
     <div class="hint">เบราว์เซอร์นี้ยังไม่แสดงหน้าต่างติดตั้งอัตโนมัติ ทำตามขั้นตอนนี้ได้เลย:</div>
     <ol class="inst">${steps.map(x=>`<li>${x}</li>`).join('')}</ol>
     <div class="hint">ติดตั้งแล้วเปิดจากไอคอนบนหน้าจอได้เลย ข้อมูลยังเป็นชุดเดียวกับที่ใช้ในเว็บ</div>`);
@@ -3657,7 +3679,7 @@ if(!$('#gear')){
   const sw=(arr,k,cls,fn)=>`<div class="gsw ${cls||''}">${arr.map((x,i)=>`<button type="button" data-fx="pref" data-k="${k}" data-v="${x[0]}" style="${fn?fn(x):`background:${x[1]}`};--i:${i}" title="${x[2]}" aria-label="${x[2]}"></button>`).join('')}</div>`;
   const win=x=>`--sc:${x[1]}`;
   const pre=PRE.map((p,i)=>{const t=p.t,sbc=t.sbl==='light'?'#fff':tOf(SB,t.sb||'slate'),tbc=tOf(TB,t.tb||'white'),ac=t.act||'#FF7A59';return `<button type="button" data-fx="preset" data-i="${i}" style="--i:${i}"><i style="--ps:${sbc};--pt:${tbc};--pa:${ac}"><b></b></i>${p.n}</button>`}).join('');
-  pn.innerHTML=`<div class="gph"><div><b>ตั้งค่าหน้าตา · Customizer</b><small>ปรับแต่งสดๆ เห็นผลทันที มีตัวเลือกเพียบ</small></div><button type="button" data-fx="gear-close" aria-label="ปิด">×</button></div>
+  pn.innerHTML=`<div class="gph"><div><b>ตั้งค่าหน้าตา · Customizer</b><small>ปรับแต่งสดๆ เห็นผลทันที มีตัวเลือกเพียบ</small></div><button type="button" data-fx="gear-close" aria-label="ปิด" title="ปิด"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
   <div class="gtt">รูปแบบเมนู</div>
   <div class="glay"><button type="button" class="l1" data-fx="pref" data-k="sbl" data-v="light" title="เมนูสว่าง" aria-label="เมนูสว่าง" style="--i:0"></button><button type="button" class="l2" data-fx="pref" data-k="sbl" data-v="dark" title="เมนูเข้ม" aria-label="เมนูเข้ม" style="--i:1"></button></div>
   <div class="gtt">ธีมสำเร็จรูป</div>
@@ -3714,6 +3736,7 @@ if(gs){
 addEventListener('keydown',e=>{
   const typing=/^(INPUT|TEXTAREA|SELECT)$/.test((e.target&&e.target.tagName)||'')||(e.target&&e.target.isContentEditable);
   if(gs&&((e.key==='/'&&!typing&&!e.ctrlKey&&!e.metaKey)||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'))&&!H.classList.contains('pm')&&S&&S.role){e.preventDefault();gs.focus();gs.select()}
+  if(e.key==='Escape'&&!typing&&$('#modal')&&!$('#modal').hidden){closeModal();return}
   if(e.key==='Escape'){dFs.clear();document.querySelectorAll('.dsec.fs').forEach(x=>x.classList.remove('fs'));const fb=$('#fab');if(fb)fb.classList.remove('open');const p=$('#gpanel');if(p&&p.classList.contains('open'))p.classList.remove('open');const w=$('#who');if(w)w.classList.remove('open')}
 });
 /* ---- คลิก ---- */
