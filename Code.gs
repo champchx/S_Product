@@ -308,7 +308,7 @@ function identRows_(o) {
     'เลขที่: ' + o.no,
     o.docNo ? 'เลขที่เอกสาร: ' + o.docNo : '',
     o.forName ? 'เพื่อทำออเดอร์: ' + o.forName : '',
-    'ข้าว: ' + o.typeName + (o.code ? ' (' + o.code + ')' : ''),
+    'ข้าว: ' + (o.code ? o.code + ' · ' : '') + o.typeName,
     'จำนวน: ' + num_(o.qty) + ' กก.'
   ];
 }

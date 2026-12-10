@@ -146,7 +146,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
 .fm td{height:21px}.fm.blue td{height:23px}
 .fm .fm-h td{height:26px}.fm.blue .fm-h td{height:30px}
 .fm .fm-h .lg img{height:62px}
-@media (max-width:480px){.line.wr{grid-template-columns:1fr 1fr 36px}.line.wr>:nth-child(1){grid-column:1/-1}.line.wr>:nth-child(2){grid-column:1}.line.wr>:nth-child(3){grid-column:2/4}.line.wr>:nth-child(4){grid-column:1/3}.line.wr>:nth-child(5){grid-column:3}}
+@media (max-width:480px){.line.wr{grid-template-columns:1fr 1fr 36px}.line.wr>:nth-child(1){grid-column:1}.line.wr>:nth-child(2){grid-column:2/4}.line.wr>:nth-child(3){grid-column:1}.line.wr>:nth-child(4){grid-column:2}.line.wr>:nth-child(5){grid-column:3}}
 .bdg{display:inline-block;min-width:18px;padding:0 5px;margin-left:4px;border-radius:9px;background:var(--danger);color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center;vertical-align:middle}
 .bell{position:relative}.bell .bdg{position:absolute;top:-7px;right:-7px;margin:0}
 .ntl{display:flex;flex-direction:column;gap:6px;max-height:55vh;overflow-y:auto}
@@ -335,11 +335,11 @@ details summary{cursor:pointer;color:var(--accent);font-size:13px;font-weight:50
 .chart .bars i .vl{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-style:normal;font-size:10.5px;color:var(--muted);white-space:nowrap;padding-bottom:1px}
 .chart .lb{font-size:11px;color:var(--muted);height:14px;white-space:nowrap}
 .legend{display:flex;gap:16px;font-size:13px;color:var(--muted);flex-wrap:wrap}
-.line.wr{grid-template-columns:minmax(0,1fr) 130px 92px 104px 36px}
+.line.wr{grid-template-columns:130px minmax(0,1fr) 92px 104px 36px}
 .line.wr>[data-ws]{grid-column:1/-1}
-.line.fr{grid-template-columns:minmax(0,1fr) 170px 84px 36px}
-.line.br{grid-template-columns:minmax(0,1fr) 170px 36px}
-.line.sr{grid-template-columns:minmax(0,1fr) 120px 84px 36px}
+.line.fr{grid-template-columns:170px minmax(0,1fr) 84px 36px}
+.line.br{grid-template-columns:170px minmax(0,1fr) 36px}
+.line.sr{grid-template-columns:120px minmax(0,1fr) 84px 36px}
 .line.sr>[data-st]{grid-column:1/-1}
 .line.lr{grid-template-columns:minmax(0,1fr) 36px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--surface2)}
 .line.lr>*{min-width:0}
@@ -347,7 +347,7 @@ details summary{cursor:pointer;color:var(--accent);font-size:13px;font-weight:50
 .line.lr>.ld,.line.lr>.ls{grid-column:1/-1}
 .sumrow{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 14px;border:1px solid var(--line,#ddd);border-radius:12px;background:var(--surface)}.sumrow .sinfo{min-width:0;flex:1 1 220px}.sumrow .sbtn{display:flex;gap:6px;flex-wrap:wrap}#sumlist{display:flex;flex-direction:column;gap:8px}
 .bpt{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px;color:var(--muted)}
-@media (max-width:480px){.line.wr,.line.fr,.line.sr{grid-template-columns:1fr 1fr 36px}.line.wr>input:first-child,.line.fr>input:first-child,.line.sr>input:first-child{grid-column:1/-1}.line.br{grid-template-columns:1fr 36px}.line.br>input:first-child{grid-column:1/-1}}
+@media (max-width:480px){.line.wr,.line.fr,.line.sr{grid-template-columns:1fr 1fr 36px}.line.fr>input:nth-child(1),.line.sr>input:nth-child(1){grid-column:1}.line.fr>input:nth-child(2),.line.sr>input:nth-child(2){grid-column:2/4}.line.fr>input:nth-child(3),.line.sr>input:nth-child(3){grid-column:1/3}.line.fr>.x,.line.sr>.x{grid-column:3}.line.br{grid-template-columns:148px 1fr 36px}}
 .pill.open{background:var(--info-soft);color:var(--info)}
 .orow>.btn{justify-self:end}
 div.orow{cursor:pointer}
@@ -395,12 +395,12 @@ button,.chip,.tab,.orow{-webkit-tap-highlight-color:transparent;touch-action:man
 .orow .ot .lvw{color:var(--accent);font-weight:500}.orow .ot .lvp{color:var(--warn)}
 .orow[data-s=running]{--st:var(--accent)}.orow[data-s=paused]{--st:var(--warn)}.orow[data-s=off]{--st:var(--info)}.orow[data-s=done]{--st:var(--line)}
 @media screen{
-html.pm .line.wr{grid-template-columns:1fr 1fr 36px}html.pm .line.wr>:nth-child(1){grid-column:1/-1}html.pm .line.wr>:nth-child(2){grid-column:1}html.pm .line.wr>:nth-child(3){grid-column:2/4}html.pm .line.wr>:nth-child(4){grid-column:1/3}html.pm .line.wr>:nth-child(5){grid-column:3}
+html.pm .line.wr{grid-template-columns:1fr 1fr 36px}html.pm .line.wr>:nth-child(1){grid-column:1}html.pm .line.wr>:nth-child(2){grid-column:2/4}html.pm .line.wr>:nth-child(3){grid-column:1}html.pm .line.wr>:nth-child(4){grid-column:2}html.pm .line.wr>:nth-child(5){grid-column:3}
 html.pm .cat-row{grid-template-columns:1fr auto}html.pm .cat-row .cn{grid-column:1/-1;order:3}
 html.pm .bpgrid{grid-template-columns:1fr}
 html.pm .grid2{grid-template-columns:1fr}
 html.pm .orow{grid-template-columns:auto 1fr auto}html.pm .orow .ot{grid-column:1/-1;text-align:left}
-html.pm .line.wr,html.pm .line.fr,html.pm .line.sr{grid-template-columns:1fr 1fr 36px}html.pm .line.wr>input:first-child,html.pm .line.fr>input:first-child,html.pm .line.sr>input:first-child{grid-column:1/-1}html.pm .line.br{grid-template-columns:1fr 36px}html.pm .line.br>input:first-child{grid-column:1/-1}
+html.pm .line.wr,html.pm .line.fr,html.pm .line.sr{grid-template-columns:1fr 1fr 36px}html.pm .line.fr>input:nth-child(1),html.pm .line.sr>input:nth-child(1){grid-column:1}html.pm .line.fr>input:nth-child(2),html.pm .line.sr>input:nth-child(2){grid-column:2/4}html.pm .line.fr>input:nth-child(3),html.pm .line.sr>input:nth-child(3){grid-column:1/3}html.pm .line.fr>.x,html.pm .line.sr>.x{grid-column:3}html.pm .line.br{grid-template-columns:152px 1fr 36px}
 html.pm .orow>.btn,html.pm .orow>.chev{grid-column:3;grid-row:1}
 html.pm .orow.prow{grid-template-columns:34px 1fr auto}html.pm .prow>.seq{grid-column:1;grid-row:1}html.pm .prow>.om{grid-column:2;grid-row:1}html.pm .prow>.pill{grid-column:3;grid-row:1}html.pm .prow>.ot{grid-column:2/-1;grid-row:2;text-align:left}html.pm .prow>.pa{grid-column:1/-1;grid-row:3;justify-self:end}
 /* ===== โหมดโทรศัพท์ (อัตโนมัติเมื่อจอกว้าง ≤720px หรือกดสลับเอง) ===== */
@@ -1155,7 +1155,7 @@ html.pm .ss .ss-op{padding:12px 12px}
       <p class="hint" style="margin:0">กำหนดสูตรผสมของข้าวแต่ละชนิด ส่วนผสมรวมกันต้องได้ 100%</p>
       <button class="btn primary" data-act="new-type">+ เพิ่มชนิดข้าว</button>
     </div>
-    <div class="row" id="ty-bar" style="gap:8px;flex-wrap:wrap;align-items:center;justify-content:flex-start"><input id="ty-q" type="search" placeholder="ค้นหาชื่อ / รหัส / วัตถุดิบ / ผลพลอยได้" aria-label="ค้นหาสูตรข้าว" style="flex:1 1 220px"><select id="ty-f" aria-label="กรองสูตรข้าว"><option value="">ทุกสูตร</option><option value="plan">มีแผนรอผลิต</option><option value="used">เคยใช้ผลิต</option><option value="unused">ยังไม่เคยใช้</option><option value="bp">มีผลพลอยได้</option><option value="nobp">ไม่มีผลพลอยได้</option><option value="nocode">ยังไม่มีรหัส</option></select><span class="hint" id="ty-count"></span></div>
+    <div class="row" id="ty-bar" style="gap:8px;flex-wrap:wrap;align-items:center;justify-content:flex-start"><input id="ty-q" type="search" placeholder="ค้นหารหัส / ชื่อ / วัตถุดิบ / ผลพลอยได้" aria-label="ค้นหาสูตรข้าว" style="flex:1 1 220px"><select id="ty-f" aria-label="กรองสูตรข้าว"><option value="">ทุกสูตร</option><option value="plan">มีแผนรอผลิต</option><option value="used">เคยใช้ผลิต</option><option value="unused">ยังไม่เคยใช้</option><option value="bp">มีผลพลอยได้</option><option value="nobp">ไม่มีผลพลอยได้</option><option value="nocode">ยังไม่มีรหัส</option></select><span class="hint" id="ty-count"></span></div>
     <div id="types" class="recipes"></div>
   </section>
   <section id="sum-view" class="wrap" style="gap:14px" hidden>
@@ -1396,6 +1396,9 @@ function mx(o){
 const dts=s=>s?new Date(s).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'-';
 async function sha(t){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('rice:'+t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=5381;for(const c of 'rice:'+t)h=((h<<5)+h+c.charCodeAt(0))|0;return 'f'+h}}
 const codeOf=o=>o.code||((S.types.find(t=>t.id===o.typeId)||{}).code)||'';
+/* แสดง รหัสข้าว (ซ้าย) · ชื่อข้าว (ขวา) */
+const tLabel=t=>t?((t.code?t.code+' · ':'')+t.name):'';
+const tOpt=(t,sel)=>`<option value="${t.id}" data-name="${esc(t.name)}" data-code="${esc(t.code||'')}"${sel?' selected':''}>${esc(tLabel(t))}</option>`;
 const S={adminName:'',viewerOff:false,dash:{kind:'day',ref:Date.now(),type:'',status:'all',q:''},role:null,nick:'',uid:'',loginUser:null,users:[],avatars:{},typeFilter:'',adminHash:null,plans:[],pf:'open',pwk:'',reord:null,ptype:'',pq:'',types:[],catalog:[],places:[],catSub:'codes',events:[],evInit:false,orders:[],filter:'running',q:'',tab:'plans'};
 const API_URL='https://script.google.com/macros/s/AKfycbxyyP1SutUjAhqpTx1DXflB5XXoNuDecPbFq7wk_68YneJz_of-Mjt_rpUEBSqdHlq8/exec';
 const SHEET=/^https:\/\/script\.google\.com\//.test(API_URL);
@@ -1544,7 +1547,7 @@ function closeModal(){$('#modal').hidden=true;$('#sheet').innerHTML='';document.
 /* ---------- ช่องเลือกที่พิมพ์ค้นหาได้ (ครอบ <select> เดิม ค่าและ event ยังใช้ตัวเดิม) ---------- */
 function ssel(sel,ph){
   if(!sel||sel.dataset.ss)return;sel.dataset.ss='1';
-  const items=[...sel.options].map(o=>{const t=o.textContent.trim(),m=t.match(/^(.*?)(?:\s*\(([^()]*)\))?$/);return{v:o.value,t,name:(m&&m[1])||t,code:(m&&m[2])||''}});
+  const items=[...sel.options].map(o=>{const t=o.textContent.trim();return{v:o.value,t,name:o.dataset.name!=null?o.dataset.name:t,code:o.dataset.code||''}});
   const lc=s=>String(s).toLowerCase(),sp=s=>lc(s).replace(/\s+/g,'');
   const mark=(t,qs)=>{if(!qs.length)return esc(t);const lo=lc(t),m=new Array(t.length).fill(0);qs.forEach(w=>{let i=lo.indexOf(w);while(w&&i>=0){for(let k=i;k<i+w.length;k++)m[k]=1;i=lo.indexOf(w,i+w.length)}});let out='',run=false,buf='';for(let k=0;k<t.length;k++){if(m[k]!==(run?1:0)){out+=run?'<mark>'+esc(buf)+'</mark>':esc(buf);buf='';run=!!m[k]}buf+=t[k]}return out+(run?'<mark>'+esc(buf)+'</mark>':esc(buf))};
   const lid='ss'+Math.random().toString(36).slice(2,8);
@@ -1564,7 +1567,7 @@ function ssel(sel,ph){
     shown=items.filter(i=>{const a=lc(i.t),b=sp(i.t);return qs.every(w=>a.includes(w)||b.includes(sp(w)))});
     const cv=sel.value;
     list.innerHTML=(qs.length?`<div class="ss-cnt">พบ ${shown.length} จาก ${items.length} รายการ</div>`:'')+
-      (shown.length?shown.map((i,k)=>`<div class="ss-op${i.v===cv?' sel':''}" role="option" id="${lid}-${k}" data-k="${k}" aria-selected="${i.v===cv}"><span class="ss-n">${mark(i.name,qs)}</span>${i.code?`<span class="code">${mark(i.code,qs)}</span>`:''}</div>`).join(''):`<div class="ss-empty">ไม่พบชนิดข้าวที่ตรงกับ “${esc(q.trim())}”</div>`);
+      (shown.length?shown.map((i,k)=>`<div class="ss-op${i.v===cv?' sel':''}" role="option" id="${lid}-${k}" data-k="${k}" aria-selected="${i.v===cv}">${i.code?`<span class="code">${mark(i.code,qs)}</span>`:''}<span class="ss-n">${mark(i.name,qs)}</span></div>`).join(''):`<div class="ss-empty">ไม่พบชนิดข้าวที่ตรงกับ “${esc(q.trim())}”</div>`);
     const si=shown.findIndex(i=>i.v===cv);act=qs.length?(shown.length?0:-1):si;
     setAct(act,!qs.length)};
   const setAct=(k,center)=>{act=k;list.querySelectorAll('.ss-op').forEach((e,i)=>e.classList.toggle('on',i===k));const e=list.querySelector('.ss-op.on');
@@ -1986,7 +1989,7 @@ function orderRow(o){
   const s=st(o),code=codeOf(o),loss=lossMin(o);
   return `<button class="orow" data-s="${s}" data-act="open" data-id="${o.id}">
     <span class="pill ${s}">${LABEL[s]}</span>
-    <span class="om"><b>${esc(o.typeName)} ${code?`<span class="code">${esc(code)}</span>`:''}</b><span class="no">${esc(o.no)}</span></span>
+    <span class="om"><b>${code?`<span class="code">${esc(code)}</span> `:''}${esc(o.typeName)}</b><span class="no">${esc(o.no)}</span></span>
     <span class="ot"><span>${fmt(o.qty)} กก.</span><span>เริ่ม ${dts(o.startAt)}</span>${loss?`<span>สูญเสีย ${fmt(Math.round(loss/60*100)/100)} ชม.</span>`:''}${s!=='done'&&o.startAt?(()=>{const L=liveSec(o);return `<span class="lvw">ผลิตจริง <b class="lv" data-live="${o.id}" data-k="net">${hms(L.net)}</b></span>${s==='paused'&&L.open?`<span class="lvw lvp">หยุดมา <b class="lv" data-live="${o.id}" data-k="open">${hms(L.open)}</b></span>`:''}`})():''}${s!=='done'&&o.startAt&&+o.qty>0?`<span class="lvw fcw">คาดเสร็จ <b class="lv" data-fc="${o.id}" data-k="eta">${fcVal(forecast(o),'eta')}</b></span>`:''}</span>
     <span class="chev" aria-hidden="true">›</span>${s!=='done'&&o.startAt&&+o.qty>0?`<span class="pgw"><span class="bar"><i data-prog="${o.id}"></i></span><em>…</em></span>`:''}</button>`;
 }
@@ -2048,7 +2051,7 @@ function orderDetail(id){
     if(done)acts.push(`<button class="btn primary" data-act="sum-edit" data-id="${o.id}">${o.summarized?'แก้ไขสรุปรายงาน':'สรุปรายงาน'}</button>`);
     acts.push(`<button class="btn" data-act="edit-order" data-id="${o.id}">แก้ไข</button>`,`<button class="btn danger" data-act="del-order" data-id="${o.id}">ลบ</button>`)}
   openModal(`<div class="row"><div><div class="no">${esc(o.no)} <span class="pill ${s}">${LABEL[s]}</span></div>
-      <div class="name">${esc(o.typeName)} ${code?`<span class="code">${esc(code)}</span>`:''}</div></div>
+      <div class="name">${code?`<span class="code">${esc(code)}</span> `:''}${esc(o.typeName)}</div></div>
       <div class="actions" style="margin:0">${isAdmin()?`<button class="btn sm" data-act="print-order" data-id="${o.id}">พิมพ์ใบรายงาน</button><button class="btn sm" data-act="xl-order" data-id="${o.id}">ดาวน์โหลด Excel</button>`:''}</div></div>
     <div class="meta"><span>จำนวน <b>${fmt(o.qty)} กก.</b></span><span>เริ่มผลิต <b>${dt(o.startAt)}</b></span>${done?`<span>เสร็จ <b>${dt(o.endAt)}</b></span>`:''}${o.due?`<span>กำหนดเสร็จ <b>${dd(o.due)}</b></span>`:''}</div>
     ${o.docNo?`<div class="hint">เลขที่: <b>${esc(o.docNo)}</b></div>`:''}
@@ -2089,7 +2092,7 @@ function renderFcBar(){
 }
 function renderOrders(){
   renderFcBar();
-  const sel=$('#ftype'),opts='<option value="">ทุกชนิดข้าว</option>'+[...S.types].sort((a,b)=>a.name.localeCompare(b.name,'th')).map(t=>`<option value="${t.id}">${esc(t.name)}${t.code?' ('+esc(t.code)+')':''}</option>`).join('');
+  const sel=$('#ftype'),opts='<option value="">ทุกชนิดข้าว</option>'+[...S.types].sort((a,b)=>a.name.localeCompare(b.name,'th')).map(t=>tOpt(t)).join('');
   if(sel.dataset.h!==opts){sel.innerHTML=opts;sel.dataset.h=opts}
   if(S.typeFilter&&!S.types.some(t=>t.id===S.typeFilter))S.typeFilter='';
   sel.value=S.typeFilter;
@@ -2115,10 +2118,10 @@ function renderTypes(){
   $('#types').innerHTML=types.map(t=>{
     const used=S.orders.filter(o=>o.typeId===t.id).length;
     return `<article class="card">
-      <div><div class="name">${esc(t.name)}</div><div class="no"><span class="code">${esc(t.code||'ไม่มีรหัส')}</span> ใช้ใน ${used} รายการ</div></div>
+      <div><div class="name"><span class="code">${esc(t.code||'ไม่มีรหัส')}</span> ${esc(t.name)}</div><div class="no">ใช้ใน ${used} รายการ</div></div>
       ${bar(t.formula)}
       <div>${(t.formula||[]).map((x,i)=>`<div class="kv"><span><i class="sw" style="background:var(--c${i%6})"></i>${esc(x.name)} </span><b>${fmtP(x.pct)}%</b></div>`).join('')}</div>
-      ${(t.bp&&t.bp.length)?`<div class="bpt"><b>ผลพลอยได้:</b>${t.bp.map(x=>`<span>${esc(x.name)}${x.code?` <span class="code">${esc(x.code)}</span>`:''}</span>`).join('')}</div>`:''}
+      ${(t.bp&&t.bp.length)?`<div class="bpt"><b>ผลพลอยได้:</b>${t.bp.map(x=>`<span>${x.code?`<span class="code">${esc(x.code)}</span> `:''}${esc(x.name)}</span>`).join('')}</div>`:''}
       ${t.note?`<p class="hint" style="margin:0">${esc(t.note)}</p>`:''}
       ${isAdmin()?`<div class="actions"><button class="btn sm" data-act="edit-type" data-id="${t.id}">แก้ไข</button><button class="btn sm danger" data-act="del-type" data-id="${t.id}">ลบ</button></div>`:''}
     </article>`}).join('');
@@ -2135,7 +2138,7 @@ function orderForm(id,planId){
     <div class="field"><label for="f-no">เลขที่ใบสั่ง</label><input id="f-no" value="${esc(src?src.no:orderNo())}" ${pl?'readonly':''}></div>
     <div class="field"><label for="f-start">เวลาเริ่มผลิต</label><input id="f-start" type="datetime-local" value="${esc(o&&o.startAt?o.startAt:nowLocal())}"></div>
   </div>
-  <div class="field"><label for="f-type">ชนิดข้าว</label><select id="f-type" ${pl?'disabled':''}>${S.types.map(t=>`<option value="${t.id}" ${src&&src.typeId===t.id?'selected':''}>${esc(t.name)}${t.code?' ('+esc(t.code)+')':''}</option>`).join('')}</select></div>
+  <div class="field"><label for="f-type">ชนิดข้าว</label><select id="f-type" ${pl?'disabled':''}>${S.types.map(t=>tOpt(t,src&&src.typeId===t.id)).join('')}</select></div>
   <div class="grid2">
     <div class="field"><label for="f-qty">จำนวนที่ผลิต (กก.)</label><input id="f-qty" type="number" min="1" step="any" inputmode="decimal" value="${src?src.qty:''}" ${pl?'readonly':''} placeholder="เช่น 1000"></div>
     <div class="field"><label for="f-due">กำหนดเสร็จ (ถ้ามี)</label><input id="f-due" type="date" value="${esc(o?o.due:(pl?pl.plannedDate:''))}"></div>
@@ -2171,7 +2174,7 @@ function orderForm(id,planId){
 }
 
 /* ---------- input weights (admin only, free list) ---------- */
-function wRow(r){r=r||{};return `<div class="line wr"><input list="dl-ing" data-wn data-nm placeholder="ชื่อข้าว" aria-label="ชื่อข้าว" value="${esc(r.name||'')}"><input list="dl-code" data-wc data-cd placeholder="รหัส" aria-label="รหัสข้าว" value="${esc(r.code||'')}"><select data-wt aria-label="ถัง input">${tkOpts(r.tank,'in','ไม่ระบุถัง')}</select><input type="number" min="0" step="any" inputmode="decimal" data-wk placeholder="กก." aria-label="น้ำหนัก (กก.)" value="${r.kg?r.kg:''}"><button class="x" type="button" data-act="rm-line" aria-label="ลบแถว">×</button>${placeSel(r.src)}</div>`}
+function wRow(r){r=r||{};return `<div class="line wr"><input list="dl-code" data-wc data-cd placeholder="รหัส" aria-label="รหัสข้าว" value="${esc(r.code||'')}"><input list="dl-ing" data-wn data-nm placeholder="ชื่อข้าว" aria-label="ชื่อข้าว" value="${esc(r.name||'')}"><select data-wt aria-label="ถัง input">${tkOpts(r.tank,'in','ไม่ระบุถัง')}</select><input type="number" min="0" step="any" inputmode="decimal" data-wk placeholder="กก." aria-label="น้ำหนัก (กก.)" value="${r.kg?r.kg:''}"><button class="x" type="button" data-act="rm-line" aria-label="ลบแถว">×</button>${placeSel(r.src)}</div>`}
 function weightFields(o,i,src){
   const rows=(src||inputsOf(o)).filter(r=>+r.kg>0),sx=i==null?'':'-'+i;
   return `<div class="field"><span class="lbl">น้ำหนัก input (กก.) · เฉพาะธุรการ · เพิ่ม ลบ แก้ไขได้อิสระ</span><div class="lines" id="w-rows${sx}">${(rows.length?rows:[null]).map(wRow).join('')}</div><div class="actions"><button class="btn sm" type="button" data-act="add-w" data-t="#w-rows${sx}">+ เพิ่มน้ำหนัก input</button></div><div class="hint" id="w-sum${sx}"></div></div>`;
@@ -2269,7 +2272,7 @@ function onShiftForm(id){
 /* ---------- finish: time + byproducts ---------- */
 function bpRowHtml(d,i,cur){
   const n=d.name,code=d.code||'',c=cur[n]||{},has=c.jumbo>0||c.rem>0;
-  return `<div class="bpr"><div class="line bpl"><span>${esc(n)}${code?` <span class="code">${esc(code)}</span>`:''}</span><input id="bp${i}" data-bp="${esc(n)}" data-bc="${esc(code)}" type="number" min="0" step="any" inputmode="decimal" placeholder="กก." aria-label="${n} (กก.)" value="${c.kg!=null?c.kg:''}" ${has?'readonly':''}><button class="btn sm" type="button" data-act="jumbo">จัมโบ้</button></div>
+  return `<div class="bpr"><div class="line bpl"><span>${code?`<span class="code">${esc(code)}</span> `:''}${esc(n)}</span><input id="bp${i}" data-bp="${esc(n)}" data-bc="${esc(code)}" type="number" min="0" step="any" inputmode="decimal" placeholder="กก." aria-label="${n} (กก.)" value="${c.kg!=null?c.kg:''}" ${has?'readonly':''}><button class="btn sm" type="button" data-act="jumbo">จัมโบ้</button></div>
   <div class="jb" ${has?'':'hidden'}><label>จำนวนจัมโบ้ (ใบ)<input data-jn type="number" min="0" step="1" inputmode="numeric" value="${c.jumbo||''}"></label><label>เศษ (กก.)<input data-jr type="number" min="0" step="any" inputmode="decimal" value="${c.rem||''}"></label><div class="hint" data-jc></div></div></div>`;
 }
 function syncJumbo(){
@@ -2330,9 +2333,9 @@ function resultForm(id){
 }
 
 /* ---------- rice type + formula ---------- */
-function bRow(x){return `<div class="line br"><input list="dl-ing" data-nm placeholder="เช่น ปลายเบอร์ 1" aria-label="ชื่อผลพลอยได้" value="${esc(x?x.name:'')}"><input list="dl-code" data-cd placeholder="รหัส เช่น W6MBP101" aria-label="รหัสผลพลอยได้" value="${esc(x&&x.code?x.code:'')}"><button class="x" type="button" data-act="rm-line" aria-label="ลบแถว">×</button></div>`}
-function readBp(){return[...document.querySelectorAll('#t-bp .line')].map(r=>{const i=r.querySelectorAll('input');return{name:i[0].value.trim(),code:i[1].value.trim()}}).filter(x=>x.name||x.code)}
-function fRow(x){return `<div class="line fr"><input list="dl-ing" data-nm placeholder="เช่น ข้าวหอมมะลิ" aria-label="ชื่อส่วนผสม" value="${esc(x?x.name:'')}"><input list="dl-code" data-cd placeholder="รหัส" aria-label="รหัสส่วนผสม" value="${esc(x&&x.code?x.code:'')}"><input type="number" min="0" max="100" step="any" inputmode="decimal" placeholder="%" value="${x?x.pct:''}"><button class="x" type="button" data-act="rm-line" aria-label="ลบแถว">×</button></div>`}
+function bRow(x){return `<div class="line br"><input list="dl-code" data-cd placeholder="รหัส เช่น W6MBP101" aria-label="รหัสผลพลอยได้" value="${esc(x&&x.code?x.code:'')}"><input list="dl-ing" data-nm placeholder="ชื่อ เช่น ปลายเบอร์ 1" aria-label="ชื่อผลพลอยได้" value="${esc(x?x.name:'')}"><button class="x" type="button" data-act="rm-line" aria-label="ลบแถว">×</button></div>`}
+function readBp(){return[...document.querySelectorAll('#t-bp .line')].map(r=>{const i=r.querySelectorAll('input');return{name:i[1].value.trim(),code:i[0].value.trim()}}).filter(x=>x.name||x.code)}
+function fRow(x){return `<div class="line fr"><input list="dl-code" data-cd placeholder="รหัส" aria-label="รหัสส่วนผสม" value="${esc(x&&x.code?x.code:'')}"><input list="dl-ing" data-nm placeholder="ชื่อ เช่น ข้าวหอมมะลิ" aria-label="ชื่อส่วนผสม" value="${esc(x?x.name:'')}"><input type="number" min="0" max="100" step="any" inputmode="decimal" placeholder="%" value="${x?x.pct:''}"><button class="x" type="button" data-act="rm-line" aria-label="ลบแถว">×</button></div>`}
 /* ---------- print / PDF ---------- */
 function printHeadHtml(title,sub){
   const who=isAdmin()?'ธุรการ':(S.nick||'พนักงาน'),t=new Date().toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'});
@@ -2442,17 +2445,17 @@ function dashDocHtml(){
   const tb=(head,rows,foot,cls)=>`<table class="dd-t ${cls||''}"><thead><tr>${head.map(h=>`<th${h[1]?' class="n"':''}>${h[0]}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody>${foot?`<tfoot>${foot}</tfoot>`:''}</table>`;
   const sumG=(f)=>gr.reduce((t,g)=>t+f(g),0);
   const typeT=`<div class="dd-sec"><h2>แยกตามชนิดข้าว</h2>${tb([['ชนิดข้าว'],['รายการ (เสร็จ)',1],['input (ตัน)',1],['ผลพลอยได้ (ตัน)',1],['ข้าวที่ได้ (ตัน)',1],['ตัน/ชม.',1]],
-    gr.map(g=>`<tr><td>${e(g.name)}${g.code?` <span class="cd">${e(g.code)}</span>`:''}</td><td class="n">${g.n} (${g.d})</td><td class="n">${g.inK?tn(g.inK):'-'}</td><td class="n">${g.inK?tn(g.byK):'-'}</td><td class="n">${g.inK?tn(g.outK):'-'}</td><td class="n">${g.net>0?fmt((g.inK/1000)/(g.net/60)):'-'}</td></tr>`),
+    gr.map(g=>`<tr><td>${g.code?`<span class="cd">${e(g.code)}</span> `:''}${e(g.name)}</td><td class="n">${g.n} (${g.d})</td><td class="n">${g.inK?tn(g.inK):'-'}</td><td class="n">${g.inK?tn(g.byK):'-'}</td><td class="n">${g.inK?tn(g.outK):'-'}</td><td class="n">${g.net>0?fmt((g.inK/1000)/(g.net/60)):'-'}</td></tr>`),
     `<tr><td>รวม</td><td class="n">${O.length} (${cnt.done})</td><td class="n">${tn(inKg)}</td><td class="n">${tn(byW)}</td><td class="n">${tn(outKg)}</td><td class="n">${rate!=null?fmt(rate):'-'}</td></tr>`)}</div>`;
   const bpT=`<div class="dd-sec"><h2>ผลพลอยได้</h2>${tb([['รายการ (ตามรหัสข้าว)'],['น้ำหนัก (กก.)',1],['% ของ input',1]],
-    bpRows.length?bpRows.map(r=>`<tr><td>${e(r.c.name)} <span class="cd">${e(r.c.code)}</span></td><td class="n">${r.all?fmt(r.all):'-'}</td><td class="n">${inKg&&r.w?fmtP(r.w/inKg*100)+'%':'-'}</td></tr>`):['<tr><td colspan="3" class="mu">ยังไม่มีรหัสผลพลอยได้ในรหัสข้าว</td></tr>'],
+    bpRows.length?bpRows.map(r=>`<tr><td><span class="cd">${e(r.c.code)}</span> ${e(r.c.name)}</td><td class="n">${r.all?fmt(r.all):'-'}</td><td class="n">${inKg&&r.w?fmtP(r.w/inKg*100)+'%':'-'}</td></tr>`):['<tr><td colspan="3" class="mu">ยังไม่มีรหัสผลพลอยได้ในรหัสข้าว</td></tr>'],
     `<tr><td>รวม</td><td class="n">${fmt(bpAll)}</td><td class="n">${inKg?fmtP(bpW/inKg*100)+'%':'-'}</td></tr>`)}</div>`;
   const lossT=`<div class="dd-sec"><h2>เวลาสูญเสียตามเหตุผล</h2>${rr.length?tb([['เหตุผล'],['ครั้ง',1],['เวลา (ชม.)',1],['สัดส่วน',1]],
     rr.map(([k,v])=>`<tr><td>${e(k)}</td><td class="n">${v.n}</td><td class="n">${fmt(Math.round(v.min/60*100)/100)}</td><td class="n">${lossAll?fmtP(v.min/lossAll*100)+'%':'-'}</td></tr>`),
     `<tr><td>รวม</td><td class="n">${pauseN}</td><td class="n">${fmt(lossAll/60)}</td><td class="n"></td></tr>`):'<div class="mu">ไม่มีการหยุดผลิตในช่วงนี้</div>'}</div>`;
   const tkT=(ttl,L0,T)=>{const L=L0.filter(k=>T[k].n);return `<div class="dd-sec"><h2>${ttl}</h2>${L.length?tb([['ถัง'],['ครั้ง',1],['ตัน',1]],L.map(k=>`<tr><td>${e(k)}</td><td class="n">${T[k].n||'-'}</td><td class="n">${T[k].kg?tn(T[k].kg):'-'}</td></tr>`)):'<div class="mu">ไม่มีการใช้ถังในช่วงนี้</div>'}</div>`};
   const list=`<div class="dd-sec dd-list"><h2>รายการผลิตในช่วงนี้ <span class="cnt">${O.length} รายการ</span></h2>${tb([['#'],['เลขที่ / ชนิดข้าว'],['สถานะ'],['เริ่ม'],['เสร็จ'],['เวลาผลิตจริง',1],['input (ตัน)',1],['ข้าวที่ได้ (ตัน)',1],['ตัน/ชม.',1]],
-    M.map(({o,m},i)=>`<tr><td class="mu">${i+1}</td><td><b>${e(o.no)}</b><br><span class="mu">${e(o.typeName)}${codeOf(o)?' · '+e(codeOf(o)):''}</span></td><td><span class="st s-${st(o)}">${LABEL[st(o)]}</span></td><td class="nw">${dts(o.startAt)}</td><td class="nw">${m.done?dts(o.endAt):'-'}</td><td class="n">${m.done?hm(m.net):'-'}</td><td class="n">${m.hasIn?tn(m.inKg):'-'}</td><td class="n">${m.outKg!=null?tn(m.outKg):'-'}</td><td class="n">${m.rate!=null?fmt(m.rate):'-'}</td></tr>`))}</div>`;
+    M.map(({o,m},i)=>`<tr><td class="mu">${i+1}</td><td><b>${e(o.no)}</b><br><span class="mu">${codeOf(o)?e(codeOf(o))+' · ':''}${e(o.typeName)}</span></td><td><span class="st s-${st(o)}">${LABEL[st(o)]}</span></td><td class="nw">${dts(o.startAt)}</td><td class="nw">${m.done?dts(o.endAt):'-'}</td><td class="n">${m.done?hm(m.net):'-'}</td><td class="n">${m.hasIn?tn(m.inKg):'-'}</td><td class="n">${m.outKg!=null?tn(m.outKg):'-'}</td><td class="n">${m.rate!=null?fmt(m.rate):'-'}</td></tr>`))}</div>`;
   const ttl='รายงานสรุปการผลิต · '+lab;
   const q=v=>String(v).replace(/[\\"]/g,'').replace(/[\r\n]+/g,' ');
   return `<style>@page dd{size:A4;margin:12mm 12mm 17mm;@bottom-left{content:"${q(ttl)}";font:8pt 'Noto Sans Thai',sans-serif;color:#6b7280}@bottom-right{content:"หน้า " counter(page) " / " counter(pages);font:8pt 'Noto Sans Thai',sans-serif;color:#6b7280}}</style>
@@ -2886,7 +2889,7 @@ function renderSumPage(){
   document.querySelectorAll('#sumtabs [data-sub]').forEach(x=>{const w=x.dataset.sub==='wait',on=x.dataset.sub===sub;x.textContent=(w?'รอสรุป':'สรุปแล้ว')+' ('+(w?P.length:F.length)+')';x.classList.toggle('primary',on);x.setAttribute('aria-pressed',on)});
   document.querySelectorAll('#sseg .tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.k===SF.kind));
   $('#sumper').hidden=sub!=='done';$('#s-label').textContent=labelOf(SF.kind,pa,pb);
-  {const sel=$('#sum-type'),opts='<option value="">ทุกชนิดข้าว</option>'+[...S.types].sort((x,y)=>x.name.localeCompare(y.name,'th')).map(t=>`<option value="${t.id}">${esc(t.name)}${t.code?' ('+esc(t.code)+')':''}</option>`).join('');if(sel.dataset.h!==opts){sel.innerHTML=opts;sel.dataset.h=opts}sel.value=SF.type;if($('#sum-q').value!==SF.q)$('#sum-q').value=SF.q}
+  {const sel=$('#sum-type'),opts='<option value="">ทุกชนิดข้าว</option>'+[...S.types].sort((x,y)=>x.name.localeCompare(y.name,'th')).map(t=>tOpt(t)).join('');if(sel.dataset.h!==opts){sel.innerHTML=opts;sel.dataset.h=opts}sel.value=SF.type;if($('#sum-q').value!==SF.q)$('#sum-q').value=SF.q}
   {const L=sub==='done'?F:P,kg=L.reduce((a,o)=>a+(mx(o).inKg||0),0);$('#sum-count').textContent=`${L.length} งาน${kg>0?' · input รวม '+fmt(kg)+' กก.':''}`}
   const emp=(t,d)=>`<div class="empty" style="grid-column:1/-1"><div><b>${t}</b><br>${d}</div></div>`;
   $('#sumlist').innerHTML=sub==='wait'
@@ -2900,7 +2903,7 @@ async function resendLine(id,final){
 }
 /* ตู้/ถังผลพลอยได้ตามใบสั่งผลิต (แผน) */
 const bpTankOf=(o,n)=>{const p=o&&S.plans.find(x=>x.id===o.planId||x.orderId===o.id);return(p&&p.bpTanks&&p.bpTanks[n])||''};
-function sRow(b,o){b=b||{};const tk=b.tank||bpTankOf(o,b.name);return `<div class="line sr"><input list="dl-sbp" data-sn placeholder="ชนิดข้าวผลพลอยได้" aria-label="ชนิดข้าวผลพลอยได้" value="${esc(b.name||'')}"><input data-sc placeholder="รหัส" aria-label="รหัสผลพลอยได้" value="${esc(b.code||'')}"><input type="number" min="0" step="any" inputmode="decimal" data-sk placeholder="กก." aria-label="น้ำหนัก (กก.)" value="${b.kg?b.kg:''}"><button class="x" type="button" data-act="rm-line" aria-label="ลบแถว">×</button><select data-st aria-label="ตู้/ถังผลพลอยได้">${tkOpts(tk,'out','ตู้/ถังที่เก็บ (ไม่ระบุ)')}</select></div>`}
+function sRow(b,o){b=b||{};const tk=b.tank||bpTankOf(o,b.name);return `<div class="line sr"><input data-sc placeholder="รหัส" aria-label="รหัสผลพลอยได้" value="${esc(b.code||'')}"><input list="dl-sbp" data-sn placeholder="ชนิดข้าวผลพลอยได้" aria-label="ชนิดข้าวผลพลอยได้" value="${esc(b.name||'')}"><input type="number" min="0" step="any" inputmode="decimal" data-sk placeholder="กก." aria-label="น้ำหนัก (กก.)" value="${b.kg?b.kg:''}"><button class="x" type="button" data-act="rm-line" aria-label="ลบแถว">×</button><select data-st aria-label="ตู้/ถังผลพลอยได้">${tkOpts(tk,'out','ตู้/ถังที่เก็บ (ไม่ระบุ)')}</select></div>`}
 let lossO=null;
 function lossRow(p){p=p||{};const c=p.cat||(p.from?pauseCat(p):'');
   let segSel='';
@@ -2920,7 +2923,7 @@ function summaryForm(id){
   ${weightFields(o)}
   <div class="field"><span class="lbl">ถัง input</span>${tkChecks('intank','in',inTanksOf(o))}</div>
   <div class="field"><span class="lbl">ถังเก็บข้าวที่ผลิตได้</span>${tkChecks('out','out',o.outTanks||[])}</div>
-  <div class="field"><span class="lbl">ผลพลอยได้ ชนิดข้าว / รหัส / น้ำหนัก (กก.)</span><datalist id="dl-sbp">${defs.map(d=>`<option value="${esc(d.name)}">${esc(d.code)}</option>`).join('')}</datalist>
+  <div class="field"><span class="lbl">ผลพลอยได้ รหัส / ชนิดข้าว / น้ำหนัก (กก.)</span><datalist id="dl-sbp">${defs.map(d=>`<option value="${esc(d.name)}">${esc(d.code)}</option>`).join('')}</datalist>
     <div class="lines" id="s-bp">${(cur.length?cur:(defs.filter(d=>bpTankOf(o,d.name)).map(d=>({name:d.name,code:d.code}))||[null])).concat([]).map(b=>sRow(b,o)).join('')||sRow(null,o)}</div>
     <div class="actions"><button class="btn sm" type="button" data-act="add-sbp">+ เพิ่มผลพลอยได้</button></div><div class="hint" id="s-sum"></div></div>
   ${hasOff(o)?'<div class="notice" id="s-alloc" style="white-space:pre-line"></div>':''}
@@ -2932,7 +2935,7 @@ function summaryForm(id){
     const rd=()=>[...document.querySelectorAll('#s-bp .sr')].map(r=>({name:r.querySelector('[data-sn]').value.trim(),code:r.querySelector('[data-sc]').value.trim(),kg:Math.round(parseFloat(r.querySelector('[data-sk]').value)||0),tank:r.querySelector('[data-st]').value})).filter(x=>x.name&&x.kg>0);
     const sum=()=>{wSum();if(!$('#s-sum'))return;const w=readWeights().reduce((a,x)=>a+x.kg,0),by=rd(),k=by.reduce((a,x)=>a+x.kg,0);$('#s-sum').style.whiteSpace='pre-line';$('#s-sum').textContent=by.length?by.map(x=>`${x.name}${x.code?' ('+x.code+')':''}  ${fmt(x.kg)} กก.${w?' = '+pctOf(x.kg,w):''}`).join('\n')+`\nผลพลอยได้รวม ${fmt(k)} กก.${w?' · ข้าวที่ผลิตได้ '+fmt(w-k)+' กก. = '+pctOf(w-k,w):''}`:''};
     $('#sheet').addEventListener('input',sum);
-    $('#sheet').addEventListener('change',e=>{const n=e.target.closest('[data-sn]');if(!n)return;const c=n.closest('.sr').querySelector('[data-sc]');const d=defs.find(x=>x.name===n.value.trim())||catByName(n.value);if(d&&!c.value)c.value=d.code;const sl=n.closest('.sr').querySelector('[data-st]');if(sl&&!sl.value){const tk=bpTankOf(o,n.value.trim());if(tk)sl.value=tk}sum()});
+    $('#sheet').addEventListener('change',e=>{const cc=e.target.closest('[data-sc]');if(cc){const row=cc.closest('.sr'),nn=row&&row.querySelector('[data-sn]');if(nn&&!nn.value.trim()&&cc.value.trim()){const x=defs.find(d=>nrm(d.code)===nrm(cc.value))||catByCode(cc.value);if(x){nn.value=x.name;nn.dispatchEvent(new Event('change',{bubbles:true}))}}return}const n=e.target.closest('[data-sn]');if(!n)return;const c=n.closest('.sr').querySelector('[data-sc]');const d=defs.find(x=>x.name===n.value.trim())||catByName(n.value);if(d&&!c.value)c.value=d.code;const sl=n.closest('.sr').querySelector('[data-st]');if(sl&&!sl.value){const tk=bpTankOf(o,n.value.trim());if(tk)sl.value=tk}sum()});
     const alloc=()=>{
       const el=$('#s-alloc');if(!el)return;
       const W=readWeights(),tw=W.reduce((a,x)=>a+x.kg,0),by=rd(),tb=by.reduce((a,x)=>a+x.kg,0),sh=segShares(o),nets=segNets(o),T=nets.reduce((a,b)=>a+b,0);
@@ -3019,13 +3022,13 @@ function typeForm(id){
   const t=id?S.types.find(x=>x.id===id):null;
   openModal(`<h2>${t?'แก้ไขชนิดข้าว':'เพิ่มชนิดข้าว'}</h2>
   <div class="grid2">
-    <div class="field"><label for="t-name">ชื่อชนิดข้าว</label><input id="t-name" value="${esc(t?t.name:'')}" placeholder="เช่น หงษทิพย์"></div>
     <div class="field"><label for="t-code">รหัสสูตร</label><input id="t-code" value="${esc(t?t.code:'')}" placeholder="เช่น W6MIX023-NB"></div>
+    <div class="field"><label for="t-name">ชื่อชนิดข้าว</label><input id="t-name" value="${esc(t?t.name:'')}" placeholder="เช่น หงษทิพย์"></div>
   </div>
-  <div class="field"><span class="lbl">สูตรผสม ชื่อ / รหัส / % (รวมกัน 100.00%)</span><div class="lines" id="t-lines">${(t&&t.formula.length?t.formula:[null,null]).map(fRow).join('')}</div>
+  <div class="field"><span class="lbl">สูตรผสม รหัส / ชื่อ / % (รวมกัน 100.00%)</span><div class="lines" id="t-lines">${(t&&t.formula.length?t.formula:[null,null]).map(fRow).join('')}</div>
     <div class="actions"><button class="btn sm" type="button" data-act="add-ing">+ เพิ่มส่วนผสม</button><button class="btn sm" type="button" data-act="fill">เติมส่วนที่เหลือ</button></div></div>
   <div class="meter"><div class="bar" id="t-bar"></div><div class="txt"><span id="t-msg"></span><b id="t-sum"></b></div></div>
-  <div class="field"><span class="lbl">สูตรผลพลอยได้ ชื่อ / รหัส (ใช้เป็นรายการผลพลอยได้ของชนิดข้าวนี้)</span><div class="lines" id="t-bp">${((t&&t.bp&&t.bp.length)?t.bp:BP.map(n=>({name:n,code:''}))).map(bRow).join('')}</div>
+  <div class="field"><span class="lbl">สูตรผลพลอยได้ รหัส / ชื่อ (ใช้เป็นรายการผลพลอยได้ของชนิดข้าวนี้)</span><div class="lines" id="t-bp">${((t&&t.bp&&t.bp.length)?t.bp:BP.map(n=>({name:n,code:''}))).map(bRow).join('')}</div>
     <div class="actions"><button class="btn sm" type="button" data-act="add-bp">+ เพิ่มผลพลอยได้</button></div></div>
   <div class="field"><label for="t-note">หมายเหตุ</label><textarea id="t-note">${esc(t?t.note:'')}</textarea></div>
   <div class="foot"><button class="btn" data-act="close">ยกเลิก</button><button class="btn primary" id="t-save">บันทึก</button></div>`,()=>{
@@ -3047,7 +3050,7 @@ function typeForm(id){
     };
   });
 }
-function readFormula(){return[...document.querySelectorAll('#t-lines .line')].map(r=>{const i=r.querySelectorAll('input');return{name:i[0].value.trim(),code:i[1].value.trim(),pct:Math.round((parseFloat(i[2].value)||0)*100)/100,raw:i[2].value}}).filter(r=>r.name||r.code||r.raw!=='').map(({name,code,pct})=>({name,code,pct}))}
+function readFormula(){return[...document.querySelectorAll('#t-lines .line')].map(r=>{const i=r.querySelectorAll('input');return{name:i[1].value.trim(),code:i[0].value.trim(),pct:Math.round((parseFloat(i[2].value)||0)*100)/100,raw:i[2].value}}).filter(r=>r.name||r.code||r.raw!=='').map(({name,code,pct})=>({name,code,pct}))}
 function meter(){
   const rows=readFormula(),sum=Math.round(rows.reduce((a,r)=>a+r.pct,0)*100)/100,diff=Math.round((100-sum)*100)/100;
   $('#t-bar').innerHTML=rows.filter(r=>r.pct>0).map((x,i)=>`<span style="flex:${x.pct};background:var(--c${i%6})"></span>`).join('');
@@ -3093,7 +3096,7 @@ function syncDashHead(a,b){
   $('#d-label').textContent=labelOf(D.kind,a,b);
   if($('#d-date').value!==ymd(D.ref))$('#d-date').value=ymd(D.ref);
   if(D.type&&!S.types.some(t=>t.id===D.type))D.type='';
-  const sel=$('#d-type'),opts='<option value="">ทุกชนิดข้าว</option>'+[...S.types].sort((x,y)=>x.name.localeCompare(y.name,'th')).map(t=>`<option value="${t.id}">${esc(t.name)}${t.code?' ('+esc(t.code)+')':''}</option>`).join('');
+  const sel=$('#d-type'),opts='<option value="">ทุกชนิดข้าว</option>'+[...S.types].sort((x,y)=>x.name.localeCompare(y.name,'th')).map(t=>tOpt(t)).join('');
   if(sel.dataset.h!==opts){sel.innerHTML=opts;sel.dataset.h=opts}
   sel.value=D.type;$('#d-status').value=D.status;
 }
@@ -3157,7 +3160,7 @@ function renderDash(){
     g.n++;if(x.m.done)g.d++;if(x.m.done&&x.m.hasIn){g.inK+=x.m.inKg;g.byK+=x.m.byKg;g.outK+=x.m.outKg;g.net+=x.m.net}});
   const gr=Object.values(G).sort((p,q)=>q.inK-p.inK||q.n-p.n);
   const typeTbl=`<div class="dsec"><h2>แยกตามชนิดข้าว</h2><div class="card tw"><table class="tbl"><thead><tr><th>ชนิดข้าว</th><th>รายการ (เสร็จ)</th><th>input (ตัน)</th><th>ผลพลอยได้ (ตัน)</th><th>ข้าวที่ได้ (ตัน)</th><th>ตัน/ชม.</th></tr></thead><tbody>
-    ${gr.map(g=>`<tr><td>${esc(g.name)} ${g.code?`<span class="code">${esc(g.code)}</span>`:''}</td><td>${g.n} (${g.d})</td><td>${g.inK?tn(g.inK):'-'}</td><td>${g.inK?tn(g.byK):'-'}</td><td>${g.inK?tn(g.outK):'-'}</td><td>${g.net>0?fmt((g.inK/1000)/(g.net/60)):'-'}</td></tr>`).join('')}
+    ${gr.map(g=>`<tr><td>${g.code?`<span class="code">${esc(g.code)}</span> `:''}${esc(g.name)}</td><td>${g.n} (${g.d})</td><td>${g.inK?tn(g.inK):'-'}</td><td>${g.inK?tn(g.byK):'-'}</td><td>${g.inK?tn(g.outK):'-'}</td><td>${g.net>0?fmt((g.inK/1000)/(g.net/60)):'-'}</td></tr>`).join('')}
     </tbody><tfoot><tr><td>รวม</td><td>${O.length} (${cnt.done})</td><td>${tn(inKg)}</td><td>${tn(sum(W,x=>x.m.byKg))}</td><td>${tn(outKg)}</td><td>${rate!=null?fmt(rate):'-'}</td></tr></tfoot></table></div></div>`;
   // byproducts: แสดงเฉพาะผลพลอยได้ที่มีอยู่ในรหัสข้าว (ฐานข้อมูลรหัส ประเภท "ผลพลอยได้")
   const bpOf=(o,b)=>{const code=b.code||bpCodeOf(o,b.name);const c=(code&&catByCode(code))||catByName(b.name);return c&&(!c.kind||c.kind==='ผลพลอยได้')?c:null};
@@ -3168,7 +3171,7 @@ function renderDash(){
   const bpRows=[...bpk.values()].sort((p,q)=>q.all-p.all||String(p.c.code).localeCompare(String(q.c.code),'en'));
   const bpAll=sum(bpRows,r=>r.all),bpW=sum(bpRows,r=>r.w);
   const bpTbl=`<div class="dsec"><h2>ผลพลอยได้</h2><div class="card tw"><table class="tbl"><thead><tr><th>รายการ (ตามรหัสข้าว)</th><th>น้ำหนัก (กก.)</th><th>% ของ input</th></tr></thead><tbody>
-    ${bpRows.length?bpRows.map(r=>`<tr><td>${esc(r.c.name)} <span class="code">${esc(r.c.code)}</span></td><td>${r.all?fmt(r.all):'-'}</td><td>${inKg&&r.w?fmtP(r.w/inKg*100)+'%':'-'}</td></tr>`).join(''):'<tr><td colspan="3" class="hint">ยังไม่มีรหัสผลพลอยได้ในรหัสข้าว</td></tr>'}
+    ${bpRows.length?bpRows.map(r=>`<tr><td><span class="code">${esc(r.c.code)}</span> ${esc(r.c.name)}</td><td>${r.all?fmt(r.all):'-'}</td><td>${inKg&&r.w?fmtP(r.w/inKg*100)+'%':'-'}</td></tr>`).join(''):'<tr><td colspan="3" class="hint">ยังไม่มีรหัสผลพลอยได้ในรหัสข้าว</td></tr>'}
     </tbody><tfoot><tr><td>รวม</td><td>${fmt(bpAll)}</td><td>${inKg?fmtP(bpW/inKg*100)+'%':'-'}</td></tr></tfoot></table></div>
     <div class="hint">แสดงทุกรหัสผลพลอยได้ในรหัสข้าว (แท็บรหัสข้าว ประเภท “ผลพลอยได้”) รหัสที่ไม่มีน้ำหนักในช่วงนี้แสดงเป็น “-” · % ของ input คิดเฉพาะรายการที่มีน้ำหนัก input${bpOut>0?` · ไม่แสดง ${fmt(bpOut)} กก. ที่ไม่อยู่ในรหัสข้าว (ยังนับรวมในช่องผลพลอยได้ด้านบน)`:''}</div></div>`;
   // loss reasons
@@ -3334,14 +3337,14 @@ function planRow(p,qi,qn,orig){
   return `<div class="orow prow${dl?' deld':erows.length?' chgd':''}" role="button" tabindex="0" data-act="plan-open" data-id="${p.id}">
     <span class="seq ${qi===1?'next':''}" ${open?`title="ลำดับการผลิต"`:''}>${open?qi:'–'}</span>
     <span class="pill ${s0}">${LABEL[s0]}</span>
-    <span class="om"><b>${esc(p.typeName)} ${code?`<span class="code">${esc(code)}</span>`:''}</b><span class="no">${esc(p.no)}</span></span>
+    <span class="om"><b>${code?`<span class="code">${esc(code)}</span> `:''}${esc(p.typeName)}</b><span class="no">${esc(p.no)}</span></span>
     <span class="ot">${fmt(p.qty)} กก. · ⏱ ≈ ${hrDec(planHr(p.qty))} ชม. · ผลิต ${p.plannedDate?dd(p.plannedDate):'ไม่ระบุวัน'}${ro&&orig&&orig!==qi?` · <span class="chg">เดิมลำดับ ${orig}</span>`:''}</span>
     ${dl?`<span class="pnote">🗑 จะถูกลบเมื่อกด “อัปเดตแผน”</span>`:''}${erows.length?`<span class="pnote">✏️ แก้ไขแล้ว (ยังไม่ส่ง): ${esc(erows.join(' · '))}</span>`:''}${p.planNote?`<span class="pnote">📝 ${esc(p.planNote)}</span>`:''}${isAdmin()&&planStale(p)?`<span class="pnote">🔄 สูตรข้าวมีการแก้ไข · ยังไม่อัปเดตในแผน</span>`:''}
     <span class="pa">${ro?`<button class="btn sm" data-act="pe-edit" data-id="${p.id}" aria-label="แก้ไขแผน" title="แก้ไข" ${dl?'disabled':''}>✎</button>${dl?`<button class="btn sm" data-act="pe-undel" data-id="${p.id}" aria-label="ยกเลิกการลบ" title="ยกเลิกการลบ">↩</button>`:`<button class="btn sm danger" data-act="pe-del" data-id="${p.id}" aria-label="ลบแผน" title="ลบ">🗑</button>`}<button class="btn sm" data-act="plan-top" data-id="${p.id}" aria-label="ย้ายไปลำดับแรก" ${qi===1?'disabled':''}>⤒</button><button class="btn sm" data-act="plan-up" data-id="${p.id}" aria-label="เลื่อนขึ้น" ${qi===1?'disabled':''}>▲</button><button class="btn sm" data-act="plan-down" data-id="${p.id}" aria-label="เลื่อนลง" ${qi===qn?'disabled':''}>▼</button>`:'<span class="chev" aria-hidden="true">›</span>'}</span></div>`;
 }
 function renderPlans(){
   $('#pnewbtn').hidden=!isAdmin();
-  const sel=$('#ptype'),opts='<option value="">ทุกชนิดข้าว</option>'+[...S.types].sort((a,b)=>a.name.localeCompare(b.name,'th')).map(t=>`<option value="${t.id}">${esc(t.name)}${t.code?' ('+esc(t.code)+')':''}</option>`).join('');
+  const sel=$('#ptype'),opts='<option value="">ทุกชนิดข้าว</option>'+[...S.types].sort((a,b)=>a.name.localeCompare(b.name,'th')).map(t=>tOpt(t)).join('');
   if(sel.dataset.h!==opts){sel.innerHTML=opts;sel.dataset.h=opts}
   if(S.ptype&&!S.types.some(t=>t.id===S.ptype))S.ptype='';
   sel.value=S.ptype;
@@ -3370,7 +3373,7 @@ function planDetail(id){
   if(o)acts.push(`<button class="btn" data-act="open" data-id="${o.id}">ดูรายการผลิต</button>`);
   if(isAdmin())acts.push(`<button class="btn" data-act="edit-plan" data-id="${p.id}">แก้ไข</button>`,`<button class="btn danger" data-act="del-plan" data-id="${p.id}">ลบ</button>`);
   openModal(`<div class="row"><div><div class="no">${esc(p.no)} <span class="pill ${s0}">${LABEL[s0]}</span></div>
-    <div class="name">${esc(p.typeName)} ${code?`<span class="code">${esc(code)}</span>`:''}</div></div></div>
+    <div class="name">${code?`<span class="code">${esc(code)}</span> `:''}${esc(p.typeName)}</div></div></div>
   <div class="meta">${qi?`<span>ลำดับการผลิต <b>${qi}</b></span>`:''}<span>จำนวน <b>${fmt(p.qty)} กก.</b></span><span>เวลาผลิตโดยประมาณ <b>${hrTxt(planHr(p.qty))}</b> <span class="hint">(${hrDec(planHr(p.qty))} ชม. ที่ ${CAP_TPH} ตัน/ชม.)</span></span><span>วันที่ผลิต <b>${p.plannedDate?dd(p.plannedDate):'ไม่ระบุ'}</b></span></div>
   ${p.docNo?`<div class="hint">เลขที่: <b>${esc(p.docNo)}</b></div>`:''}
   ${p.planNote?`<div class="notice" style="background:#fff6dd;color:#7a5200;white-space:pre-line">📝 หมายเหตุแผน: ${esc(p.planNote)}</div>`:''}
@@ -3390,7 +3393,7 @@ function planForm(id){
     <div class="field"><label for="p-no">เลขที่ใบสั่ง</label><input id="p-no" value="${esc(p?p.no:orderNo())}" ${locked?'readonly':''}></div>
     <div class="field"><label for="p-date">วันที่ผลิต (แผน)</label><input id="p-date" type="date" value="${esc(p?p.plannedDate:'')}"></div>
   </div>
-  <div class="field"><label for="p-type">ชนิดข้าว</label><select id="p-type" ${locked?'disabled':''}>${S.types.map(t=>`<option value="${t.id}" ${p&&p.typeId===t.id?'selected':''}>${esc(t.name)}${t.code?' ('+esc(t.code)+')':''}</option>`).join('')}</select></div>
+  <div class="field"><label for="p-type">ชนิดข้าว</label><select id="p-type" ${locked?'disabled':''}>${S.types.map(t=>tOpt(t,p&&p.typeId===t.id)).join('')}</select></div>
   <div class="grid2">
     <div class="field"><label for="p-qty">จำนวนที่สั่งผลิต (กก.)</label><input id="p-qty" type="number" min="1" step="any" inputmode="decimal" value="${p?p.qty:''}" ${locked?'readonly':''} placeholder="เช่น 20000"><div class="hint" id="p-hrs"></div></div>
     ${locked?'':`<div class="field"><label for="p-seq">ลำดับการผลิต (1–${maxPos})</label><input id="p-seq" type="number" min="1" max="${maxPos}" step="1" inputmode="numeric" value="${curPos||maxPos}"></div>`}
@@ -3447,7 +3450,7 @@ function startPlan(id){const p=S.plans.find(x=>x.id===id);if(!p||planState(p)!==
 function planPicker(){
   const open=planQueue();
   openModal(`<div class="row"><h2>เลือกแผนที่จะเริ่มผลิต</h2></div>
-  ${open.length?`<div class="list">${open.map((p,i)=>`<button class="orow" style="grid-template-columns:auto 1fr auto" data-act="start-plan" data-id="${p.id}"><span class="seq ${i===0?'next':''}">${i+1}</span><span class="om"><b>${esc(p.typeName)} ${p.code?`<span class="code">${esc(p.code)}</span>`:''}</b><span class="no">${esc(p.no)} · ${fmt(p.qty)} กก. · ${p.plannedDate?dd(p.plannedDate):'ไม่ระบุวัน'}</span></span><span class="chev" aria-hidden="true">›</span></button>`).join('')}</div>`:'<div class="empty">ยังไม่มีแผนที่รอเริ่มผลิต<br>ให้ธุรการออกใบสั่งผลิตที่หน้าแผนการผลิตก่อน</div>'}`);
+  ${open.length?`<div class="list">${open.map((p,i)=>`<button class="orow" style="grid-template-columns:auto 1fr auto" data-act="start-plan" data-id="${p.id}"><span class="seq ${i===0?'next':''}">${i+1}</span><span class="om"><b>${p.code?`<span class="code">${esc(p.code)}</span> `:''}${esc(p.typeName)}</b><span class="no">${esc(p.no)} · ${fmt(p.qty)} กก. · ${p.plannedDate?dd(p.plannedDate):'ไม่ระบุวัน'}</span></span><span class="chev" aria-hidden="true">›</span></button>`).join('')}</div>`:'<div class="empty">ยังไม่มีแผนที่รอเริ่มผลิต<br>ให้ธุรการออกใบสั่งผลิตที่หน้าแผนการผลิตก่อน</div>'}`);
 }
 
 /* ---------- confirm delete ---------- */
