@@ -1355,7 +1355,7 @@ const VIEW_OK=['tab','open','plan-open','close','logout','ui-mode','more','insta
 (function(){const st=document.createElement('style');st.id='viewcss';st.textContent='html.view [data-act]'+VIEW_OK.map(a=>':not([data-act="'+a+'"])').join('')+'{display:none!important}';document.head.appendChild(st)})();
 const admNameKey=()=>LS+'-admin-fullname';
 const myFullName=()=>{if(isAdmin()){if(S.adminName)return S.adminName;try{return localStorage.getItem(admNameKey())||''}catch(e){return ''}}const u=S.users.find(x=>x.id===S.uid);return u&&u.name?String(u.name).trim():''};
-const byName=()=>S.role==='admin'?'ธุรการ':S.role==='viewer'?'ผู้เยี่ยมชม':(S.role?(S.nick?S.nick+' (พนักงาน)':'พนักงาน'):'');
+const byName=()=>S.role==='admin'?'ธุรการ':S.role==='viewer'?'ผู้เยี่ยมชม':(S.role?(S.nick?S.nick+'':'พนักงาน'):'');
 const JUMBO_FULL_CODE={'W6MBP701-NB':703},JUMBO_FULL={'รำ':703},JUMBO_DEFAULT=1203,JUMBO_TARE=3; /* ล็อคน้ำหนักเต็มตามรหัส: W6MBP701-NB (รำขัดมัน-ข้าวหอมมะลิ) = 703 */ // น้ำหนักเต็ม 1 จัมโบ้ (กก.) แยกตามผลพลอยได้ และน้ำหนักหักต่อใบ เศษนับเป็น 1 ใบ
 const codeKey=c=>String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
 const jumboKg=(name,code)=>{const k=codeKey(code);for(const c in JUMBO_FULL_CODE)if(codeKey(c)===k&&k)return JUMBO_FULL_CODE[c];return JUMBO_FULL[name]||(/รำ/.test(name||'')?JUMBO_FULL['รำ']:0)||JUMBO_DEFAULT};
