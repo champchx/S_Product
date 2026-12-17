@@ -295,6 +295,7 @@ details summary{cursor:pointer;color:var(--accent);font-size:13px;font-weight:50
 @media (prefers-reduced-motion:reduce){.netbar::before{animation:none;width:100%;opacity:.6}.spin{animation-duration:2.4s}}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:max(20px,env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:9px 16px;border-radius:10px;z-index:30;font-size:14px;max-width:90vw}
 .who{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px}
+.role .rn{max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .role{padding:2px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-weight:600}
 .code{display:inline-block;padding:0 8px;border-radius:5px;background:var(--surface2);font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:.02em}
 .orow{display:grid;grid-template-columns:auto 1fr auto auto;gap:6px 14px;align-items:center;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 14px;cursor:pointer}
@@ -333,6 +334,8 @@ details summary{cursor:pointer;color:var(--accent);font-size:13px;font-weight:50
 .chart .bars{display:flex;gap:2px;align-items:flex-end;flex:1;width:100%;justify-content:center}
 .chart .bars i{display:block;width:40%;max-width:22px;border-radius:3px 3px 0 0;min-height:0}
 .chart .bars i .vl{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-style:normal;font-size:10.5px;color:var(--muted);white-space:nowrap;padding-bottom:1px}
+.chart .bars i .vl.vv{writing-mode:vertical-rl;transform:translateX(-50%) rotate(180deg);font-size:10px;padding-bottom:3px;color:var(--fg)}
+.chart .bars i .vl:not(.vv){color:var(--fg);font-weight:600}
 .chart .lb{font-size:11px;color:var(--muted);height:14px;white-space:nowrap}
 .legend{display:flex;gap:16px;font-size:13px;color:var(--muted);flex-wrap:wrap}
 .line.wr{grid-template-columns:130px minmax(0,1fr) 92px 104px 36px}
@@ -1354,8 +1357,8 @@ const isViewer=()=>S.role==='viewer';
 const VIEW_OK=['tab','open','plan-open','close','logout','ui-mode','more','install-app','sb-toggle','dkind','dprev','dnext','dtoday','dclear','dtv','pwk-prev','pwk-next','pwk-this','pwk-all','ev-open'];
 (function(){const st=document.createElement('style');st.id='viewcss';st.textContent='html.view [data-act]'+VIEW_OK.map(a=>':not([data-act="'+a+'"])').join('')+'{display:none!important}';document.head.appendChild(st)})();
 const admNameKey=()=>LS+'-admin-fullname';
-const myFullName=()=>{if(isAdmin()){if(S.adminName)return S.adminName;try{return localStorage.getItem(admNameKey())||''}catch(e){return ''}}const u=S.users.find(x=>x.id===S.uid);return u&&u.name?String(u.name).trim():''};
-const byName=()=>S.role==='admin'?'ธุรการ':S.role==='viewer'?'ผู้เยี่ยมชม':(S.role?(S.nick?S.nick+'':'พนักงาน'):'');
+const myFullName=()=>{if(isAdmin())return 'ธุรการ';const u=S.users.find(x=>x.id===S.uid);return u&&u.name?String(u.name).trim():''};
+const byName=()=>S.role==='admin'?'ธุรการ':S.role==='viewer'?'ผู้เยี่ยมชม':(S.role?(S.nick?S.nick+' (พนักงาน)':'พนักงาน'):'');
 const JUMBO_FULL_CODE={'W6MBP701-NB':703},JUMBO_FULL={'รำ':703},JUMBO_DEFAULT=1203,JUMBO_TARE=3; /* ล็อคน้ำหนักเต็มตามรหัส: W6MBP701-NB (รำขัดมัน-ข้าวหอมมะลิ) = 703 */ // น้ำหนักเต็ม 1 จัมโบ้ (กก.) แยกตามผลพลอยได้ และน้ำหนักหักต่อใบ เศษนับเป็น 1 ใบ
 const codeKey=c=>String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
 const jumboKg=(name,code)=>{const k=codeKey(code);for(const c in JUMBO_FULL_CODE)if(codeKey(c)===k&&k)return JUMBO_FULL_CODE[c];return JUMBO_FULL[name]||(/รำ/.test(name||'')?JUMBO_FULL['รำ']:0)||JUMBO_DEFAULT};
@@ -1904,7 +1907,6 @@ async function loginAdmin(){
 function adminForm(){
   openModal(`<h2>ตั้งค่าบัญชีธุรการ</h2>
   ${avatarPicker('admin','ธุรการ')}<input id="ad-nick" type="hidden" value="ธุรการ">
-  <div class="field"><label for="ad-name">ชื่อ-นามสกุล (ใช้เป็นผู้รายงานในใบรายงานการผลิต)</label><input id="ad-name" maxlength="60" value="${esc(myFullName())}" placeholder="เช่น สมหญิง ใจดี"><div class="hint">เก็บไว้ในระบบ ใช้ร่วมกันทุกเครื่องที่ธุรการเข้าสู่ระบบ</div></div>
   <div class="field"><span class="lbl">เปลี่ยนรหัสผ่าน (เว้นว่างถ้าไม่เปลี่ยน)</span>
     <input id="ad-old" type="password" autocomplete="off" placeholder="รหัสผ่านปัจจุบัน">
     <input id="ad-new" type="password" autocomplete="off" placeholder="รหัสผ่านใหม่ (อย่างน้อย 4 ตัวอักษร)">
@@ -1913,7 +1915,7 @@ function adminForm(){
   <div class="foot"><button class="btn" data-act="close">ยกเลิก</button><button class="btn primary" id="ad-save">บันทึก</button></div>`,()=>{
     bindAvatar('admin','#ad-nick');
     $('#ad-save').onclick=async()=>{
-      const name=$('#ad-name').value.trim(),old=$('#ad-old').value,nw=$('#ad-new').value,n2=$('#ad-new2').value;
+      const old=$('#ad-old').value,nw=$('#ad-new').value,n2=$('#ad-new2').value;
       let hash=S.adminHash;
       if(old||nw||n2){
         const want=S.adminHash||await sha('1234');
@@ -1923,8 +1925,7 @@ function adminForm(){
         hash=await sha(nw);
       }
       try{
-        await saveAdminDoc({hash,name,viewerOff:!$('#ad-view').checked});
-        try{localStorage.setItem(admNameKey(),name)}catch(e){}
+        await saveAdminDoc({hash,viewerOff:!$('#ad-view').checked});
         await applyAvatar('admin');
         {const r=getRemember();if(r&&r.role==='admin')setRemember({role:'admin',h:S.adminHash||'default'})}
         closeModal();toast('บันทึกบัญชีธุรการแล้ว');render();
@@ -1955,7 +1956,7 @@ function renderWho(){
   {const nm=isAdmin()?'ธุรการ':vw?'ผู้เยี่ยมชม':(S.nick?esc(S.nick):'พนักงาน'),av=meAv(30);
   const bell=vw?'':`<button class="btn sm bell" data-act="inbox" aria-label="การแจ้งเตือน"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0112 0c0 7 3 8 3 8H3s3-1 3-8M10.3 20a2 2 0 003.4 0"/>${ntOn()?'':'<path d="M3 3l18 18"/>'}</svg>${ntOn()&&ntUnread()?`<span class="bdg">${ntUnread()}</span>`:''}</button>`;
   const acct=isAdmin()?`<button class="btn sm" data-act="my-account" aria-label="ตั้งค่าบัญชีธุรการ">${I('user')}<span class="bl">ตั้งค่าบัญชีธุรการ</span></button>`:(S.uid?`<button class="btn sm" data-act="my-account" aria-label="บัญชีของฉัน">${I('user')}<span class="bl">บัญชีของฉัน</span></button>`:'');
-  const hd=`<div class="whohd">${meAv(46)}<div><b>${isAdmin()?esc(S.adminName||'ธุรการ'):vw?'ผู้เยี่ยมชม':esc(myFullName()||S.nick||'พนักงาน')}</b><small>${isAdmin()?'ธุรการ · ผู้ดูแลระบบ':vw?'โหมดดูอย่างเดียว':'พนักงาน'+(S.nick&&myFullName()?' · '+esc(S.nick):'')}</small></div></div>`;
+  const hd=`<div class="whohd">${meAv(46)}<div><b>${isAdmin()?'ธุรการ':vw?'ผู้เยี่ยมชม':esc(myFullName()||S.nick||'พนักงาน')}</b><small>${isAdmin()?'ธุรการ · ผู้ดูแลระบบ':vw?'โหมดดูอย่างเดียว':'พนักงาน'+(S.nick&&myFullName()?' · '+esc(S.nick):'')}</small></div></div>`;
   const sumb=isAdmin()?(()=>{const n=S.orders.filter(o=>o.status==='done'&&!o.summarized).length;return `<button class="btn sm sumb" data-act="tab" data-tab="sum" aria-label="งานที่ต้องสรุป" title="งานที่ต้องสรุป"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 9l2 2 3.5-4M8 16h8"/></svg>${n?`<span class="bdg g">${n}</span>`:''}</button>`})():'';
   $('#who').innerHTML=S.role?`${vw?`<span class="vbadge" title="โหมดดูอย่างเดียว">${I('eye')}<span>ดูอย่างเดียว</span></span>`:''}<span class="role" data-fx="who-toggle" role="button" tabindex="0" aria-haspopup="true"><span class="rav">${av}</span><span class="rn">${nm}</span><i class="chev" aria-hidden="true"></i></span>${bell}${sumb}<div class="whomenu">${hd}${acct}<button class="btn sm" data-fx="theme-cycle" aria-label="เปลี่ยนโหมดสี"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A8.5 8.5 0 1110.5 3a6.7 6.7 0 0010.5 10.5z"/></svg><span class="bl" id="theme-lbl">โหมดสี</span></button><button class="btn sm" data-act="ui-mode" aria-label="${ph?'สลับเป็นโหมดคอมพิวเตอร์':'สลับเป็นโหมดโทรศัพท์'}" title="${ph?'โหมดคอมพิวเตอร์':'โหมดโทรศัพท์'}">${I(ph?'monitor':'phone')}<span class="bm">${ph?'โหมดคอม':'โหมดมือถือ'}</span></button><button class="btn sm" data-act="logout" aria-label="${vw?'เข้าสู่ระบบ':'ออกจากระบบ'}">${I(vw?'user':'out')}<span class="bl">${vw?'เข้าสู่ระบบ':'ออกจากระบบ'}</span></button></div><button class="btn sm more" data-act="more" aria-label="เมนูเพิ่มเติม">${I('dots')}</button>`:'';}
   {const rl=$('#clock .rl');if(rl)rl.innerHTML=S.role?`${S.role==='staff'&&S.uid?avatarHtml(S.uid,S.nick,20)+' ':''}${isAdmin()?'ธุรการ':isViewer()?'ดูอย่างเดียว':(S.nick?esc(S.nick):'พนักงาน')}`:''}
@@ -2297,8 +2298,8 @@ function resultForm(id){
     <div>${bpList.map((d,i)=>bpRowHtml(d,i,cur)).join('')}</div>
     <div class="hint">สูตรจัมโบ้: (น้ำหนักเต็มต่อจัมโบ้ × จำนวนจัมโบ้) โดยเต็ม 1 จัมโบ้ = ${JUMBO_DEFAULT} กก. (รำทุกชนิด และรหัส W6MBP701-NB เต็ม 1 จัมโบ้ = ${JUMBO_FULL['รำ']} กก.) + เศษ − (${JUMBO_TARE} × จำนวนใบ โดยเศษนับเป็น 1 ใบ) = น้ำหนักสุทธิ นำไปหักจาก input เพื่อหาข้าวที่ผลิตได้</div></div>
   <div class="hint">น้ำหนัก input ถัง ข้อมูลใบรายงาน และสรุปผล ทำที่แท็บ “งานที่ต้องสรุป” หลังผลิตเสร็จ</div>
-  <div class="field"><label for="r-by">ผู้รายงาน (ชื่อ-นามสกุล) <b style="color:var(--danger,#c00)">*</b></label>
-    <input id="r-by" maxlength="60" value="${esc(isAdmin()?((o.reportBy&&o.reportBy!=='ธุรการ'?o.reportBy:'')||myFullName()):myFullName())}" ${isAdmin()?'placeholder="กรอกชื่อ-นามสกุลผู้รายงาน"':'readonly'}>
+  <div class="field"><label for="r-by">ผู้รายงาน${isAdmin()?'':' (ชื่อ-นามสกุล)'} <b style="color:var(--danger,#c00)">*</b></label>
+    <input id="r-by" maxlength="60" value="${esc(myFullName())}" readonly>
     ${isAdmin()?'':'<div class="hint">ใช้ชื่อ-นามสกุลจากบัญชีของคุณ (แก้ได้ที่ “บัญชีของฉัน”)</div>'}</div>
   <div class="field"><label for="r-note">หมายเหตุ</label><textarea id="r-note">${esc(o.resultNote||'')}</textarea></div>
   <div class="foot"><button class="btn" data-act="close">ยกเลิก</button><button class="btn primary" id="r-save">บันทึกผลการผลิต</button></div>`,()=>{
@@ -2320,8 +2321,7 @@ function resultForm(id){
       if(new Date(b)<new Date(a))return toast('เวลาเสร็จต้องไม่ก่อนเวลาเริ่ม');
       {const lg=mk>=0?segsOf({...o,startAt:a,status:'running'})[mk]:null;if(lg&&new Date(b)<new Date(lg.from))return toast('เวลาเสร็จต้องไม่ก่อนเวลาเริ่มช่วงสุดท้าย')}
       const by=$('#r-by').value.trim();
-      if(!by){if(isAdmin())return toast('กรอกชื่อ-นามสกุลผู้รายงาน');toast('บัญชีของคุณยังไม่มีชื่อ-นามสกุล กรุณากรอกก่อน');closeModal();accountForm(true);return}
-      if(isAdmin()){try{localStorage.setItem(admNameKey(),by)}catch(e){}if(by&&by!==S.adminName)saveAdminDoc({name:by}).catch(()=>{})}
+      if(!by){toast('บัญชีของคุณยังไม่มีชื่อ-นามสกุล กรุณากรอกก่อน');closeModal();accountForm(true);return}
       syncJumbo();
       const byproducts=readBps(cur);
       const pauses=(o.pauses||[]).map(p=>p.to?p:{...p,to:b});
@@ -2917,9 +2917,9 @@ function readLoss(){return [...document.querySelectorAll('#s-loss .lr')].map(r=>
 function summaryForm(id){
   const o=S.orders.find(x=>x.id===id);if(!o||!isAdmin())return;
   const defs=bpDefs(o),cur=(o.byproducts||[]).filter(b=>+b.kg>0);
-  const by0=(o.reportBy&&o.reportBy!=='ธุรการ'?o.reportBy:'')||myFullName();lossO=o;
+  const by0=isAdmin()?'ธุรการ':((o.reportBy&&o.reportBy!=='ธุรการ'?o.reportBy:'')||myFullName());lossO=o;
   openModal(`<div><h2>${o.summarized?'แก้ไขสรุปรายงาน':'สรุปรายงาน'}</h2><div class="hint">${esc(o.no)} · ${esc(o.typeName)} · เสร็จ ${esc(dt(o.endAt))}</div></div>
-  <div class="field"><label for="s-by">ผู้รายงาน (ชื่อ-นามสกุล) <b style="color:var(--danger)">*</b></label><input id="s-by" maxlength="60" value="${esc(by0)}" placeholder="ชื่อ-นามสกุลผู้รายงาน"></div>
+  <div class="field"><label for="s-by">ผู้รายงาน${isAdmin()?'':' (ชื่อ-นามสกุล)'} <b style="color:var(--danger)">*</b></label><input id="s-by" maxlength="60" value="${esc(by0)}" placeholder="ชื่อ-นามสกุลผู้รายงาน"${isAdmin()?' readonly':''}></div>
   ${weightFields(o)}
   <div class="field"><span class="lbl">ถัง input</span>${tkChecks('intank','in',inTanksOf(o))}</div>
   <div class="field"><span class="lbl">ถังเก็บข้าวที่ผลิตได้</span>${tkChecks('out','out',o.outTanks||[])}</div>
@@ -3139,11 +3139,11 @@ function renderDash(){
     const seg=`<div class="tabs" id="tvseg" style="align-self:flex-start"><button class="tab" data-act="dtv" data-v="kg" aria-selected="${tv==='kg'}">น้ำหนัก (ตัน)</button><button class="tab" data-act="dtv" data-v="pct" aria-selected="${tv==='pct'}">% ยีวส์ผลผลิต</button></div>`;
     const ttl=`แนวโน้ม${kind==='year'?'รายเดือน':'รายวัน'} ${tv==='pct'?'(% ของ input)':'(ตัน)'}`;
     if(tv==='kg'){
-      const mxv=Math.max(...bk.map(x=>Math.max(x.i,x.o)),1);
+      const mxv=Math.max(...bk.map(x=>Math.max(x.i,x.o)),1),dense=bk.length>12,yp=x=>x.i>0?x.o/x.i*100:null;
       chart=`<div class="dsec"><div class="row" style="align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px"><h2 style="margin:0">${ttl}</h2>${seg}</div>
     <div class="legend"><span><i class="sw" style="background:var(--c2)"></i>น้ำหนัก input</span><span><i class="sw" style="background:var(--c0)"></i>ข้าวที่ผลิตได้</span></div>
-    <div class="card"><div class="tw"><div class="chart" style="min-width:${kind==='month'?640:0}px" role="img" aria-label="กราฟน้ำหนัก input และข้าวที่ผลิตได้">${bk.map(x=>`<div class="col" title="${esc(x.lb||'')} input ${tn(x.i)} ตัน · ได้ ${tn(x.o)} ตัน"><div class="bars"><i style="height:${x.i/mxv*100}%;background:var(--c2)"></i><i style="height:${Math.max(0,x.o)/mxv*100}%;background:var(--c0)"></i></div><span class="lb">${x.lb}</span></div>`).join('')}</div></div>
-    ${W.length?'':'<div class="hint">ยังไม่มีรายการที่ธุรการใส่น้ำหนัก input ในช่วงนี้</div>'}</div></div>`;
+    <div class="card"><div class="tw"><div class="chart" style="min-width:${kind==='month'?640:0}px" role="img" aria-label="กราฟน้ำหนัก input และข้าวที่ผลิตได้">${bk.map(x=>`<div class="col" title="${esc(x.lb||'')} input ${tn(x.i)} ตัน · ได้ ${tn(x.o)} ตัน${yp(x)!=null?' · '+fmtP(yp(x))+'% ของ input':''}"><div class="bars" style="padding-top:${dense?34:18}px">${[[x.i,'var(--c2)',x.i>=x.o],[x.o,'var(--c0)',x.i<x.o]].map(([v,c,top])=>`<i style="height:${Math.max(0,v)/mxv*100}%;background:${c};position:relative">${top&&yp(x)!=null?`<em class="vl${dense?' vv':''}">${dense?yp(x).toFixed(1):fmtP(yp(x))}%</em>`:''}</i>`).join('')}</div><span class="lb">${x.lb}</span></div>`).join('')}</div></div>
+    ${W.length?'<div class="hint">ตัวเลขบนแท่ง = % ข้าวที่ผลิตได้ ÷ น้ำหนัก input ของ'+(kind==='year'?'เดือน':'วัน')+'นั้น</div>':'<div class="hint">ยังไม่มีรายการที่ธุรการใส่น้ำหนัก input ในช่วงนี้</div>'}</div></div>`;
     }else{
       const yo=x=>x.i>0?x.o/x.i*100:null,yb=x=>x.i>0?x.b/x.i*100:null;
       const mxp=Math.max(10,Math.ceil(Math.max(...bk.map(x=>Math.max(yo(x)||0,yb(x)||0)),1)/10)*10);
