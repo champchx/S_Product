@@ -2298,8 +2298,8 @@ function resultForm(id){
     <div>${bpList.map((d,i)=>bpRowHtml(d,i,cur)).join('')}</div>
     <div class="hint">สูตรจัมโบ้: (น้ำหนักเต็มต่อจัมโบ้ × จำนวนจัมโบ้) โดยเต็ม 1 จัมโบ้ = ${JUMBO_DEFAULT} กก. (รำทุกชนิด และรหัส W6MBP701-NB เต็ม 1 จัมโบ้ = ${JUMBO_FULL['รำ']} กก.) + เศษ − (${JUMBO_TARE} × จำนวนใบ โดยเศษนับเป็น 1 ใบ) = น้ำหนักสุทธิ นำไปหักจาก input เพื่อหาข้าวที่ผลิตได้</div></div>
   <div class="hint">น้ำหนัก input ถัง ข้อมูลใบรายงาน และสรุปผล ทำที่แท็บ “งานที่ต้องสรุป” หลังผลิตเสร็จ</div>
-  <div class="field"><label for="r-by">ผู้รายงาน${isAdmin()?'':' (ชื่อ-นามสกุล)'} <b style="color:var(--danger,#c00)">*</b></label>
-    <input id="r-by" maxlength="60" value="${esc(myFullName())}" readonly>
+  <div class="field"><label for="r-by">ผู้รายงาน (ชื่อ-นามสกุล) <b style="color:var(--danger,#c00)">*</b></label>
+    <input id="r-by" maxlength="60" value="${esc(isAdmin()?(o.reportBy||'ธุรการ'):myFullName())}" ${isAdmin()?'placeholder="ชื่อผู้รายงาน (ค่าเริ่มต้น: ธุรการ)"':'readonly'}>
     ${isAdmin()?'':'<div class="hint">ใช้ชื่อ-นามสกุลจากบัญชีของคุณ (แก้ได้ที่ “บัญชีของฉัน”)</div>'}</div>
   <div class="field"><label for="r-note">หมายเหตุ</label><textarea id="r-note">${esc(o.resultNote||'')}</textarea></div>
   <div class="foot"><button class="btn" data-act="close">ยกเลิก</button><button class="btn primary" id="r-save">บันทึกผลการผลิต</button></div>`,()=>{
@@ -2321,7 +2321,7 @@ function resultForm(id){
       if(new Date(b)<new Date(a))return toast('เวลาเสร็จต้องไม่ก่อนเวลาเริ่ม');
       {const lg=mk>=0?segsOf({...o,startAt:a,status:'running'})[mk]:null;if(lg&&new Date(b)<new Date(lg.from))return toast('เวลาเสร็จต้องไม่ก่อนเวลาเริ่มช่วงสุดท้าย')}
       const by=$('#r-by').value.trim();
-      if(!by){toast('บัญชีของคุณยังไม่มีชื่อ-นามสกุล กรุณากรอกก่อน');closeModal();accountForm(true);return}
+      if(!by){if(isAdmin())return toast('กรอกชื่อผู้รายงาน');toast('บัญชีของคุณยังไม่มีชื่อ-นามสกุล กรุณากรอกก่อน');closeModal();accountForm(true);return}
       syncJumbo();
       const byproducts=readBps(cur);
       const pauses=(o.pauses||[]).map(p=>p.to?p:{...p,to:b});
@@ -2917,9 +2917,9 @@ function readLoss(){return [...document.querySelectorAll('#s-loss .lr')].map(r=>
 function summaryForm(id){
   const o=S.orders.find(x=>x.id===id);if(!o||!isAdmin())return;
   const defs=bpDefs(o),cur=(o.byproducts||[]).filter(b=>+b.kg>0);
-  const by0=isAdmin()?'ธุรการ':((o.reportBy&&o.reportBy!=='ธุรการ'?o.reportBy:'')||myFullName());lossO=o;
+  const by0=o.reportBy||myFullName();lossO=o;
   openModal(`<div><h2>${o.summarized?'แก้ไขสรุปรายงาน':'สรุปรายงาน'}</h2><div class="hint">${esc(o.no)} · ${esc(o.typeName)} · เสร็จ ${esc(dt(o.endAt))}</div></div>
-  <div class="field"><label for="s-by">ผู้รายงาน${isAdmin()?'':' (ชื่อ-นามสกุล)'} <b style="color:var(--danger)">*</b></label><input id="s-by" maxlength="60" value="${esc(by0)}" placeholder="ชื่อ-นามสกุลผู้รายงาน"${isAdmin()?' readonly':''}></div>
+  <div class="field"><label for="s-by">ผู้รายงาน (ชื่อ-นามสกุล) <b style="color:var(--danger)">*</b></label><input id="s-by" maxlength="60" value="${esc(by0)}" placeholder="ชื่อ-นามสกุลผู้รายงาน"><div class="hint">ค่าเริ่มต้นคือชื่อพนักงานที่ผลิตเสร็จ ธุรการแก้ไขได้</div></div>
   ${weightFields(o)}
   <div class="field"><span class="lbl">ถัง input</span>${tkChecks('intank','in',inTanksOf(o))}</div>
   <div class="field"><span class="lbl">ถังเก็บข้าวที่ผลิตได้</span>${tkChecks('out','out',o.outTanks||[])}</div>
