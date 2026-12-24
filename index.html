@@ -2903,7 +2903,7 @@ async function resendLine(id,final){
 }
 /* ตู้/ถังผลพลอยได้ตามใบสั่งผลิต (แผน) */
 const bpTankOf=(o,n)=>{const p=o&&S.plans.find(x=>x.id===o.planId||x.orderId===o.id);return(p&&p.bpTanks&&p.bpTanks[n])||''};
-function sRow(b,o){b=b||{};const tk=b.tank||bpTankOf(o,b.name);return `<div class="line sr"><input list="dl-code" data-sc placeholder="พิมพ์รหัสย่อ" aria-label="รหัสผลพลอยได้" autocomplete="off" value="${esc(b.code||'')}"><input list="dl-sbp" data-sn placeholder="ชนิดข้าวผลพลอยได้" aria-label="ชนิดข้าวผลพลอยได้" value="${esc(b.name||'')}"><input type="number" min="0" step="any" inputmode="decimal" data-sk placeholder="กก." aria-label="น้ำหนัก (กก.)" value="${b.kg?b.kg:''}"><button class="x" type="button" data-act="rm-line" aria-label="ลบแถว">×</button><select data-st aria-label="ตู้/ถังผลพลอยได้">${tkOpts(tk,'out','ตู้/ถังที่เก็บ (ไม่ระบุ)')}</select></div>`}
+function sRow(b,o){b=b||{};const tk=b.tank||bpTankOf(o,b.name);return `<div class="line sr"><input list="dl-code" data-sc placeholder="รหัส" aria-label="รหัสผลพลอยได้" autocomplete="off" value="${esc(b.code||'')}"><input list="dl-sbp" data-sn placeholder="ชนิดข้าวผลพลอยได้" aria-label="ชนิดข้าวผลพลอยได้" value="${esc(b.name||'')}"><input type="number" min="0" step="any" inputmode="decimal" data-sk placeholder="กก." aria-label="น้ำหนัก (กก.)" value="${b.kg?b.kg:''}"><button class="x" type="button" data-act="rm-line" aria-label="ลบแถว">×</button><select data-st aria-label="ตู้/ถังผลพลอยได้">${tkOpts(tk,'out','ตู้/ถังที่เก็บ (ไม่ระบุ)')}</select></div>`}
 let lossO=null;
 function lossRow(p){p=p||{};const c=p.cat||(p.from?pauseCat(p):'');
   let segSel='';
