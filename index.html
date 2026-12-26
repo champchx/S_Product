@@ -1051,6 +1051,7 @@ html.pm .xclose+*{padding-right:46px}
 .ss .ss-in:disabled{cursor:not-allowed}
 html.pm .ss .ss-op{padding:12px 12px}
 </style>
+<style id="r7">.setpick{display:grid;gap:8px}.spk{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);cursor:pointer;min-height:46px}.spk:has(input:checked){border-color:var(--accent,#2e6b4f);background:var(--accent-soft)}.spk input{width:20px;height:20px;flex:none;accent-color:var(--accent,#2e6b4f)}</style>
 </head>
 <body>
 <div class="wrap" id="app" hidden>
@@ -2592,13 +2593,40 @@ function setDocs(p){return[
   {name:'บันทึกเคลื่อนย้ายวัตถุดิบ',html:moveDocHtml(p)},
   {name:'ตรวจสภาพแม่เหล็ก',html:magnetDocHtml(p),land:true},
   {name:'ตรวจสอบสิ่งเจือปน',html:impDocHtml(p),land:true}]}
-function printSet(id){
-  const p=S.plans.find(x=>x.id===id);if(!p)return;
-  $('#print-doc').innerHTML=setDocs(p).map(d=>d.html).join('');runPrint('print-doc','ชุดใบสั่งงาน '+p.no);
+const SET_NAMES=['ใบสั่งงาน','ใบรายงาน','บันทึกเคลื่อนย้ายวัตถุดิบ','ตรวจสภาพแม่เหล็ก','ตรวจสอบสิ่งเจือปน'];
+const SET_SH={'ใบสั่งงาน':'สั่งงาน','ใบรายงาน':'รายงาน','บันทึกเคลื่อนย้ายวัตถุดิบ':'เคลื่อนย้าย','ตรวจสภาพแม่เหล็ก':'แม่เหล็ก','ตรวจสอบสิ่งเจือปน':'สิ่งเจือปน'};
+const setPickGet=()=>{try{const a=JSON.parse(localStorage.getItem(LS+'-setpick')||'null');if(Array.isArray(a)){const r=a.filter(n=>SET_NAMES.includes(n));if(r.length)return r}}catch(e){}return SET_NAMES.slice()};
+const setDocsPick=(p,names)=>setDocs(p).filter(d=>!names||names.includes(d.name));
+/* หน้าต่างเลือกเอกสารในชุดใบสั่งงานที่จะพิมพ์/ส่งออก */
+function setChooser(kind,scope,id){
+  const isP=kind==='print',wk=scope==='week';
+  let n=1,label='';
+  if(wk){if(!S.pwk){toast('เลือกสัปดาห์ก่อน');return}const l=weekPlans(S.pwk);if(!l.length){toast('ไม่มีแผนการผลิตในสัปดาห์นี้');return}n=l.length;label='สัปดาห์ '+weekLabel(S.pwk)+' · '+n+' แผน'}
+  else{const p=S.plans.find(x=>x.id===id);if(!p)return;label=p.no+' · '+p.typeName}
+  const pick=setPickGet();
+  openModal(`<div><h2>เลือกเอกสารในชุดใบสั่งงาน</h2><div class="hint">${esc(label)}</div></div>
+  <div class="field"><div class="setpick">${SET_NAMES.map(nm=>`<label class="spk"><input type="checkbox" value="${esc(nm)}" ${pick.includes(nm)?'checked':''}> <span>${esc(nm)}</span></label>`).join('')}</div>
+    <div class="hint"><button type="button" class="btn sm" id="spk-all">เลือกทั้งหมด</button> <button type="button" class="btn sm" id="spk-none">ล้างที่เลือก</button> · จำค่าที่เลือกไว้ใช้ครั้งต่อไป</div></div>
+  <div class="foot"><button class="btn" data-act="close">ยกเลิก</button><button class="btn primary" id="spk-go">${isP?'พิมพ์ที่เลือก':'ดาวน์โหลด Excel ที่เลือก'}</button></div>`,()=>{
+    const boxes=()=>[...document.querySelectorAll('#sheet .spk input')];
+    $('#spk-all').onclick=()=>boxes().forEach(b=>b.checked=true);
+    $('#spk-none').onclick=()=>boxes().forEach(b=>b.checked=false);
+    $('#spk-go').onclick=()=>{
+      const names=boxes().filter(b=>b.checked).map(b=>b.value);
+      if(!names.length)return toast('เลือกอย่างน้อย 1 เอกสาร');
+      try{localStorage.setItem(LS+'-setpick',JSON.stringify(names))}catch(e){}
+      closeModal();
+      if(wk)isP?printWeekForms(names):exportWeekFormsXlsx(names);else isP?printSet(id,names):exportSetXlsx(id,names);
+    };
+  });
 }
-function exportSetXlsx(id){
+function printSet(id,names){
   const p=S.plans.find(x=>x.id===id);if(!p)return;
-  xlsxFromHtml(setDocs(p),'JobSet_'+xlFile(p.docNo||p.no));
+  $('#print-doc').innerHTML=setDocsPick(p,names).map(d=>d.html).join('');runPrint('print-doc','ชุดใบสั่งงาน '+p.no);
+}
+function exportSetXlsx(id,names){
+  const p=S.plans.find(x=>x.id===id);if(!p)return;
+  xlsxFromHtml(setDocsPick(p,names),'JobSet_'+xlFile(p.docNo||p.no));
 }
 function reportDocsHtml(o){return hasOff(o)?segsOf(o).map((g,i)=>reportDocHtml(segView(o,i))).join(''):reportDocHtml(o)}
 /* ---------- ส่งออกไฟล์ Excel (.xlsx) : แปลงตาราง HTML ที่ใช้พิมพ์ให้เป็นชีต โดยคงเส้นขอบ ขนาด และการรวมช่องไว้ ---------- */
@@ -2825,11 +2853,10 @@ function exportPlanXlsx(id){
   const p=S.plans.find(x=>x.id===id);if(!p)return;
   xlsxFromHtml([{name:xlName(p.docNo||p.no),html:reqDocHtml(p)}],'WorkOrder_'+xlFile(p.docNo||p.no));
 }
-function exportWeekFormsXlsx(){
+function exportWeekFormsXlsx(names){
   if(!S.pwk){toast('เลือกสัปดาห์ก่อน');return}
   const list=weekPlans(S.pwk);if(!list.length){toast('ไม่มีแผนการผลิตในสัปดาห์นี้');return}
-  const SH=['สั่งงาน','รายงาน','เคลื่อนย้าย','แม่เหล็ก','สิ่งเจือปน'];
-  xlsxFromHtml(list.flatMap(p=>setDocs(p).map((d,i)=>({...d,name:xlName((p.docNo||p.no)+' '+SH[i]).slice(0,31)}))),'JobSets_Week_'+xlFile(S.pwk));
+  xlsxFromHtml(list.flatMap(p=>setDocsPick(p,names).map(d=>({...d,name:xlName((p.docNo||p.no)+' '+SET_SH[d.name]).slice(0,31)}))),'JobSets_Week_'+xlFile(S.pwk));
 }
 function exportWeekXlsx(){
   if(!S.pwk){toast('เลือกสัปดาห์ก่อน');return}
@@ -2903,7 +2930,7 @@ async function resendLine(id,final){
 }
 /* ตู้/ถังผลพลอยได้ตามใบสั่งผลิต (แผน) */
 const bpTankOf=(o,n)=>{const p=o&&S.plans.find(x=>x.id===o.planId||x.orderId===o.id);return(p&&p.bpTanks&&p.bpTanks[n])||''};
-function sRow(b,o){b=b||{};const tk=b.tank||bpTankOf(o,b.name);return `<div class="line sr"><input list="dl-code" data-sc placeholder="รหัส" aria-label="รหัสผลพลอยได้" autocomplete="off" value="${esc(b.code||'')}"><input list="dl-sbp" data-sn placeholder="ชนิดข้าวผลพลอยได้" aria-label="ชนิดข้าวผลพลอยได้" value="${esc(b.name||'')}"><input type="number" min="0" step="any" inputmode="decimal" data-sk placeholder="กก." aria-label="น้ำหนัก (กก.)" value="${b.kg?b.kg:''}"><button class="x" type="button" data-act="rm-line" aria-label="ลบแถว">×</button><select data-st aria-label="ตู้/ถังผลพลอยได้">${tkOpts(tk,'out','ตู้/ถังที่เก็บ (ไม่ระบุ)')}</select></div>`}
+function sRow(b,o){b=b||{};const tk=b.tank||bpTankOf(o,b.name);return `<div class="line sr"><input list="dl-code" data-sc placeholder="พิมพ์รหัสย่อ" aria-label="รหัสผลพลอยได้" autocomplete="off" value="${esc(b.code||'')}"><input list="dl-sbp" data-sn placeholder="ชนิดข้าวผลพลอยได้" aria-label="ชนิดข้าวผลพลอยได้" value="${esc(b.name||'')}"><input type="number" min="0" step="any" inputmode="decimal" data-sk placeholder="กก." aria-label="น้ำหนัก (กก.)" value="${b.kg?b.kg:''}"><button class="x" type="button" data-act="rm-line" aria-label="ลบแถว">×</button><select data-st aria-label="ตู้/ถังผลพลอยได้">${tkOpts(tk,'out','ตู้/ถังที่เก็บ (ไม่ระบุ)')}</select></div>`}
 let lossO=null;
 function lossRow(p){p=p||{};const c=p.cat||(p.from?pauseCat(p):'');
   let segSel='';
@@ -3328,10 +3355,10 @@ function printWeek(){
   const list=weekPlans(S.pwk);if(!list.length){toast('ไม่มีแผนการผลิตในสัปดาห์นี้');return}
   $('#print-doc').innerHTML=weekDocHtml(S.pwk,list);runPrint('print-doc','แผนการผลิตประจำสัปดาห์ '+weekLabel(S.pwk));
 }
-function printWeekForms(){
+function printWeekForms(names){
   if(!S.pwk){toast('เลือกสัปดาห์ก่อนพิมพ์');return}
   const list=weekPlans(S.pwk);if(!list.length){toast('ไม่มีแผนการผลิตในสัปดาห์นี้');return}
-  $('#print-doc').innerHTML=list.map(p=>setDocs(p).map(d=>d.html).join('')).join('');runPrint('print-doc','ชุดใบสั่งงานประจำสัปดาห์ '+weekLabel(S.pwk));
+  $('#print-doc').innerHTML=list.map(p=>setDocsPick(p,names).map(d=>d.html).join('')).join('');runPrint('print-doc','ชุดใบสั่งงานประจำสัปดาห์ '+weekLabel(S.pwk));
 }
 function planRow(p,qi,qn,orig){
   const s0=planState(p),code=p.code||((S.types.find(t=>t.id===p.typeId)||{}).code)||'',open=s0==='open',ro=!!S.reord&&open;
@@ -3534,7 +3561,7 @@ document.addEventListener('click',e=>{
     case 'pwk-this':S.pwk=mondayOf();renderPlans();break;
     case 'pwk-all':S.pwk='';renderPlans();break;
     case 'print-week':printWeek();break;
-    case 'print-week-forms':printWeekForms();break;
+    case 'print-week-forms':setChooser('print','week');break;
     case 'goto-orders':closeModal();setTab('orders');planPicker();break;
     case 'plan-down':movePlan(id,1);break;
     case 'new-plan':planForm();break;
@@ -3561,11 +3588,11 @@ document.addEventListener('click',e=>{
     case 'xl-plan':exportPlanXlsx(id);break;
     case 'xl-both':exportBothXlsx(id);break;
     case 'xl-week':exportWeekXlsx();break;
-    case 'xl-week-forms':exportWeekFormsXlsx();break;
+    case 'xl-week-forms':setChooser('xl','week');break;
     case 'print-order':printOrder(id);break;
     case 'print-plan':printPlan(id);break;
-    case 'print-set':printSet(id);break;
-    case 'xl-set':exportSetXlsx(id);break;
+    case 'print-set':setChooser('print','plan',id);break;
+    case 'xl-set':setChooser('xl','plan',id);break;
     case 'pick-user':S.loginUser=id;showLogin();break;
     case 'login-back':S.loginUser=null;showLogin();break;
     case 'login-user':loginUser(id);break;
